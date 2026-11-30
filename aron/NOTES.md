@@ -440,3 +440,4 @@
 - Stories N° 05 (From an empty floor to a clinic / Process) 삭제.
 - Recent Work N° 04 카드 제목 About → Project.
 - 홈 문장: "The first drop in a vessel of light." (빛을 담는 그릇, 그 첫 방울).
+- 메뉴 INTERIOR 추가(ABOUT 다음): 전용 화면 #interior — 큰 제목 ARON DESIGN, 분류 탭(all/CLINIC/HOSPITAL/COMMERCIAL, 밑줄 애니메이션·필터), 가로 긴 카드(사진 자리 비움, --img로 넣을 예정), 마우스 올리면 확대+그라데이션+이름, 커서를 따라오는 흐린 빛. 참고: Aether 프로젝트 페이지 구조. 고객사 3곳(경희온생=clinic, 광명마디원=clinic, 다산에이아이=hospital).
