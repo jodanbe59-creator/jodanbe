@@ -788,6 +788,10 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 @media (prefers-reduced-motion: reduce) { .in-ph, .in-name, .in-gra { transition: none; } .in-blob { display: none; } }
 .in-title { line-height: 0; margin-bottom: clamp(22px, 3.6vh, 40px) !important; }
 .in-title .am-in { width: clamp(140px, 18vw, 260px); margin: 0; }
+/* photo cards: second grade crossfades in on hover */
+.in-ph2 { opacity: 0; transition: opacity .8s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.in-card:hover .in-ph2, .in-card:focus-visible .in-ph2 { opacity: 1; }
+.in-card.has-photo .in-no { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
 </style>
 </head>
 <body>
@@ -900,7 +904,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
       <button type="button" class="in-tab" data-f="hospital">HOSPITAL<i></i></button>
       <button type="button" class="in-tab" data-f="commercial">COMMERCIAL<i></i></button>
     </nav>
-    <ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p1"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">경희온생한의원<small>Kyunghee Onsaeng Korean Medicine</small></span><span class="in-no">N° 01</span></a></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">광명마디원정형외과<small>Gwangmyeong Madione Orthopedics</small></span><span class="in-no">N° 02</span></a></li><li class="in-item" data-cat="hospital"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">다산에이아이정형외과<small>Dasan AI Orthopedics</small></span><span class="in-no">N° 03</span></a></li></ul>
+    <ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg)"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg)"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">경희온생한의원<small>Kyunghee Onsaeng Korean Medicine</small></span><span class="in-no">N° 01</span></a></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">광명마디원정형외과<small>Gwangmyeong Madione Orthopedics</small></span><span class="in-no">N° 02</span></a></li><li class="in-item" data-cat="hospital"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">다산에이아이정형외과<small>Dasan AI Orthopedics</small></span><span class="in-no">N° 03</span></a></li></ul>
     <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
   </div>
 </div>

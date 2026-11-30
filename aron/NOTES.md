@@ -442,3 +442,4 @@
 - 홈 문장: "The first drop in a vessel of light." (빛을 담는 그릇, 그 첫 방울).
 - 메뉴 INTERIOR 추가(ABOUT 다음): 전용 화면 #interior — 큰 제목 ARON DESIGN, 분류 탭(all/CLINIC/HOSPITAL/COMMERCIAL, 밑줄 애니메이션·필터), 가로 긴 카드(사진 자리 비움, --img로 넣을 예정), 마우스 올리면 확대+그라데이션+이름, 커서를 따라오는 흐린 빛. 참고: Aether 프로젝트 페이지 구조. 고객사 3곳(경희온생=clinic, 광명마디원=clinic, 다산에이아이=hospital).
 - 메뉴 WORK → STORIES(#stories로 스크롤). INTERIOR 화면 제목 ARON DESIGN 글자 → 히어로 ARON 로고(최대 260px). (사용자 규칙: 바꾸기 전에 항상 확인받기)
+- INTERIOR N° 01 경희온생한의원 사진: 기본 D(밝고 화사, 간판 글자 또렷), 마우스 올리면 A2(밝은 웜 아이보리)로 바뀜. photos/interior/kh-d.jpg, kh-a2.jpg.
