@@ -439,3 +439,4 @@
 - 사용자 요청으로 사이트 전체를 11월 27일 저장본으로 되돌림. 되돌리기 직전 상태는 snapshots/2026-11-30-before-restore.html.
 - Stories N° 05 (From an empty floor to a clinic / Process) 삭제.
 - Recent Work N° 04 카드 제목 About → Project.
+- 홈 문장: "The first drop in a vessel of light." (빛을 담는 그릇, 그 첫 방울).
