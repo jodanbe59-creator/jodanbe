@@ -444,3 +444,4 @@
 - 메뉴 WORK → STORIES(#stories로 스크롤). INTERIOR 화면 제목 ARON DESIGN 글자 → 히어로 ARON 로고(최대 260px). (사용자 규칙: 바꾸기 전에 항상 확인받기)
 - INTERIOR N° 01 경희온생한의원 사진: 기본 D(밝고 화사, 간판 글자 또렷), 마우스 올리면 A2(밝은 웜 아이보리)로 바뀜. photos/interior/kh-d.jpg, kh-a2.jpg.
 - INTERIOR N° 01 사진 위치 조정(50% 28%) — 간판 전체 보이게.
+- INTERIOR N° 01 사진 1.12배 확대(간판 쪽 기준), 마우스 올리면 추가로 1.05배.
