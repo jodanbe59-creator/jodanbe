@@ -437,3 +437,4 @@
 - 시안: ARON 세로 스트라이프 타이포(참고: 가로줄 포스터) lab/aron-stripes.html — 둥근 굵은 글자를 가로 빛줄로, 가운데 밝고 가장자리 어두운 원통 명암, 줄이 천천히 출렁임. 아티팩트 비공개.
 - 아티팩트 "어바웃_시안1" 저장(현재 About: 떨어지는 선+아론, 6칸 물결 그리드) lab/about-v1.html.
 - 사용자 요청으로 사이트 전체를 11월 27일 저장본으로 되돌림. 되돌리기 직전 상태는 snapshots/2026-11-30-before-restore.html.
+- Stories N° 05 (From an empty floor to a clinic / Process) 삭제.
