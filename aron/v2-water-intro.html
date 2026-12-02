@@ -795,6 +795,13 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .in-ph { transform: scale(var(--zoom, 1)); transform-origin: var(--org, var(--pos, center)); }
 .in-card:hover .in-ph, .in-card:focus-visible .in-ph { transform: scale(calc(var(--zoom, 1) * 1.05)); }
 .in-tabs { position: relative !important; background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* Stories: hover preview card follows the cursor (photo goes in data-img; empty = soft placeholder with the category) */
+.cs-peek { position: fixed; left: 0; top: 0; z-index: 30; width: 280px; aspect-ratio: 4 / 3; pointer-events: none; overflow: hidden; background: #eeedea; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.92); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); will-change: transform, opacity; }
+.cs-peek.on { opacity: 1; }
+.cs-peek-img { position: absolute; inset: 0; background: center / cover no-repeat; }
+.cs-peek-cat { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 Jost, Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8d8b86; }
+.cs-peek.has-img .cs-peek-cat { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+@media (hover: none) { .cs-peek { display: none; } }
 </style>
 </head>
 <body>
@@ -885,7 +892,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
     <div class="c-more"><a class="c-pill" href="#contact">More Work</a><a class="c-arrow" href="#contact" aria-label="More Work"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
   </section>
   <section class="c-stories" id="stories" aria-labelledby="t-stories">
-    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><ol class="cs-list"><li class="cs-item"><span class="cs-no">N° — 01</span><h3>The first five seconds</h3><span class="cs-cat">Lobby</span></li><li class="cs-item"><span class="cs-no">N° — 02</span><h3>Light that calms</h3><span class="cs-cat">Light</span></li><li class="cs-item"><span class="cs-no">N° — 03</span><h3>Colors borrowed from nature</h3><span class="cs-cat">Material</span></li><li class="cs-item"><span class="cs-no">N° — 04</span><h3>Curves and comfort</h3><span class="cs-cat">Space</span></li></ol></div>
+    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img=""><span class="cs-no">N° — 01</span><h3>The first five seconds</h3><span class="cs-cat">Lobby</span></li><li class="cs-item" data-img=""><span class="cs-no">N° — 02</span><h3>Light that calms</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img=""><span class="cs-no">N° — 03</span><h3>Colors borrowed from nature</h3><span class="cs-cat">Material</span></li><li class="cs-item" data-img=""><span class="cs-no">N° — 04</span><h3>Curves and comfort</h3><span class="cs-cat">Space</span></li></ol></div>
     <div class="c-more"><a class="c-pill" href="stories.html">More Stories</a><a class="c-arrow" href="stories.html" aria-label="More Stories"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
   </section>
 
@@ -2184,6 +2191,20 @@ ready.then(() => {
   let tx = innerWidth * .7, ty = innerHeight * .3, bx = tx, by = ty, raf = 0;
   L.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; });
   function loop() { cancelAnimationFrame(raf); const step = () => { if (!L.classList.contains('open')) return; bx += (tx - bx) * .06; by += (ty - by) * .06; blob.style.transform = `translate3d(${bx}px, ${by}px, 0) translate(-50%, -50%)`; raf = requestAnimationFrame(step); }; step(); }
+})();
+</script>
+<script>
+/* Stories hover preview */
+(() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek || matchMedia('(hover: none)').matches) return;
+  const img = peek.querySelector('.cs-peek-img'), cat = peek.querySelector('.cs-peek-cat');
+  let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+  const loop = () => { x += (tx - x) * .14; y += (ty - y) * .14; peek.style.transform = `translate3d(${x + 30}px, ${y - 40}px, 0) translate(0, -50%) scale(${on ? 1 : .92})`; if (on || Math.abs(tx - x) > .5) raf = requestAnimationFrame(loop); else raf = 0; };
+  list.querySelectorAll('.cs-item').forEach((li) => {
+    li.addEventListener('mouseenter', (e) => { const src = li.dataset.img; img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; peek.classList.toggle('has-img', !!src);
+      cat.textContent = (li.querySelector('.cs-cat') || {}).textContent || ''; if (!on) { x = e.clientX; y = e.clientY; } on = true; peek.classList.add('on'); if (!raf) loop(); });
+  });
+  list.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+  list.addEventListener('mouseleave', () => { on = false; peek.classList.remove('on'); if (!raf) loop(); });
 })();
 </script>
 </body>
