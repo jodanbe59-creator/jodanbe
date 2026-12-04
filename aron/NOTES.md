@@ -460,3 +460,4 @@
 - 이제부터 작업은 물방울_2안 아티팩트에서.
 - [2안] Recent Work 버튼 More Work → More Interior, 누르면 INTERIOR 화면 열림.
 - [2안] 홈 Recent Work 그리드 삭제 → 그 자리에 INTERIOR 화면(로고·탭·프로젝트 카드)을 홈 섹션으로(#interior). 메뉴 INTERIOR는 그 섹션으로 스크롤. More Interior 버튼은 그리드와 함께 사라짐. Stories 미리보기: Drop01=work-01.mp4, 02=work-02.mp4, 03=도면 svg(work-03-plan-img.svg), 04=사진 없음.
+- [2안] INTERIOR 섹션을 아베크식 가로 슬라이더로: 카드 최대 602px(16:10) 가운데·양옆 살짝 보임, 이름(굵게)+분류 아래, CLICK & DRAG, 드래그/화살표/진행바. 배경 흰색 유지.

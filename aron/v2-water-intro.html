@@ -823,6 +823,26 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .in-sec .in-wrap { padding-top: clamp(60px, 9vh, 110px); }
 .cs-peek-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
 .cs-peek.is-plan .cs-peek-img { background-color: #f4f2ed; background-size: contain; }
+/* INTERIOR as a horizontal slider (AVEC style): centred card, neighbours peeking, name below, drag / arrows / progress bar */
+.in-sec .in-wrap { max-width: none; padding-left: 0; padding-right: 0; }
+.in-sec .in-title, .in-sec .in-tabs { padding-left: clamp(16px, 4vw, 64px); padding-right: clamp(16px, 4vw, 64px); max-width: 1400px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.in-drag { margin: 0 0 clamp(26px, 4vh, 44px); text-align: center; font: 400 13px/1 Jost, Inter, sans-serif; letter-spacing: .08em; color: #8d8b86; }
+.in-slider { position: relative; --cw: min(42vw, 602px); }
+.in-list { display: flex !important; gap: clamp(60px, 9vw, 140px) !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 calc(50% - var(--cw) / 2) 10px; cursor: grab; }
+.in-list::-webkit-scrollbar { display: none; }
+.in-list.dragging { cursor: grabbing; scroll-snap-type: none; }
+.in-item { flex: 0 0 var(--cw); scroll-snap-align: center; }
+.in-sec .in-card { aspect-ratio: 16 / 10 !important; }
+.in-sec .in-card .in-gra { display: none; }
+.in-cap { margin: 22px 0 0; text-align: center; }
+.in-cap b { display: block; font: 600 clamp(20px, 2.1vw, 30px)/1.2 "Noto Sans KR", sans-serif; color: #111; }
+.in-cap span { display: block; margin-top: 12px; font: 400 12px/1 Jost, Inter, sans-serif; letter-spacing: .08em; color: #4a4844; }
+.in-arrow { all: unset; position: absolute; top: calc(var(--cw) * 5 / 16); transform: translateY(-50%); z-index: 2; cursor: pointer; font: 300 46px/1 Jost, sans-serif; color: #111; padding: 10px 16px; }
+.in-prev { left: clamp(8px, 2vw, 30px); } .in-next { right: clamp(8px, 2vw, 30px); }
+.in-arrow:hover { opacity: .5; }
+.in-bar { position: relative; height: 3px; margin-top: clamp(40px, 6vh, 70px); background: #eeedea; }
+.in-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #111; transition: width .25s ease; }
+@media (max-width: 760px) { .in-slider { --cw: 78vw; } .in-arrow { display: none; } }
 </style>
 </head>
 <body>
@@ -913,7 +933,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
       <button type="button" class="in-tab" data-f="hospital">HOSPITAL<i></i></button>
       <button type="button" class="in-tab" data-f="commercial">COMMERCIAL<i></i></button>
     </nav>
-    <ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">경희온생한의원<small>Kyunghee Onsaeng Korean Medicine</small></span><span class="in-no">Drop 01</span></a></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">광명마디원정형외과<small>Gwangmyeong Madione Orthopedics</small></span><span class="in-no">Drop 02</span></a></li><li class="in-item" data-cat="hospital"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-name">다산에이아이정형외과<small>Dasan AI Orthopedics</small></span><span class="in-no">Drop 03</span></a></li></ul>
+    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="hospital"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>HOSPITAL</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
     <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
   </div>
 
@@ -2217,6 +2237,26 @@ ready.then(() => {
   addEventListener('scroll', () => { if (cur) place(cur); }, { passive: true });
   if (window.__lenis) window.__lenis.on('scroll', () => { if (cur) place(cur); });
 })();
+</script>
+<script>
+/* INTERIOR slider: drag to scroll, arrows, progress bar */
+(() => { const sl = document.querySelector('.in-slider'); if (!sl) return;
+  const list = sl.querySelector('.in-list'), bar = sl.querySelector('.in-bar i'), items = () => [...list.querySelectorAll('.in-item:not([hidden])')];
+  const upd = () => { const max = list.scrollWidth - list.clientWidth; const n = items().length || 1;
+    bar.style.width = (max > 0 ? ((list.scrollLeft / max) * (1 - 1 / n) + 1 / n) * 100 : 100) + '%'; };
+  const go = (d) => { const its = items(), c = list.scrollLeft + list.clientWidth / 2;
+    let i = its.findIndex((it) => it.offsetLeft + it.offsetWidth / 2 >= c - 5); i = Math.max(0, Math.min(its.length - 1, i + d));
+    const it = its[i]; if (it) list.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - list.clientWidth / 2, behavior: 'smooth' }); };
+  sl.querySelector('.in-prev').addEventListener('click', () => go(-1)); sl.querySelector('.in-next').addEventListener('click', () => go(1));
+  let down = false, sx = 0, sl0 = 0, moved = false;
+  list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl0 = list.scrollLeft; list.classList.add('dragging'); });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; list.scrollLeft = sl0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; list.classList.remove('dragging'); go(0); });
+  list.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  list.addEventListener('dragstart', (e) => e.preventDefault());
+  list.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  sl.closest('section').querySelectorAll('.in-tab').forEach((t) => t.addEventListener('click', () => setTimeout(() => { list.scrollLeft = 0; upd(); }, 0)));
+  upd(); })();
 </script>
 </body>
 </html>
