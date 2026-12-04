@@ -882,6 +882,17 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .af2-end.in { opacity: 1; }
 @media (max-width: 760px) { .af2-line, .af2-dot { left: 18px; } .af2-node.l, .af2-node.r { left: 48px; right: auto; width: calc(100% - 56px); text-align: left; } .af2-end { left: 18px; transform: none; padding-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .af2-node, .af2-end { opacity: 1; transform: none; } .about-flow { --p: 1 !important; } }
+/* About line continues the statement's drop: full height of the section from its very top */
+.about-flow { position: relative; padding-top: clamp(40px, 7vh, 80px) !important; }
+.about-flow > .af2-line { top: 0; bottom: 120px; }
+.about-flow > .af2-dot { top: var(--py, 0px); opacity: var(--dv, 0); }
+.about-flow > .af2-line i { height: var(--py, 0px); }
+.af2-head { position: relative; z-index: 1; background: #fff; width: max-content; max-width: 92%; margin-left: auto; margin-right: auto; padding: 18px 26px; }
+.af2-track > .af2-end { bottom: -54px; }
+@media (max-width: 760px) { .about-flow > .af2-line, .about-flow > .af2-dot { left: 34px; } }
+/* statement drop = same open circle as the About line, so it reads as one drop */
+.st-drop { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px !important; border: 1.5px solid #111; background: #fff !important; box-sizing: border-box; }
+.st-line { width: 1px !important; background: #111 !important; }
 </style>
 </head>
 <body>
@@ -936,14 +947,14 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   
 
   <section class="about-flow" id="about" aria-label="About">
+    <span class="af2-line" aria-hidden="true"><i></i></span>
+    <span class="af2-dot" aria-hidden="true"></span>
     <div class="af2-head">
       <p class="ab-entry"><i>n.</i> <b>aron</b> <span class="ab-ph">[아론]</span> <span class="ab-sep">:</span> 히브리어로 소중한 것을 담는 그릇</p>
       <p class="ab-story">아론은 공간을 빛을 담는 그릇으로, 디자인을 그 첫 물방울로 생각합니다.</p>
     </div>
     <div class="af2-track">
-      <span class="af2-line" aria-hidden="true"><i></i></span>
-      <span class="af2-dot" aria-hidden="true"></span>
-      <div class="af2-node l"><span class="af2-k">01</span><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간 전체에 닿도록 디자인합니다.</p></div>
+            <div class="af2-node l"><span class="af2-k">01</span><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간 전체에 닿도록 디자인합니다.</p></div>
       <div class="af2-node r"><span class="af2-k">02</span><h3>Design</h3><p>머무는 사람의 흐름과 감각을 먼저 생각한<br>편안하고 고요한 공간을 제안합니다.</p></div>
       <div class="af2-node l"><span class="af2-k">03</span><h3>Promise</h3><p>처음 정한 일정 그대로,<br>도면 그대로 지어지는 공간을 약속합니다.</p></div>
       <p class="af2-end">ARON</p>
@@ -1672,12 +1683,11 @@ if (!CAPTURE) {
     trigger: '#statement', start: 'top top', end: 'bottom 52%', scrub: reduceMotion ? true : 1.2,
     onUpdate: (st) => {
       const p = st.progress, vh = innerHeight, top = 0.3 * vh + 44, land = LAND_Y * vh + 44;   // +44: room for the longer tick above the sentence
-      const fall = Math.pow(smooth(0.05, 0.5, p), 1.6);                       // the line accelerates like a falling drop
-      const len = (land - top) * fall;
-      const landed = smooth(0.5, 0.56, p);
-      lineEl.style.height = Math.max(0, len - landed * (land - top)) + 'px';  // on impact the line drains into the drop
-      lineEl.style.top = (top + landed * (land - top)) + 'px';
-      gsap.set(dropEl, { top: top + len, scale: 1 + 0.4 * landed - 1.4 * smooth(0.56, 0.62, p), opacity: 1 - smooth(0.58, 0.64, p) });
+      const sec2Hidden = () => { const a = document.getElementById('about'); return a && a.getBoundingClientRect().top < innerHeight * 0.52; };
+      const bottom = 0.52 * vh + 44, fall = Math.pow(smooth(0.05, 1, p), 1.25);   // one drop: the line keeps falling to the bottom edge and hands over to About
+      const len = (bottom - top) * fall;
+      lineEl.style.height = Math.max(0, len) + 'px'; lineEl.style.top = top + 'px';
+      gsap.set(dropEl, { top: top + len, scale: 1, opacity: smooth(0.04, 0.1, p) * (sec2Hidden() ? 0 : 1) });
       V.open = 0;   // no reveal after the statement: the page goes straight on to the spaces
       // the lobby comes into focus as it is uncovered
       // start close on the water wall, then pull back while the mist lifts: sofas, desk and wall, then ceiling and chandelier
@@ -2282,12 +2292,12 @@ ready.then(() => {
   btn.addEventListener('click', open); x.addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); })();
 </script>
 <script>
-/* About falling line: progress follows the scroll; nodes reveal as the drop reaches them */
+/* About falling line: continues the statement's drop. Tip sits at 52% of the viewport (where the statement left it); ideas reveal as it passes */
 (() => { const sec = document.querySelector('.about-flow'), tr = sec && sec.querySelector('.af2-track'); if (!tr) return;
-  const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end');
-  const upd = () => { const r = tr.getBoundingClientRect(), vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height)); tr.style.setProperty('--p', p.toFixed(4));
-    nodes.forEach((n) => n.classList.toggle('in', p * r.height >= n.offsetTop + 10)); end.classList.toggle('in', p > .985); };
+  const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end'), line = sec.querySelector('.af2-line');
+  const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
+    const py = Math.min(H, Math.max(0, innerHeight * 0.52 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0);
+    const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py >= tTop + n.offsetTop + 10)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
