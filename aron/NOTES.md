@@ -454,3 +454,4 @@
 - Stories 4개 교체(감각형, 환자 중심 X): Where light settles/Light, Quiet by nature/Eco, The softness of a curve/Form, Texture you can feel/Touch. 사용자 선호: 짧은 말투(선임→후임 톤).
 - Stories 번호 N° — 0n → 로마 숫자 I · II · III · IV (Cormorant).
 - Stories 번호: 로마 숫자 → DROP 01~04 (Jost 대문자).
+- Drop 번호 사이트 전체 통일: Recent Work, INTERIOR, stories.html. stories.html 8개 제목 감각형으로 교체(5~8: Space to breathe/Void, The sound of silence/Calm, Shaped by hand/Craft, Made to stay/Time).
