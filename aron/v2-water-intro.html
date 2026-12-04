@@ -852,6 +852,12 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .about-lite .ab-entry i, .about-lite .ab-ph, .about-lite .ab-sep { color: #8d8b86 !important; }
 .about-lite .ab-story, .about-lite .ab-col p { color: #4a4844 !important; }
 .about-lite .ab-vline { background: #bdbcb8; }
+/* INTERIOR lives behind the menu only */
+.in-pop { position: fixed; inset: 0; z-index: 42; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+.in-pop.open { opacity: 1; visibility: visible; }
+.in-pop .in-wrap { width: 100%; box-sizing: border-box; padding-top: clamp(70px, 10vh, 110px); padding-bottom: clamp(40px, 6vh, 70px); }
+.in-pop .in-close { position: fixed; z-index: 3; background: #fff; color: #111; border-color: rgba(0,0,0,.14); }
+.in-pop .in-close:hover { background: #111; color: #fff; }
 </style>
 </head>
 <body>
@@ -877,7 +883,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 <header class="topbar">
   <nav class="menu" aria-label="메뉴">
     <button type="button" class="menu-link" data-open="about" aria-controls="about">ABOUT</button>
-    <a class="menu-link" href="#interior">INTERIOR</a>
+    <button type="button" class="menu-link" data-open="interior" aria-controls="interior">INTERIOR</button>
     <a class="menu-link" href="#stories">STORIES</a>
     <a class="menu-link" href="#contact">CONTACT</a>
     <a class="menu-link" href="#follow">FOLLOW</a>
@@ -903,16 +909,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
     </div>
   </section>
 
-  <section class="in-sec" id="interior" aria-label="Interior">
-  <div class="in-wrap">
-    <nav class="in-tabs" aria-label="분류">
-      <button type="button" class="in-tab is-on" data-f="clinic">CLINIC<i></i></button>
-    </nav>
-    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>CLINIC</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
-    <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
-  </div>
-
-</section>
+  
 
   <section class="about-lite" id="about" aria-label="About">
   <section class="ab-intro">
@@ -943,6 +940,17 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 
 </main>
 
+<div class="in-sec in-pop" id="interior" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Interior" aria-hidden="true">
+  <button type="button" class="projects-close in-close" aria-label="닫기">×</button>
+  <div class="in-wrap">
+    <nav class="in-tabs" aria-label="분류">
+      <button type="button" class="in-tab is-on" data-f="clinic">CLINIC<i></i></button>
+    </nav>
+    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>CLINIC</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
+    <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
+  </div>
+
+</div>
 <section class="projects" id="projects" data-lenis-prevent aria-labelledby="t-projects" aria-hidden="true">
   <button type="button" class="projects-close" aria-label="포트폴리오 닫기">×</button>
   <div class="projects-head">
@@ -2242,8 +2250,15 @@ ready.then(() => {
       it.style.opacity = (1 - d * .45).toFixed(3); it.style.transform = `scale(${(1 - d * .06).toFixed(4)})`; }); };
   list.addEventListener('scroll', focus, { passive: true }); focus();
   list.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
-  sl.closest('section').querySelectorAll('.in-tab').forEach((t) => t.addEventListener('click', () => setTimeout(() => { list.scrollLeft = 0; upd(); }, 0)));
+  sl.closest('.in-sec').querySelectorAll('.in-tab').forEach((t) => t.addEventListener('click', () => setTimeout(() => { list.scrollLeft = 0; upd(); }, 0)));
   upd(); })();
+</script>
+<script>
+/* INTERIOR menu: open / close the layer */
+(() => { const L = document.getElementById('interior'), btn = document.querySelector('[data-open="interior"]'), x = L && L.querySelector('.in-close'); if (!L || !btn) return;
+  const open = () => { L.classList.add('open'); L.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('layer-open'); if (window.__lenis) window.__lenis.stop(); setTimeout(() => { x.focus(); L.querySelector('.in-list')?.dispatchEvent(new Event('scroll')); }, 60); };
+  const close = () => { if (!L.classList.contains('open')) return; L.classList.remove('open'); L.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('layer-open'); if (window.__lenis) window.__lenis.start(); btn.focus(); };
+  btn.addEventListener('click', open); x.addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); })();
 </script>
 </body>
 </html>

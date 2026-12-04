@@ -464,3 +464,4 @@
 - [2안] INTERIOR 탭 CLINIC 하나만(3곳 모두 clinic). 슬라이드 부드럽게: 0.9~1초 ease-out 글라이드, 드래그 관성, 옆 카드는 살짝 작고 흐리게.
 - [2안] INTERIOR 섹션 위 ARON 로고 삭제.
 - [2안] 구조 변경: Hero → Statement → Interior → About(가볍게: 흰 배경, 빛/물결/어두워짐 제거, 정의+한 줄+3열, 환자 문구 제거) → Stories → Footer. 문장 아래 ABOUT 라벨 삭제.
+- [2안] 대표님 지시: Interior는 홈에서 숨기고 메뉴 INTERIOR로만(전체화면 레이어, 슬라이더 그대로, ×/Esc). 홈: Hero → 문장 → About → Stories → Footer.
