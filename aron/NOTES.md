@@ -451,3 +451,4 @@
 - Stories 미리보기 레온 노스 방식: 세로 2:3 큰 카드(최대 400px), 커서 오른쪽 150px·커서 높이 가운데, 제목 회색+↗. 목록 가운데 정렬 유지(1번안).
 - Stories 미리보기: 마우스 떼면 오른쪽 대각선으로 줄어들던 것 수정 → 제자리에서 서서히 사라짐.
 - Stories 미리보기를 레온 노스와 동일하게: 커서 추적 없음, 마우스 올린 줄 높이 가운데·목록 오른쪽 고정, 나타날 때 rotate 10°·scale .8·투명 → 0°·1·불투명(0.3s), 사라질 때 반대.
+- Stories 4개 교체(감각형, 환자 중심 X): Where light settles/Light, Quiet by nature/Eco, The softness of a curve/Form, Texture you can feel/Touch. 사용자 선호: 짧은 말투(선임→후임 톤).
