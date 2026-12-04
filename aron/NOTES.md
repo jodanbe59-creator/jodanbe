@@ -455,3 +455,4 @@
 - Stories 번호 N° — 0n → 로마 숫자 I · II · III · IV (Cormorant).
 - Stories 번호: 로마 숫자 → DROP 01~04 (Jost 대문자).
 - Drop 번호 사이트 전체 통일: Recent Work, INTERIOR, stories.html. stories.html 8개 제목 감각형으로 교체(5~8: Space to breathe/Void, The sound of silence/Calm, Shaped by hand/Craft, Made to stay/Time).
+- 홈 Stories의 More Stories 버튼 삭제(스토리 4개뿐).
