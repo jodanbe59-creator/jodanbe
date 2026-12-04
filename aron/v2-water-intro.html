@@ -843,6 +843,8 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .in-bar { position: relative; height: 3px; margin-top: clamp(40px, 6vh, 70px); background: #eeedea; }
 .in-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #111; transition: width .25s ease; }
 @media (max-width: 760px) { .in-slider { --cw: 78vw; } .in-arrow { display: none; } }
+.in-item { transform-origin: 50% 40%; will-change: transform, opacity; }
+.in-list { scroll-behavior: auto !important; }
 </style>
 </head>
 <body>
@@ -928,12 +930,9 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   <div class="in-wrap">
     <h2 class="in-title" aria-label="ARON"><svg class="aron-mark am-in" viewBox="-6 20 822 240" aria-hidden="true"><defs><linearGradient id="amg-hero-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M96.30 40.00 L103.70 40.00 L21.85 240.00 L18.15 240.00 Z M95.84 40.00 L112.16 40.00 L187.74 240.00 L180.26 240.00 Z" fill="currentColor"/><path d="M230 43.36 H300 A46.64 46.64 0 0 1 300 136.64 H274" fill="none" stroke="currentColor" stroke-width="6.720000000000001"/><path d="M230.00 40.00 L300.00 40.00 L300.00 46.72 L230.00 48.40 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="2.3100000000000005"/><path d="M284.52 136.64 L299.48 136.64 L358.08 240.00 L349.92 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M422.32 172.81 A80.66 95.38 -24.0 1 1 569.68 107.19 A80.66 95.38 -24.0 1 1 422.32 172.81 Z" fill="url(#amg-hero-in)" fill-rule="evenodd"/><path d="M638.00 40.00 L640.52 40.00 L642.20 240.00 L638.00 240.00 Z M765.48 40.00 L768.00 40.00 L768.00 240.00 L763.80 240.00 Z M638.00 40.00 L648.20 40.00 L768.00 240.00 L755.25 240.00 Z" fill="url(#amg-hero-in)"/><path d="M0 0" fill="url(#amg-hero-in)"/></g></svg></h2>
     <nav class="in-tabs" aria-label="분류">
-      <button type="button" class="in-tab is-on" data-f="all">all<i></i></button>
-      <button type="button" class="in-tab" data-f="clinic">CLINIC<i></i></button>
-      <button type="button" class="in-tab" data-f="hospital">HOSPITAL<i></i></button>
-      <button type="button" class="in-tab" data-f="commercial">COMMERCIAL<i></i></button>
+      <button type="button" class="in-tab is-on" data-f="clinic">CLINIC<i></i></button>
     </nav>
-    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="hospital"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>HOSPITAL</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
+    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>CLINIC</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
     <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
   </div>
 
@@ -2246,14 +2245,26 @@ ready.then(() => {
     bar.style.width = (max > 0 ? ((list.scrollLeft / max) * (1 - 1 / n) + 1 / n) * 100 : 100) + '%'; };
   const go = (d) => { const its = items(), c = list.scrollLeft + list.clientWidth / 2;
     let i = its.findIndex((it) => it.offsetLeft + it.offsetWidth / 2 >= c - 5); i = Math.max(0, Math.min(its.length - 1, i + d));
-    const it = its[i]; if (it) list.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - list.clientWidth / 2, behavior: 'smooth' }); };
+    const it = its[i]; if (it) glide(it.offsetLeft + it.offsetWidth / 2 - list.clientWidth / 2, 900); };
+  let anim = 0;
+  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  const glide = (to, dur) => { cancelAnimationFrame(anim); const from = list.scrollLeft, t0 = performance.now();
+    const step = (now) => { const t = Math.min(1, (now - t0) / dur); list.scrollLeft = from + (to - from) * ease(t); if (t < 1) anim = requestAnimationFrame(step); };
+    list.style.scrollSnapType = 'none'; anim = requestAnimationFrame(step); };
   sl.querySelector('.in-prev').addEventListener('click', () => go(-1)); sl.querySelector('.in-next').addEventListener('click', () => go(1));
   let down = false, sx = 0, sl0 = 0, moved = false;
-  list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl0 = list.scrollLeft; list.classList.add('dragging'); });
-  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; list.scrollLeft = sl0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; list.classList.remove('dragging'); go(0); });
+  let vx = 0, lx = 0, lt = 0;
+  list.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; cancelAnimationFrame(anim); down = true; moved = false; sx = lx = e.clientX; lt = performance.now(); vx = 0; sl0 = list.scrollLeft; list.classList.add('dragging'); });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx, now = performance.now(); if (Math.abs(dx) > 4) moved = true; vx = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now; list.scrollLeft = sl0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; list.classList.remove('dragging');
+    const its = items(), c = list.scrollLeft - vx * 260 + list.clientWidth / 2;   // momentum: project the throw, then settle on the nearest card
+    let best = its[0], bd = 1e9; its.forEach((it) => { const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - c); if (d < bd) { bd = d; best = it; } });
+    if (best) glide(best.offsetLeft + best.offsetWidth / 2 - list.clientWidth / 2, 1000); });
   list.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
   list.addEventListener('dragstart', (e) => e.preventDefault());
+  const focus = () => { const c = list.scrollLeft + list.clientWidth / 2; items().forEach((it) => { const d = Math.min(1, Math.abs(it.offsetLeft + it.offsetWidth / 2 - c) / (it.offsetWidth + 120));
+      it.style.opacity = (1 - d * .45).toFixed(3); it.style.transform = `scale(${(1 - d * .06).toFixed(4)})`; }); };
+  list.addEventListener('scroll', focus, { passive: true }); focus();
   list.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   sl.closest('section').querySelectorAll('.in-tab').forEach((t) => t.addEventListener('click', () => setTimeout(() => { list.scrollLeft = 0; upd(); }, 0)));
   upd(); })();
