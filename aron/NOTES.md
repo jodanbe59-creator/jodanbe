@@ -465,3 +465,4 @@
 - [2안] INTERIOR 섹션 위 ARON 로고 삭제.
 - [2안] 구조 변경: Hero → Statement → Interior → About(가볍게: 흰 배경, 빛/물결/어두워짐 제거, 정의+한 줄+3열, 환자 문구 제거) → Stories → Footer. 문장 아래 ABOUT 라벨 삭제.
 - [2안] 대표님 지시: Interior는 홈에서 숨기고 메뉴 INTERIOR로만(전체화면 레이어, 슬라이더 그대로, ×/Esc). 홈: Hero → 문장 → About → Stories → Footer.
+- [2안] About을 "떨어지는 선" 스크롤 구조로: 정의 2줄 → 가운데 선이 스크롤 따라 내려가고 동그라미가 따라감 → 01 Philosophy(왼) / 02 Design(오) / 03 Promise(왼) 차례로 등장 → 끝에 ARON. 모바일은 왼쪽 선 + 오른쪽 글.
