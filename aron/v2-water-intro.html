@@ -954,7 +954,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   
 
   <section class="about-flow" id="about" aria-label="About">
-    <canvas class="af2-ripple" aria-hidden="true"></canvas>
+    <canvas class="af2-ripple af2-caustic" aria-hidden="true"></canvas>
     <span class="af2-line" aria-hidden="true"><i></i></span>
     <span class="af2-dot" aria-hidden="true"></span>
     <div class="af2-track">
@@ -2306,21 +2306,37 @@ ready.then(() => {
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
 <script>
-/* About ripples: soft concentric rings spawn along the cursor path and fade */
-(() => { const sec = document.querySelector('.about-flow'), cv = sec && sec.querySelector('.af2-ripple'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, rings = [], raf = 0, lx = -1e9, ly = -1e9, vis = false;
-  const size = () => { D = Math.min(devicePixelRatio || 1, 2); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); };
+/* About caustics (option 2): faint pool-floor light pattern drifting slowly; brightens a little near the cursor */
+(() => { const sec = document.querySelector('.about-flow'), cv = sec && sec.querySelector('.af2-caustic'); if (!cv) return;
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!gl) return;
+  const vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
+  const fs = `precision mediump float; uniform vec2 R; uniform float T; uniform vec2 M; uniform float MI;
+    float c(vec2 uv, float t){ vec2 p = mod(uv*6.2831, 6.2831) - 250.; vec2 i = p; float k = 1.; float inten = .005;
+      for (int n = 0; n < 4; n++) { float tt = t * (1. - (3.5 / float(n+1))); i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+        k += 1. / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten))); }
+      k /= 4.; k = 1.17 - pow(k, 1.4); return pow(abs(k), 8.); }
+    void main(){ vec2 uv = gl_FragCoord.xy / R.y * .55; float v = c(uv, T * .18);
+      float d = distance(gl_FragCoord.xy, M); float glow = MI * exp(-d*d / (2. * 220. * 220.));
+      float w = clamp(v, 0., 1.);                                   // bright caustic web
+      float base = .10 + .06 * glow;                                // faint water tint everywhere
+      vec3 col = mix(vec3(.80, .88, .94), vec3(1.), w);             // tint in the gaps, white in the light lines
+      float a = clamp(base + w * (.10 + .20 * glow), 0., .32);
+      gl_FragColor = vec4(col * a, a); }`;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uM = gl.getUniformLocation(pr, 'M'), uMI = gl.getUniformLocation(pr, 'MI');
+  let W = 0, H = 0, D = 1, vis = false, raf = 0, mx = -1e4, my = -1e4, tx = mx, ty = my, mi = 0, tmi = 0;
+  const size = () => { D = Math.min(devicePixelRatio || 1, 1.5); W = sec.clientWidth; H = Math.min(sec.clientHeight, 4000); cv.style.height = H + 'px'; cv.width = W * D; cv.height = H * D; gl.viewport(0, 0, cv.width, cv.height); };
   size(); new ResizeObserver(size).observe(sec);
-  new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(draw); }).observe(sec);
-  sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (Math.hypot(x - lx, y - ly) < 46) return; lx = x; ly = y; rings.push({ x, y, t: performance.now() }); if (rings.length > 40) rings.shift(); if (!raf) raf = requestAnimationFrame(draw); });
-  function draw(now) { raf = 0; ctx.clearRect(0, 0, W, H); const LIFE = 2200;
-    rings = rings.filter((g) => now - g.t < LIFE);
-    for (const g of rings) { const k = (now - g.t) / LIFE, e = 1 - Math.pow(1 - k, 3);
-      for (let j = 0; j < 3; j++) { const kk = e - j * .12; if (kk <= 0) continue; const r = 6 + kk * 150;
-        ctx.beginPath(); ctx.ellipse(g.x, g.y, r, r * .55, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(120,150,180,${(0.28 * (1 - k) * (1 - j * .3)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke(); } }
-    if (rings.length && vis) raf = requestAnimationFrame(draw); }
+  sec.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) * D; ty = (r.bottom - e.clientY) * D; tmi = 1; });
+  sec.addEventListener('pointerleave', () => { tmi = 0; });
+  const t0 = performance.now();
+  const loop = (now) => { raf = 0; if (!vis) return; mx += (tx - mx) * .08; my += (ty - my) * .08; mi += (tmi - mi) * .05;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform1f(uMI, mi);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(loop); };
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(sec);
 })();
 </script>
 </body>
