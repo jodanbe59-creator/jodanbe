@@ -459,3 +459,4 @@
 - 물방울_1안 저장: https://claude.ai/artifact/T7xx4BNzFmi54LDqPugWMA (slug d3868c36-dd48-46be-b0ef-4f3e172023bd, 고정, 수정 안 함; 파일 snapshots/물방울_1안*.html).
 - 이제부터 작업은 물방울_2안 아티팩트에서.
 - [2안] Recent Work 버튼 More Work → More Interior, 누르면 INTERIOR 화면 열림.
+- [2안] 홈 Recent Work 그리드 삭제 → 그 자리에 INTERIOR 화면(로고·탭·프로젝트 카드)을 홈 섹션으로(#interior). 메뉴 INTERIOR는 그 섹션으로 스크롤. More Interior 버튼은 그리드와 함께 사라짐. Stories 미리보기: Drop01=work-01.mp4, 02=work-02.mp4, 03=도면 svg(work-03-plan-img.svg), 04=사진 없음.
