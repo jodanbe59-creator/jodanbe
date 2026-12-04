@@ -845,6 +845,13 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 @media (max-width: 760px) { .in-slider { --cw: 78vw; } .in-arrow { display: none; } }
 .in-item { transform-origin: 50% 40%; will-change: transform, opacity; }
 .in-list { scroll-behavior: auto !important; }
+/* About, light version: white, short, no motion */
+.about-lite { background: #fff; color: #2b2b2b; padding: clamp(90px, 14vh, 160px) clamp(16px, 4vw, 64px) clamp(80px, 12vh, 140px); }
+.about-lite .ab-intro { min-height: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.about-lite .ab-entry, .about-lite .ab-entry b, .about-lite .ab-col h3 { color: #111 !important; }
+.about-lite .ab-entry i, .about-lite .ab-ph, .about-lite .ab-sep { color: #8d8b86 !important; }
+.about-lite .ab-story, .about-lite .ab-col p { color: #4a4844 !important; }
+.about-lite .ab-vline { background: #bdbcb8; }
 </style>
 </head>
 <body>
@@ -889,42 +896,12 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
         <span class="st-tick" aria-hidden="true"></span>
         <p class="st-text">The first drop in a vessel of <em>light</em>.</p>
         <span class="st-line" aria-hidden="true"></span>
-        <span class="st-label">About</span>
       </div>
       <div class="st-fx" aria-hidden="true">
         <i class="st-drop"></i><i class="st-ring"></i><i class="st-ring"></i><i class="st-ring"></i>
       </div>
     </div>
   </section>
-
-  <section class="about-layer about-sec" id="about" aria-label="About">
-  <section class="ab-intro">
-    <figure class="ab-fig"><span class="ab-beam" aria-hidden="true"><i></i></span><img src="photos/ripple-still-dark.png" alt="" aria-hidden="true"></figure>
-    <div class="ab-id">
-      <div class="ab-dict">
-        <p class="ab-entry"><i>n.</i> <b>aron</b> <span class="ab-ph">[아론]</span> <span class="ab-sep">:</span> 히브리어로 소중한 것을 담는 그릇</p>
-        <p class="ab-story">빛을 담은 그릇에 물방울 하나가 떨어지면, 파동이 일고 빛이 공간 전체로 번져갑니다.<br>아론은 공간을 빛을 담는 그릇으로, 디자인을 그 첫 물방울로 생각합니다.</p>
-      </div>
-    </div>
-    <span class="ab-vline" aria-hidden="true"></span>
-    <div class="ab-cols">
-      <div class="ab-col"><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간의 모든 사람에게 닿도록 디자인합니다</p></div>
-      <div class="ab-col"><h3>Design</h3><p>진료의 흐름과 환자의 마음을 먼저 생각한<br>편안하고 고요한 공간을 제안합니다</p></div>
-      <div class="ab-col"><h3>Promise</h3><p>개원일에 맞춘 설계 일정과<br>그대로 지을 수 있는 정확한 도면을 약속합니다</p></div>
-    </div>
-  </section>
-
-</section>
-
-
-
-
-
-
-
-
-
-
 
   <section class="in-sec" id="interior" aria-label="Interior">
   <div class="in-wrap">
@@ -936,6 +913,25 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   </div>
 
 </section>
+
+  <section class="about-lite" id="about" aria-label="About">
+  <section class="ab-intro">
+    <div class="ab-id">
+      <div class="ab-dict">
+        <p class="ab-entry"><i>n.</i> <b>aron</b> <span class="ab-ph">[아론]</span> <span class="ab-sep">:</span> 히브리어로 소중한 것을 담는 그릇</p>
+        <p class="ab-story">아론은 공간을 빛을 담는 그릇으로, 디자인을 그 첫 물방울로 생각합니다.</p>
+      </div>
+    </div>
+    <span class="ab-vline" aria-hidden="true"></span>
+    <div class="ab-cols">
+      <div class="ab-col"><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간의 모든 사람에게 닿도록 디자인합니다</p></div>
+      <div class="ab-col"><h3>Design</h3><p>머무는 사람의 흐름과 감각을 먼저 생각한<br>편안하고 고요한 공간을 제안합니다</p></div>
+      <div class="ab-col"><h3>Promise</h3><p>처음 정한 일정 그대로,<br>도면 그대로 지어지는 공간을 약속합니다</p></div>
+    </div>
+  </section>
+
+</section>
+
   <section class="c-stories" id="stories" aria-labelledby="t-stories">
     <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><video class="cs-peek-vid" muted loop playsinline preload="metadata"></video><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img="photos/work-01.mp4"><span class="cs-no">Drop 01</span><h3>Where light settles</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img="photos/work-02.mp4"><span class="cs-no">Drop 02</span><h3>Quiet by nature</h3><span class="cs-cat">Eco</span></li><li class="cs-item" data-img="photos/work-03-plan-img.svg"><span class="cs-no">Drop 03</span><h3>The softness of a curve</h3><span class="cs-cat">Form</span></li><li class="cs-item" data-img=""><span class="cs-no">Drop 04</span><h3>Texture you can feel</h3><span class="cs-cat">Touch</span></li></ol></div>
   </section>
@@ -1652,7 +1648,6 @@ if (!CAPTURE) {
       const landed = smooth(0.5, 0.56, p);
       lineEl.style.height = Math.max(0, len - landed * (land - top)) + 'px';  // on impact the line drains into the drop
       lineEl.style.top = (top + landed * (land - top)) + 'px';
-      gsap.set('.st-label', { opacity: smooth(0.52, 0.64, p), y: 8 * (1 - smooth(0.52, 0.66, p)) });
       gsap.set(dropEl, { top: top + len, scale: 1 + 0.4 * landed - 1.4 * smooth(0.56, 0.62, p), opacity: 1 - smooth(0.58, 0.64, p) });
       V.open = 0;   // no reveal after the statement: the page goes straight on to the spaces
       // the lobby comes into focus as it is uncovered
@@ -2182,27 +2177,9 @@ ready.then(() => {
   L.addEventListener('wheel', pulse, { passive: true }); L.addEventListener('touchmove', pulse, { passive: true }); })();
 </script>
 <script>
-/* top bar turns light while the dark About section sits under it */
-(() => { const a = document.getElementById('about'); if (!a) return;
-  const upd = () => { const b = a.getBoundingClientRect(); document.body.classList.toggle('on-dark', b.top < 60 && b.bottom > 60); };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
-  if (window.__lenis) window.__lenis.on('scroll', upd); setTimeout(() => { if (window.__lenis) window.__lenis.on('scroll', upd); }, 1500); upd(); })();
-</script>
-<script>
 /* menu bar: up once the hero has scrolled past, down again when you come back to it */
 (() => { const hero = document.getElementById('intro'); if (!hero) return;
   const upd = () => { const b = hero.getBoundingClientRect(); document.body.classList.toggle('bar-up', b.bottom < innerHeight * 0.5); };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
-  const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
-</script>
-<script>
-/* About background deepens from white to charcoal as the section scrolls in */
-(() => { const a = document.getElementById('about'); if (!a) return;
-  const A = [255, 255, 255], B = [22, 22, 21];
-  const upd = () => { const r = a.getBoundingClientRect(), vh = innerHeight;
-    let t = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.95))); t = t * t * (3 - 2 * t);
-    const c = A.map((v, i) => Math.round(v + (B[i] - v) * t));
-    a.style.setProperty('background', `rgb(${c[0]},${c[1]},${c[2]})`, 'important'); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
