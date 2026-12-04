@@ -812,6 +812,11 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .cs-peek { transition: opacity .35s ease !important; }
 .cs-peek-img { transform: scale(1.06); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .cs-peek.on .cs-peek-img { transform: none; }
+/* Leon North motion (overrides earlier preview styles) */
+.cs-peek { position: fixed !important; transform: translate(0, -50%) rotate(10deg) scale(.8) !important; opacity: 0; transform-origin: 50% 50%;
+  transition: opacity .3s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1) !important; }
+.cs-peek.on { opacity: 1; transform: translate(0, -50%) rotate(0deg) scale(1) !important; }
+.cs-peek-img { transform: none !important; transition: none !important; }
 </style>
 </head>
 <body>
@@ -2204,17 +2209,21 @@ ready.then(() => {
 })();
 </script>
 <script>
-/* Stories hover preview */
+/* Stories hover preview, Leon North style: fixed beside the hovered row (vertically centred on it), rotate 10deg + scale .8 + fade -> upright, full size */
 (() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek || matchMedia('(hover: none)').matches) return;
   const img = peek.querySelector('.cs-peek-img'), cat = peek.querySelector('.cs-peek-cat');
-  let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
-  const loop = () => { x += (tx - x) * .14; y += (ty - y) * .14; peek.style.transform = `translate3d(${x + 150}px, ${y}px, 0) translate(0, -50%)`; if (on || Math.abs(tx - x) > .5) raf = requestAnimationFrame(loop); else raf = 0; };
+  let cur = null;
+  const place = (li) => { const r = li.getBoundingClientRect(), l = list.getBoundingClientRect();
+    peek.style.left = Math.round(l.right - l.width * 0.18) + 'px'; peek.style.top = Math.round(r.top + r.height / 2) + 'px'; };
   list.querySelectorAll('.cs-item').forEach((li) => {
-    li.addEventListener('mouseenter', (e) => { const src = li.dataset.img; img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; peek.classList.toggle('has-img', !!src);
-      cat.textContent = (li.querySelector('.cs-cat') || {}).textContent || ''; if (!on) { x = e.clientX; y = e.clientY; } on = true; peek.classList.add('on'); if (!raf) loop(); });
+    li.addEventListener('mouseenter', () => { cur = li; const src = li.dataset.img;
+      img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; peek.classList.toggle('has-img', !!src);
+      cat.textContent = (li.querySelector('.cs-cat') || {}).textContent || '';
+      peek.classList.remove('on'); void peek.offsetWidth; place(li); peek.classList.add('on'); });
   });
-  list.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
-  list.addEventListener('mouseleave', () => { on = false; peek.classList.remove('on'); });
+  list.addEventListener('mouseleave', () => { cur = null; peek.classList.remove('on'); });
+  addEventListener('scroll', () => { if (cur) place(cur); }, { passive: true });
+  if (window.__lenis) window.__lenis.on('scroll', () => { if (cur) place(cur); });
 })();
 </script>
 </body>
