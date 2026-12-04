@@ -456,3 +456,5 @@
 - Stories 번호: 로마 숫자 → DROP 01~04 (Jost 대문자).
 - Drop 번호 사이트 전체 통일: Recent Work, INTERIOR, stories.html. stories.html 8개 제목 감각형으로 교체(5~8: Space to breathe/Void, The sound of silence/Calm, Shaped by hand/Craft, Made to stay/Time).
 - 홈 Stories의 More Stories 버튼 삭제(스토리 4개뿐).
+- 물방울_1안 저장: https://claude.ai/artifact/T7xx4BNzFmi54LDqPugWMA (slug d3868c36-dd48-46be-b0ef-4f3e172023bd, 고정, 수정 안 함; 파일 snapshots/물방울_1안*.html).
+- 이제부터 작업은 물방울_2안 아티팩트에서.
