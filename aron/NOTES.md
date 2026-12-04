@@ -458,3 +458,4 @@
 - 홈 Stories의 More Stories 버튼 삭제(스토리 4개뿐).
 - 물방울_1안 저장: https://claude.ai/artifact/T7xx4BNzFmi54LDqPugWMA (slug d3868c36-dd48-46be-b0ef-4f3e172023bd, 고정, 수정 안 함; 파일 snapshots/물방울_1안*.html).
 - 이제부터 작업은 물방울_2안 아티팩트에서.
+- [2안] Recent Work 버튼 More Work → More Interior, 누르면 INTERIOR 화면 열림.
