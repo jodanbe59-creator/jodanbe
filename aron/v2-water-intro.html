@@ -896,6 +896,10 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .af2-end small { display: block; margin-top: 10px; font: italic 400 15px/1 "Cormorant Garamond", serif; letter-spacing: .04em; color: #8d8b86; padding-left: 0; }
 .af2-end { text-align: center; bottom: -70px !important; }
 .about-flow { padding-bottom: clamp(100px, 14vh, 150px) !important; }
+/* About: cursor ripples on the "water" behind the falling line (option 1) */
+.af2-ripple { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.about-flow > .af2-line, .about-flow > .af2-dot, .af2-track { z-index: 1; }
+.af2-track { position: relative; }
 </style>
 </head>
 <body>
@@ -950,6 +954,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   
 
   <section class="about-flow" id="about" aria-label="About">
+    <canvas class="af2-ripple" aria-hidden="true"></canvas>
     <span class="af2-line" aria-hidden="true"><i></i></span>
     <span class="af2-dot" aria-hidden="true"></span>
     <div class="af2-track">
@@ -2299,6 +2304,24 @@ ready.then(() => {
     const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py >= tTop + n.offsetTop + 10)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
+</script>
+<script>
+/* About ripples: soft concentric rings spawn along the cursor path and fade */
+(() => { const sec = document.querySelector('.about-flow'), cv = sec && sec.querySelector('.af2-ripple'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, rings = [], raf = 0, lx = -1e9, ly = -1e9, vis = false;
+  const size = () => { D = Math.min(devicePixelRatio || 1, 2); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * D; cv.height = H * D; ctx.setTransform(D, 0, 0, D, 0, 0); };
+  size(); new ResizeObserver(size).observe(sec);
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(draw); }).observe(sec);
+  sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.hypot(x - lx, y - ly) < 46) return; lx = x; ly = y; rings.push({ x, y, t: performance.now() }); if (rings.length > 40) rings.shift(); if (!raf) raf = requestAnimationFrame(draw); });
+  function draw(now) { raf = 0; ctx.clearRect(0, 0, W, H); const LIFE = 2200;
+    rings = rings.filter((g) => now - g.t < LIFE);
+    for (const g of rings) { const k = (now - g.t) / LIFE, e = 1 - Math.pow(1 - k, 3);
+      for (let j = 0; j < 3; j++) { const kk = e - j * .12; if (kk <= 0) continue; const r = 6 + kk * 150;
+        ctx.beginPath(); ctx.ellipse(g.x, g.y, r, r * .55, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(120,150,180,${(0.28 * (1 - k) * (1 - j * .3)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke(); } }
+    if (rings.length && vis) raf = requestAnimationFrame(draw); }
+})();
 </script>
 </body>
 </html>
