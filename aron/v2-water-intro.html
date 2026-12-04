@@ -802,6 +802,12 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .cs-peek-cat { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 Jost, Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8d8b86; }
 .cs-peek.has-img .cs-peek-cat { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
 @media (hover: none) { .cs-peek { display: none; } }
+/* Stories preview, Leon North style: tall 2:3 image ~150px right of the cursor, vertically centred on it; title greys and shows ↗ */
+.cs-peek { width: clamp(260px, 26vw, 400px) !important; aspect-ratio: 2 / 3 !important; border-radius: 4px; }
+.cs-item h3 { position: relative; display: inline-block; }
+.cs-item h3::after { content: "↗"; position: absolute; left: 100%; top: 50%; margin-left: 14px; transform: translate(-6px, -50%); opacity: 0; font-weight: 300; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+.cs-item:hover h3 { opacity: 1 !important; color: #8d8b86; }
+.cs-item:hover h3::after { opacity: 1; transform: translate(0, -50%); }
 </style>
 </head>
 <body>
@@ -2198,7 +2204,7 @@ ready.then(() => {
 (() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek || matchMedia('(hover: none)').matches) return;
   const img = peek.querySelector('.cs-peek-img'), cat = peek.querySelector('.cs-peek-cat');
   let tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
-  const loop = () => { x += (tx - x) * .14; y += (ty - y) * .14; peek.style.transform = `translate3d(${x + 30}px, ${y - 40}px, 0) translate(0, -50%) scale(${on ? 1 : .92})`; if (on || Math.abs(tx - x) > .5) raf = requestAnimationFrame(loop); else raf = 0; };
+  const loop = () => { x += (tx - x) * .14; y += (ty - y) * .14; peek.style.transform = `translate3d(${x + 150}px, ${y}px, 0) translate(0, -50%) scale(${on ? 1 : .96})`; if (on || Math.abs(tx - x) > .5) raf = requestAnimationFrame(loop); else raf = 0; };
   list.querySelectorAll('.cs-item').forEach((li) => {
     li.addEventListener('mouseenter', (e) => { const src = li.dataset.img; img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; peek.classList.toggle('has-img', !!src);
       cat.textContent = (li.querySelector('.cs-cat') || {}).textContent || ''; if (!on) { x = e.clientX; y = e.clientY; } on = true; peek.classList.add('on'); if (!raf) loop(); });
