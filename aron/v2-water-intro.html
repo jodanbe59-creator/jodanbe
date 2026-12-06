@@ -944,6 +944,19 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .in-inline { position: relative; background: #fff; }
 .in-inline .ix-wrap { padding-left: clamp(70px, 7vw, 110px) !important; padding-right: clamp(40px, 5vw, 80px) !important; }
 .in-inline .ix-back { position: sticky; top: 20px; display: inline-block; margin: 0 0 30px; }
+/* cards: text hidden on the photo, revealed with a soft dark veil on hover; cards stacked tightly */
+.ix-list { gap: clamp(16px, 2vw, 24px) !important; }
+.ix-card .ix-ph { position: relative; overflow: hidden; opacity: 1 !important; }
+.ix-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: clamp(22px, 3vw, 36px); background: rgba(10,10,10,.0); color: #fff; opacity: 0; transition: opacity .5s ease, background .5s ease; }
+.ix-card:hover .ix-ov, .ix-card:focus-visible .ix-ov { opacity: 1; background: rgba(10,10,10,.45); }
+.ix-ov > * { transform: translateY(10px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.ix-card:hover .ix-ov > *, .ix-card:focus-visible .ix-ov > * { transform: none; }
+.ix-ov .ix-tag { margin: 0; border-color: rgba(255,255,255,.8); color: #fff; }
+.ix-ov .ix-title { margin: 14px 0 0; color: #fff; }
+.ix-ov .ix-sum { margin: 10px 0 0; color: rgba(255,255,255,.82); }
+.ix-ov .ix-more { margin: 18px 0 0; border-color: #fff; color: #fff; }
+.ix-card:hover .ix-ov .ix-more { background: #fff; color: #111; }
+@media (hover: none) { .ix-ov { opacity: 1; background: rgba(10,10,10,.38); } .ix-ov > * { transform: none; } }
 </style>
 </head>
 <body>
@@ -1014,25 +1027,22 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
     <button type="button" class="ix-back" hidden>← Interior</button>
     <div class="ix-list">
       <article class="ix-card" data-k="kh" tabindex="0" role="button" aria-label="경희온생한의원 자세히 보기">
-        <div class="ix-ph" style="background-image:url(photos/interior/kh-d.jpg);background-position:50% 30%"></div>
-        <span class="ix-tag">CLINIC</span>
+        <div class="ix-ph" style="background-image:url(photos/interior/kh-d.jpg);background-position:50% 30%"><div class="ix-ov"><span class="ix-tag">CLINIC</span>
         <h3 class="ix-title">경희온생한의원</h3>
         <p class="ix-sum">빛과 여백으로 정돈한 첫인상.<br>하얀 벽 위에 따뜻한 간판 빛 하나만 남겨, 공간이 스스로 조용히 말하도록 했습니다.</p>
-        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span></div></div>
       </article>
       <article class="ix-card" data-k="gm" tabindex="0" role="button" aria-label="광명마디원정형외과 자세히 보기">
-        <div class="ix-ph"></div>
-        <span class="ix-tag">CLINIC</span>
+        <div class="ix-ph"><div class="ix-ov"><span class="ix-tag">CLINIC</span>
         <h3 class="ix-title">광명마디원정형외과</h3>
         <p class="ix-sum">움직임이 머무는 공간.<br>넓게 열린 동선과 단정한 선이 흐름을 만들고, 부드러운 빛이 그 사이를 채웁니다.</p>
-        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span></div></div>
       </article>
       <article class="ix-card" data-k="ds" tabindex="0" role="button" aria-label="다산에이아이정형외과 자세히 보기">
-        <div class="ix-ph"></div>
-        <span class="ix-tag">CLINIC</span>
+        <div class="ix-ph"><div class="ix-ov"><span class="ix-tag">CLINIC</span>
         <h3 class="ix-title">다산에이아이정형외과</h3>
         <p class="ix-sum">기술과 온기 사이.<br>차분한 소재 위에 정확한 빛을 더해, 단단하면서도 편안한 인상을 남겼습니다.</p>
-        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span></div></div>
       </article>
     </div>
     <section class="ix-detail" data-k="kh" aria-label="경희온생한의원" hidden>
