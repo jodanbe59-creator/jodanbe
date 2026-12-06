@@ -479,3 +479,4 @@
 - [2안] INTERIOR를 다시 홈으로: Meaning 바로 다음 섹션(#interior). 메뉴 INTERIOR는 스크롤 이동. 상세는 섹션 안에서 열림(← Interior로 복귀). 왼쪽 라벨에 Interior 추가. 홈 순서: Hero → Meaning → Interior → Stories → Contact.
 - [2안] INTERIOR 카드: 태그·제목·소개·더 많이 보기를 사진 위로 올리고 평소엔 숨김 → 마우스 올리면 사진이 살짝 어두워지며 글이 떠오름. 카드 간격 좁혀 사진 3장 바로 세로로 이어지게. 터치 기기는 항상 보임.
 - [2안] 히어로 영상 부드럽게: intro-loop.mp4를 1.4배속 구워넣고 60fps 보간(minterpolate) → 재생속도 1.0. intro-drop.mp4도 60fps 보간 + 키프레임 6프레임마다(스크롤 탐색 끊김 감소). 스크롤 추적 완화(0.6→0.22). 원본 영상은 git 이력에 있음. 1안은 예전 영상 그대로.
+- [2안] Meaning 여백 정리(1+2): 문장 구간 높이 112vh→80vh, About 트랙 150vh→120vh, Philosophy 위치 14%→9%. 선 오른쪽 맨 위에 "aron — a vessel / 소중한 것을 담는 그릇" 작은 노트(선이 지나가면 나타남).

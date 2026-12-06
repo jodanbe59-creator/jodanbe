@@ -957,6 +957,12 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .ix-ov .ix-more { margin: 18px 0 0; border-color: #fff; color: #fff; }
 .ix-card:hover .ix-ov .ix-more { background: #fff; color: #111; }
 @media (hover: none) { .ix-ov { opacity: 1; background: rgba(10,10,10,.38); } .ix-ov > * { transform: none; } }
+/* tighter Meaning: shorter gap under the sentence, ideas start sooner, a small "aron — a vessel" note rides the line */
+#statement { height: calc(80vh + 44px) !important; }
+.af2-track { height: 120vh !important; }
+.af2-note { width: auto !important; margin: 0; font: italic 400 17px/1.2 "Cormorant Garamond", serif; color: #4a4844; letter-spacing: .02em; }
+.af2-note i { font-style: italic; color: #111; }
+.af2-note span { display: block; margin-top: 8px; font: 300 12px/1 "Noto Sans KR", sans-serif; font-style: normal; letter-spacing: .04em; color: #8d8b86; }
 </style>
 </head>
 <body>
@@ -1016,9 +1022,10 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
     <span class="af2-line" aria-hidden="true"><i></i></span>
     <span class="af2-dot" aria-hidden="true"></span>
     <div class="af2-track">
-            <div class="af2-node l"><span class="af2-k">01</span><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간 전체에 닿도록 디자인합니다.</p></div>
-      <div class="af2-node r"><span class="af2-k">02</span><h3>Design</h3><p>머무는 사람의 흐름과 감각을 먼저 생각한<br>편안하고 고요한 공간을 제안합니다.</p></div>
-      <div class="af2-node l"><span class="af2-k">03</span><h3>Promise</h3><p>처음 정한 일정 그대로,<br>도면 그대로 지어지는 공간을 약속합니다.</p></div>
+            <p class="af2-node r af2-note" style="top:0"><i>aron</i> — a vessel<span>소중한 것을 담는 그릇</span></p>
+      <div class="af2-node l" style="top:9%"><span class="af2-k">01</span><h3>Philosophy</h3><p>물방울 하나가 번져가듯,<br>처음 그은 선이 공간 전체에 닿도록 디자인합니다.</p></div>
+      <div class="af2-node r" style="top:40%"><span class="af2-k">02</span><h3>Design</h3><p>머무는 사람의 흐름과 감각을 먼저 생각한<br>편안하고 고요한 공간을 제안합니다.</p></div>
+      <div class="af2-node l" style="top:71%"><span class="af2-k">03</span><h3>Promise</h3><p>처음 정한 일정 그대로,<br>도면 그대로 지어지는 공간을 약속합니다.</p></div>
     </div>
   </section>
 
