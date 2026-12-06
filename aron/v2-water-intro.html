@@ -900,6 +900,12 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .af2-ripple { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .about-flow > .af2-line, .about-flow > .af2-dot, .af2-track { z-index: 1; }
 .af2-track { position: relative; }
+/* left section label: names the section on screen, in the same order as the menu */
+.sec-label { position: fixed; left: clamp(16px, 2.6vw, 40px); top: 50%; z-index: 15; transform: translateY(-50%); pointer-events: none; height: 1.2em; }
+.sec-label span { position: absolute; left: 0; top: 0; white-space: nowrap; font: 400 12px/1 Jost, Inter, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #6b6964; opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); writing-mode: vertical-rl; rotate: 180deg; }
+.sec-label span.on { opacity: 1; transform: none; }
+.af2-caustic { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); }
+@media (max-width: 760px) { .sec-label { display: none; } }
 </style>
 </head>
 <body>
@@ -924,15 +930,16 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 <a class="logo" href="#intro" aria-label="ARON, 맨 위로"><svg class="aron-mark am-top" viewBox="-8 20 826 240" role="img" aria-label="ARON" shape-rendering="geometricPrecision"><defs><linearGradient id="amg-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M93.32 40.00 L106.68 40.00 L23.34 240.00 L16.66 240.00 Z M92.66 40.00 L115.34 40.00 L189.20 240.00 L178.80 240.00 Z" fill="currentColor"/><path d="M230 46.075 H300 A43.925 43.925 0 0 1 300 133.925 H274" fill="none" stroke="currentColor" stroke-width="12.15"/><path d="M230.00 40.00 L300.00 40.00 L300.00 52.15 L230.00 55.19 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="4.95"/><path d="M281.61 133.93 L302.39 133.93 L359.67 240.00 L348.33 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M427.74 170.39 A74.72 90.10 -24.0 1 1 564.26 109.61 A74.72 90.10 -24.0 1 1 427.74 170.39 Z" fill="url(#amg-top)" fill-rule="evenodd"/><path d="M638.00 40.00 L643.40 40.00 L647.00 240.00 L638.00 240.00 Z M762.60 40.00 L768.00 40.00 L768.00 240.00 L759.00 240.00 Z M638.00 40.00 L654.80 40.00 L768.00 240.00 L747.00 240.00 Z" fill="url(#amg-top)"/><path d="M0 0" fill="url(#amg-top)"/></g></svg></a>
 <header class="topbar">
   <nav class="menu" aria-label="메뉴">
-    <button type="button" class="menu-link" data-open="about" aria-controls="about">ABOUT</button>
-    <button type="button" class="menu-link" data-open="interior" aria-controls="interior">INTERIOR</button>
+    <button type="button" class="menu-link" data-open="about" aria-controls="statement">MEANING</button>
     <a class="menu-link" href="#stories">STORIES</a>
+    <button type="button" class="menu-link" data-open="interior" aria-controls="interior">INTERIOR</button>
     <a class="menu-link" href="#contact">CONTACT</a>
     <a class="menu-link" href="#follow">FOLLOW</a>
   </nav>
 </header>
 
 <main>
+  <div class="sec-label" aria-hidden="true"><span data-for="statement">Meaning</span><span data-for="stories">Stories</span><span data-for="contact">Contact</span></div>
   <section id="intro" aria-label="ARON"></section>
 
 
@@ -2203,7 +2210,7 @@ ready.then(() => {
 <script>
 (() => { const L = document.getElementById('about'), btn = document.querySelector('[data-open="about"]'); if (!L) return;
   /* ABOUT menu scrolls down to the section; the light fades in when the section comes into view */
-  if (btn) btn.addEventListener('click', () => { if (window.__lenis) window.__lenis.scrollTo(L, { duration: 1.6 }); else L.scrollIntoView({ behavior: 'smooth' }); });
+  if (btn) btn.addEventListener('click', () => { const T = document.getElementById('statement') || L; if (window.__lenis) window.__lenis.scrollTo(T, { duration: 1.6 }); else T.scrollIntoView({ behavior: 'smooth' }); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { L.classList.add('open', 'play', 's1', 's2'); io.disconnect(); } }), { threshold: 0.35 });
   io.observe(L); })();
 </script>
@@ -2337,6 +2344,17 @@ ready.then(() => {
     gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(loop); };
   new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(sec);
 })();
+</script>
+<script>
+/* left section label follows the scroll: Meaning (statement + About) → Stories → Contact */
+(() => { const box = document.querySelector('.sec-label'); if (!box) return;
+  const spans = [...box.querySelectorAll('span')], about = document.getElementById('about');
+  const zones = [['statement', ['statement', 'about']], ['stories', ['stories']], ['contact', ['contact']]];
+  const upd = () => { const mid = innerHeight * .5; let cur = null;
+    for (const [key, ids] of zones) for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) cur = key; }
+    spans.forEach((sp) => sp.classList.toggle('on', sp.dataset.for === cur)); };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
 </body>
 </html>

@@ -473,3 +473,4 @@
 - [2안] About 끝 "ARON / a vessel" 삭제.
 - [2안] garcy 참고: 문장 "The first drop…"이 화면에 들어올 때마다 굵은 픽셀 → 선명한 글자로 맺힘(SVG pixelate 필터, 1.1초). About(Philosophy부터) 배경 #080808 + 지지직 디더 노이즈(4px 픽셀, 14fps), 마우스 주변이 밝아짐. 선·글자 밝은색으로. 물빛 코스틱은 제거.
 - [2안] garcy 픽셀 문장 + 검정 About/디더 노이즈 되돌림(별로). About은 흰 배경 + 물빛 일렁임 상태로 복귀.
+- [2안] 왼쪽 고정 섹션 라벨(세로 글씨, 숫자 없음): Meaning(문장+About) → Stories → Contact, 스크롤 따라 바뀜. 메뉴 순서 맞춤: MEANING · STORIES · INTERIOR · CONTACT · FOLLOW (MEANING은 문장으로 스크롤). 물빛 배경 위아래 경계 부드럽게 사라지게.
