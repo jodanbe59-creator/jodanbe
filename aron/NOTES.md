@@ -481,3 +481,4 @@
 - [2안] 히어로 영상 부드럽게: intro-loop.mp4를 1.4배속 구워넣고 60fps 보간(minterpolate) → 재생속도 1.0. intro-drop.mp4도 60fps 보간 + 키프레임 6프레임마다(스크롤 탐색 끊김 감소). 스크롤 추적 완화(0.6→0.22). 원본 영상은 git 이력에 있음. 1안은 예전 영상 그대로.
 - [2안] Meaning 여백 정리(1+2): 문장 구간 높이 112vh→80vh, About 트랙 150vh→120vh, Philosophy 위치 14%→9%. 선 오른쪽 맨 위에 "aron — a vessel / 소중한 것을 담는 그릇" 작은 노트(선이 지나가면 나타남).
 - [2안] Meaning 글자 키움: 노트 최대 26px(한글 14px), 제목 최대 50px, 설명 최대 17px.
+- [2안] Meaning 설명 전부 영어로: Philosophy "As a single drop ripples outward, / the first line we draw reaches the whole space." Design "We begin with how people move and feel, / and shape spaces that are calm and at ease." Promise "On the schedule we set at the start, / built exactly as drawn." 노트 "Hebrew — that which holds what is precious".
