@@ -476,3 +476,4 @@
 - [2안] 왼쪽 고정 섹션 라벨(세로 글씨, 숫자 없음): Meaning(문장+About) → Stories → Contact, 스크롤 따라 바뀜. 메뉴 순서 맞춤: MEANING · STORIES · INTERIOR · CONTACT · FOLLOW (MEANING은 문장으로 스크롤). 물빛 배경 위아래 경계 부드럽게 사라지게.
 - [2안] 메뉴 순서: MEANING · INTERIOR · STORIES · CONTACT · FOLLOW.
 - [2안] INTERIOR 새 구조(APF 참고): 왼쪽에 대표 3곳 카드 세로(사진·태그·세리프 제목·소개 2줄·"더 많이 보기" 버튼). 누르면 상세(왼쪽 고정 사진+태그+큰 제목, 오른쪽 세리프 본문 들여쓰기, 위치/면적/완공). ← Interior로 목록 복귀. 슬라이더 제거. 소개·본문은 임시 문구(경희온생만 본문 3문단).
+- [2안] INTERIOR를 다시 홈으로: Meaning 바로 다음 섹션(#interior). 메뉴 INTERIOR는 스크롤 이동. 상세는 섹션 안에서 열림(← Interior로 복귀). 왼쪽 라벨에 Interior 추가. 홈 순서: Hero → Meaning → Interior → Stories → Contact.
