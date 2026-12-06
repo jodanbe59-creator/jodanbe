@@ -906,6 +906,40 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .sec-label span.on { opacity: 1; transform: none; }
 .af2-caustic { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); }
 @media (max-width: 760px) { .sec-label { display: none; } }
+/* INTERIOR: 3 representative projects stacked on the left (APF style cards); click opens a split detail */
+.in-pop { justify-content: flex-start !important; }
+.ix-wrap { max-width: 1400px; margin: 0 auto; padding: clamp(80px, 11vh, 120px) clamp(20px, 3vw, 40px) 80px !important; }
+.ix-list { width: min(100%, 560px); display: flex; flex-direction: column; gap: clamp(60px, 9vh, 100px); }
+.ix-card { cursor: pointer; outline: none; }
+.ix-card .ix-ph { aspect-ratio: 540 / 420; background: #eeedea center / cover no-repeat; transition: opacity .4s ease; }
+.ix-card:hover .ix-ph, .ix-card:focus-visible .ix-ph { opacity: .88; }
+.ix-tag { display: inline-block; margin: 14px 0 0 68px; padding: 6px 10px; border: 1px solid #2b2b2b; font: 400 11px/1 Inter, Jost, sans-serif; letter-spacing: .04em; color: #111; }
+.ix-title { margin: 22px 0 0 68px; font: 400 clamp(26px, 2.4vw, 34px)/1.12 "Cormorant Garamond", "Noto Serif KR", serif; color: #111; word-break: keep-all; }
+.ix-sum { margin: 16px 0 0 68px; max-width: 400px; font: 400 15px/1.55 "Noto Sans KR", Inter, sans-serif; color: #7c7a72; word-break: keep-all; }
+.ix-card:hover .ix-title { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.ix-detail { display: grid; grid-template-columns: minmax(0, 650px) minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); align-items: start; }
+.ix-detail[hidden] { display: none; }
+.ix-d-left { position: sticky; top: 30px; }
+.ix-d-left .ix-ph { aspect-ratio: 665 / 474; background: #eeedea center / cover no-repeat; }
+.ix-d-left .ix-tag { margin-left: 0; margin-top: 50px; }
+.ix-d-title { margin: 30px 0 0; font: 400 clamp(40px, 4.4vw, 68px)/1.04 "Cormorant Garamond", "Noto Serif KR", serif; letter-spacing: -.01em; color: #111; word-break: keep-all; }
+.ix-d-en { margin: 14px 0 0; font: italic 400 18px/1 "Cormorant Garamond", serif; color: #8d8b86; }
+.ix-d-right { padding-top: 6px; }
+.ix-d-right p { margin: 0 0 1.4em; text-indent: 3em; font: 400 clamp(18px, 1.55vw, 24px)/1.6 "Noto Serif KR", "Cormorant Garamond", serif; color: #111; word-break: keep-all; }
+.ix-meta { margin: 60px 0 0; display: flex; gap: 40px; font: 400 11px/1.6 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #8d8b86; }
+.ix-meta dt { color: #8d8b86; } .ix-meta dd { margin: 4px 0 0; color: #111; }
+.ix-back { all: unset; cursor: pointer; position: fixed; left: clamp(20px, 3vw, 40px); top: 26px; z-index: 3; font: 400 12px/1 Inter, Jost, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #111; }
+.ix-back:hover { opacity: .5; }
+.ix-wrap.is-detail .ix-list { display: none; }
+@media (max-width: 860px) { .ix-detail { grid-template-columns: 1fr; } .ix-d-left { position: static; } .ix-tag, .ix-title, .ix-sum { margin-left: 0; } }
+.ix-back[hidden] { display: none !important; }
+.ix-more { display: inline-flex; align-items: center; gap: 12px; margin: 26px 0 0 68px; padding: 12px 20px; border: 1px solid #2b2b2b; border-radius: 999px; font: 400 13px/1 "Noto Sans KR", Inter, sans-serif; letter-spacing: .02em; color: #111; transition: background .35s ease, color .35s ease; }
+.ix-more i { position: relative; display: block; width: 22px; height: 1px; background: currentColor; transition: width .35s cubic-bezier(.2,.7,.2,1); }
+.ix-more i::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.ix-card:hover .ix-more, .ix-card:focus-visible .ix-more { background: #111; color: #fff; }
+.ix-card:hover .ix-more i { width: 32px; }
+.ix-card:hover .ix-title { text-decoration: none !important; }
+@media (max-width: 860px) { .ix-more { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -984,12 +1018,67 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 
 <div class="in-sec in-pop" id="interior" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Interior" aria-hidden="true">
   <button type="button" class="projects-close in-close" aria-label="닫기">×</button>
-  <div class="in-wrap">
-    <nav class="in-tabs" aria-label="분류">
-      <button type="button" class="in-tab is-on" data-f="clinic">CLINIC<i></i></button>
-    </nav>
-    <p class="in-drag">CLICK &amp; DRAG</p><div class="in-slider"><button type="button" class="in-arrow in-prev" aria-label="이전">&#8249;</button><ul class="in-list"><li class="in-item" data-cat="clinic"><a class="in-card has-photo" href="#" data-key="p1"><span class="in-ph" aria-hidden="true" style="--img:url(photos/interior/kh-d.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-ph in-ph2" aria-hidden="true" style="--img:url(photos/interior/kh-a2.jpg); --pos: 50% 28%; --zoom: 1.12; --org: 78% 28%"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 01</span></a><p class="in-cap"><b>경희온생한의원</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p2"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 02</span></a><p class="in-cap"><b>광명마디원정형외과</b><span>CLINIC</span></p></li><li class="in-item" data-cat="clinic"><a class="in-card" href="#" data-key="p3"><span class="in-ph" aria-hidden="true"></span><span class="in-gra" aria-hidden="true"></span><span class="in-no">Drop 03</span></a><p class="in-cap"><b>다산에이아이정형외과</b><span>CLINIC</span></p></li></ul><button type="button" class="in-arrow in-next" aria-label="다음">&#8250;</button><div class="in-bar"><i></i></div></div>
-    <p class="in-empty" hidden>이 분류의 프로젝트는 준비 중입니다.</p>
+  <div class="in-wrap ix-wrap">
+    <div class="ix-list">
+      <article class="ix-card" data-k="kh" tabindex="0" role="button" aria-label="경희온생한의원 자세히 보기">
+        <div class="ix-ph" style="background-image:url(photos/interior/kh-d.jpg);background-position:50% 30%"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h3 class="ix-title">경희온생한의원</h3>
+        <p class="ix-sum">빛과 여백으로 정돈한 첫인상.<br>하얀 벽 위에 따뜻한 간판 빛 하나만 남겨, 공간이 스스로 조용히 말하도록 했습니다.</p>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+      </article>
+      <article class="ix-card" data-k="gm" tabindex="0" role="button" aria-label="광명마디원정형외과 자세히 보기">
+        <div class="ix-ph"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h3 class="ix-title">광명마디원정형외과</h3>
+        <p class="ix-sum">움직임이 머무는 공간.<br>넓게 열린 동선과 단정한 선이 흐름을 만들고, 부드러운 빛이 그 사이를 채웁니다.</p>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+      </article>
+      <article class="ix-card" data-k="ds" tabindex="0" role="button" aria-label="다산에이아이정형외과 자세히 보기">
+        <div class="ix-ph"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h3 class="ix-title">다산에이아이정형외과</h3>
+        <p class="ix-sum">기술과 온기 사이.<br>차분한 소재 위에 정확한 빛을 더해, 단단하면서도 편안한 인상을 남겼습니다.</p>
+        <span class="ix-more">더 많이 보기<i aria-hidden="true"></i></span>
+      </article>
+    </div>
+    <section class="ix-detail" data-k="kh" aria-label="경희온생한의원" hidden>
+      <div class="ix-d-left">
+        <div class="ix-ph" style="background-image:url(photos/interior/kh-d.jpg);background-position:50% 30%"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h2 class="ix-d-title">경희온생한의원</h2>
+        <p class="ix-d-en">Kyunghee Onsaeng</p>
+      </div>
+      <div class="ix-d-right">
+        <p>문을 열기 전, 복도에서 먼저 보이는 것은 빛입니다. 하얀 벽을 따라 번지는 간판의 온기가 이 공간의 첫 문장이 되도록 했습니다.</p><p>유리 너머로 보이는 내부는 곡선과 간접광으로 이어집니다. 모서리를 덜어내고 빛의 층을 겹쳐, 머무는 동안 시선이 부드럽게 흐르도록 설계했습니다.</p><p>소재는 최소한으로, 색은 한 가지 톤으로. 시간이 지나도 고요하게 남는 공간을 목표로 했습니다.</p>
+        <dl class="ix-meta"><div><dt>Location</dt><dd>—</dd></div><div><dt>Area</dt><dd>—</dd></div><div><dt>Completed</dt><dd>—</dd></div></dl>
+      </div>
+    </section>
+    <section class="ix-detail" data-k="gm" aria-label="광명마디원정형외과" hidden>
+      <div class="ix-d-left">
+        <div class="ix-ph"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h2 class="ix-d-title">광명마디원정형외과</h2>
+        <p class="ix-d-en">Gwangmyeong Madione</p>
+      </div>
+      <div class="ix-d-right">
+        <p>사진과 내용은 준비 중입니다.</p>
+        <dl class="ix-meta"><div><dt>Location</dt><dd>—</dd></div><div><dt>Area</dt><dd>—</dd></div><div><dt>Completed</dt><dd>—</dd></div></dl>
+      </div>
+    </section>
+    <section class="ix-detail" data-k="ds" aria-label="다산에이아이정형외과" hidden>
+      <div class="ix-d-left">
+        <div class="ix-ph"></div>
+        <span class="ix-tag">CLINIC</span>
+        <h2 class="ix-d-title">다산에이아이정형외과</h2>
+        <p class="ix-d-en">Dasan AI Orthopedics</p>
+      </div>
+      <div class="ix-d-right">
+        <p>사진과 내용은 준비 중입니다.</p>
+        <dl class="ix-meta"><div><dt>Location</dt><dd>—</dd></div><div><dt>Area</dt><dd>—</dd></div><div><dt>Completed</dt><dd>—</dd></div></dl>
+      </div>
+    </section>
+    <button type="button" class="ix-back" hidden>← Interior</button>
   </div>
 
 </div>
@@ -2355,6 +2444,16 @@ ready.then(() => {
     spans.forEach((sp) => sp.classList.toggle('on', sp.dataset.for === cur)); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
+</script>
+<script>
+/* INTERIOR: open a project's detail from its card; back returns to the list */
+(() => { const L = document.getElementById('interior'), wrap = L && L.querySelector('.ix-wrap'); if (!wrap) return;
+  const back = wrap.querySelector('.ix-back');
+  const show = (k) => { wrap.querySelectorAll('.ix-detail').forEach((d) => d.hidden = d.dataset.k !== k); wrap.classList.toggle('is-detail', !!k); back.hidden = !k; L.scrollTop = 0; };
+  wrap.querySelectorAll('.ix-card').forEach((c) => { c.addEventListener('click', () => show(c.dataset.k)); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.dataset.k); } }); });
+  back.addEventListener('click', () => show(null));
+  document.querySelector('[data-open="interior"]')?.addEventListener('click', () => show(null));
+})();
 </script>
 </body>
 </html>
