@@ -482,3 +482,4 @@
 - [2안] Meaning 여백 정리(1+2): 문장 구간 높이 112vh→80vh, About 트랙 150vh→120vh, Philosophy 위치 14%→9%. 선 오른쪽 맨 위에 "aron — a vessel / 소중한 것을 담는 그릇" 작은 노트(선이 지나가면 나타남).
 - [2안] Meaning 글자 키움: 노트 최대 26px(한글 14px), 제목 최대 50px, 설명 최대 17px.
 - [2안] Meaning 설명 전부 영어로: Philosophy "As a single drop ripples outward, / the first line we draw reaches the whole space." Design "We begin with how people move and feel, / and shape spaces that are calm and at ease." Promise "On the schedule we set at the start, / built exactly as drawn." 노트 "Hebrew — that which holds what is precious".
+- [2안] 왼쪽 섹션 라벨(MEANING/INTERIOR/STORIES/CONTACT) 세리프(Cormorant 500) 18~24px로 키움.
