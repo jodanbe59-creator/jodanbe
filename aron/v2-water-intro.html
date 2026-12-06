@@ -1906,7 +1906,7 @@ const video = document.querySelector('.mist-video');
 if (video) {
   // load the short film whole, so seeking works on any host (no HTTP range requests needed)
   // before scroll: a seamless ripple-only loop (intro-loop.mp4) keeps the water moving the whole time
-  const LOOP_SPEED = 1.4;   // pre-scroll ripple loop plays a little faster
+  const LOOP_SPEED = 1;   // speed (1.4x) and 60fps smoothing are baked into intro-loop.mp4
   const startLoop = (src) => { video.src = src; video.defaultPlaybackRate = LOOP_SPEED; video.playbackRate = LOOP_SPEED; video.play().catch(() => {}); };
   video.addEventListener('play', () => { video.playbackRate = LOOP_SPEED; });
   const startScrub = (src) => { scrubVideo.src = src; scrubVideo.load(); };
@@ -2019,8 +2019,8 @@ gsap.ticker.add(() => {
   if (!scrubVideo) return;
   if (!HERO.on) { if (video.paused && video.readyState > 1) video.play().catch(() => {}); return; }
   if (!scrubVideo.duration) return;
-  HERO.shown += (HERO.target - HERO.shown) * 0.6;                // seek-chase, near-direct
-  if (!scrubVideo.seeking && Math.abs(scrubVideo.currentTime - HERO.shown) > 0.02) scrubVideo.currentTime = HERO.shown;
+  HERO.shown += (HERO.target - HERO.shown) * 0.22;               // seek-chase, eased so the water glides between scroll steps
+  if (!scrubVideo.seeking && Math.abs(scrubVideo.currentTime - HERO.shown) > 0.008) scrubVideo.currentTime = HERO.shown;
 });
 if (!CAPTURE) {
   ScrollTrigger.create({
