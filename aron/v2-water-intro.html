@@ -998,6 +998,14 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 #statement .st-tick { display: none !important; }
 .mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
 body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop on screen once About takes over */
+/* shorter Meaning: the line drops straight into the ideas */
+#statement { height: 52vh !important; }
+#statement .st-sticky { height: 52vh !important; }
+.af2-note { top: 2% !important; }
+.about-flow { padding-top: 0 !important; padding-bottom: clamp(40px, 6vh, 70px) !important; }
+.af2-track { height: 95vh !important; }
+.af2-water { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 260px), transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 260px), transparent 100%) !important; }
+.af2-water::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50vh; z-index: 1; background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.85) 30%, rgba(255,255,255,0) 100%); pointer-events: none; }
 </style>
 </head>
 <body>
@@ -1059,9 +1067,9 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
     <span class="af2-dot" aria-hidden="true"></span>
     <div class="af2-track">
             <p class="af2-node r af2-note" style="top:0"><i>aron</i> — a vessel<span>Hebrew — that which holds what is precious</span></p>
-      <div class="af2-node l" style="top:9%"><span class="af2-k">01</span><h3>Philosophy</h3><p>As a single drop ripples outward,<br>the first line we draw reaches the whole space.</p></div>
-      <div class="af2-node r" style="top:40%"><span class="af2-k">02</span><h3>Design</h3><p>We begin with how people move and feel,<br>and shape spaces that are calm and at ease.</p></div>
-      <div class="af2-node l" style="top:71%"><span class="af2-k">03</span><h3>Promise</h3><p>On the schedule we set at the start,<br>built exactly as drawn.</p></div>
+      <div class="af2-node l" style="top:7%"><span class="af2-k">01</span><h3>Philosophy</h3><p>As a single drop ripples outward,<br>the first line we draw reaches the whole space.</p></div>
+      <div class="af2-node r" style="top:38%"><span class="af2-k">02</span><h3>Design</h3><p>We begin with how people move and feel,<br>and shape spaces that are calm and at ease.</p></div>
+      <div class="af2-node l" style="top:69%"><span class="af2-k">03</span><h3>Promise</h3><p>On the schedule we set at the start,<br>built exactly as drawn.</p></div>
     </div>
   </section>
 
