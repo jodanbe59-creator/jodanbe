@@ -994,7 +994,7 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 .mist-line { z-index: 2; color: #111; opacity: 0; visibility: hidden; text-shadow: 0 1px 14px rgba(255,255,255,.55); }
 .mist-white { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 45%, #fff 0%, #fff 55%, #fbfbfa 100%); opacity: 0; pointer-events: none; }
 .mist .mist-inner { z-index: 3; }
-#statement .st-text { display: none !important; }   /* the sentence lives only on the hero water now */
+#statement .st-text { top: calc(50vh - var(--sth, 54px) / 2) !important; }   /* same centred spot as the hero sentence, so it stays put and scrolls away with the line */
 #statement .st-tick { display: none !important; }
 /* as the sentence whitens out, a vertical line drips from where it stood and becomes the statement line */
 .hero-drip { position: fixed; left: 50%; top: 0; width: 1px; height: 0; background: #111; z-index: 5; pointer-events: none; transform: translateX(-50%); visibility: hidden; }
@@ -1003,8 +1003,8 @@ html.layer-open .hero-drip { visibility: hidden !important; }
 .mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
 body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop on screen once About takes over */
 /* shorter Meaning: the line drops straight into the ideas */
-#statement { height: 52vh !important; }
-#statement .st-sticky { height: 52vh !important; }
+#statement { height: 72vh !important; }
+#statement .st-sticky { height: 72vh !important; }
 .af2-note { top: 2% !important; }
 .about-flow { padding-top: 0 !important; padding-bottom: clamp(40px, 6vh, 70px) !important; }
 .af2-track { height: 95vh !important; }
@@ -1816,7 +1816,7 @@ if (!CAPTURE) {
   scene.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
     for (const m of ms) if (m && !m.isShaderMaterial) { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 4; } });
   gsap.set('.scrim', { opacity: 0 });
-  window.DRIP = { top: () => 0.15 * innerHeight + 44 + (document.querySelector('.mist-line')?.offsetHeight || 54) + 22, lead: 0.32 };   // where the line starts (under the sentence) and how much it falls on the hero
+  window.DRIP = { top: () => 0.5 * innerHeight + (document.querySelector('.mist-line')?.offsetHeight || 54) / 2 + 22, lead: 1 };   // where the line starts (under the sentence) and how much it falls on the hero
   ScrollTrigger.create({ trigger: '#statement', start: 'top 60%', end: 'bottom 40%', onToggle: (st) => { if (st.isActive) showKey('concept'); } });
   // white veil drawn on canvas: the drop lands, a few fine ink ripples spread on the paper, then the paper
   // opens around the impact with a soft, slowly breathing organic edge, like water parting
@@ -1853,11 +1853,11 @@ if (!CAPTURE) {
   }
   gsap.ticker.add((t) => { if (V.open < 0.999) drawVeil(t); });
   ScrollTrigger.create({
-    trigger: '#statement', start: 'top top', end: 'bottom 52%', scrub: reduceMotion ? true : 1.2,
+    trigger: '#statement', start: 'top top', end: 'bottom 72%', scrub: reduceMotion ? true : 1.2,
     onUpdate: (st) => {
       const p = st.progress, vh = innerHeight, land = LAND_Y * vh + 44;   // +44: room for the longer tick above the sentence
-      const sec2Hidden = () => { const a = document.getElementById('about'); return a && a.getBoundingClientRect().top < innerHeight * 0.52; };
-      const T0 = DRIP.top(), bottom = 0.52 * vh, fall = smooth(0, 1, p);   // continues the line that dripped out of the sentence, down to About
+      const sec2Hidden = () => { const a = document.getElementById('about'); return a && a.getBoundingClientRect().top < innerHeight * 0.72; };
+      const T0 = DRIP.top(), bottom = 0.72 * vh, fall = smooth(0, 1, p);   // continues the line that dripped out of the sentence, down to About
       const L0 = (bottom - T0) * DRIP.lead, len = L0 + (bottom - T0 - L0) * fall, top = T0;
       lineEl.style.height = Math.max(0, len) + 'px'; lineEl.style.top = top + 'px';
       gsap.set(dropEl, { top: top + len, scale: 1, opacity: (len > 2 ? 1 : 0) * (sec2Hidden() ? 0 : 1) });
@@ -2093,23 +2093,24 @@ if (!CAPTURE) {
       const d = smooth(0.7, 1, p);
       // the water stays in focus; light fills it to white, then the scene hands over to the white statement page
       const wl = smooth(0.8, 0.985, p);
-      gsap.set('.mist', { filter: 'none', autoAlpha: 1 - smooth(0.985, 1, p) });
+      gsap.set('.mist', { filter: 'none', autoAlpha: p < 0.999 ? 1 : 0 });   // already pure white here, so the swap to the statement page is invisible
       gsap.set('.mist-white', { opacity: wl });
       window.__waterOn = smooth(0.55, 0.66, p); gsap.set('.mist-water', { opacity: window.__waterOn });
       // the sentence is pushed up out of the ripple centre, then settles where the statement page keeps it
-      { const vh = innerHeight, rise = smooth(0.6, 0.74, p), drift = smooth(0.74, 0.97, p);
-        const y = (0.5 * vh - (0.15 * vh + 44)) * (1 - drift) + 24 * (1 - rise);
-        gsap.set('.mist-line', { y, autoAlpha: rise * (1 - smooth(0.9, 0.98, p)), filter: `blur(${(10 * (1 - rise) + 8 * smooth(0.9, 0.98, p)).toFixed(1)}px)` }); }
+      { const vh = innerHeight, rise = smooth(0.6, 0.74, p), h = document.querySelector('.mist-line').offsetHeight;   // rises out of the ripple and stays sharp, dead centre
+        document.documentElement.style.setProperty('--sth', h + 'px');
+        const y = 0.5 * vh - h / 2 - (0.15 * vh + 44) + 24 * (1 - rise);
+        gsap.set('.mist-line', { y, autoAlpha: rise, filter: `blur(${(10 * (1 - rise)).toFixed(1)}px)` }); }
       // the drop hits ARON at p=0.3 (film 1.76 s), the water jumps up, then the logo spreads out of focus and dissolves
       const hit = smooth(0.48, 0.66, p);   // after the splash peaks (≈3.0 s), as the droplet falls back
       gsap.set('.mist-inner', { filter: `blur(${(16 * hit).toFixed(1)}px)`, autoAlpha: 1 - hit, scale: 1 + 0.08 * hit });
       gsap.set('#statement .st-text, .st-tick', { filter: 'none', autoAlpha: 1 });
       gsap.set('.logo', { autoAlpha: smooth(0.88, 1, p) });
-      { const g = Math.pow(smooth(0.94, 1, p), 1.15), T0 = DRIP.top(), L = (0.52 * innerHeight - T0) * DRIP.lead * g, el = document.querySelector('.hero-drip');
+      { const g = Math.pow(smooth(0.94, 1, p), 1.15), T0 = DRIP.top(), L = (0.72 * innerHeight - T0) * DRIP.lead * g, el = document.querySelector('.hero-drip');
         const on = g > 0.001 && p < 0.999;
         el.style.top = T0 + 'px'; el.style.height = L + 'px'; el.style.visibility = on ? 'visible' : 'hidden';
         el.firstElementChild.style.opacity = L > 6 ? 1 : 0;
-        const sl = document.querySelector('.st-line'); if (sl) sl.style.visibility = p < 0.999 ? 'hidden' : ''; }
+        document.querySelectorAll('.st-line, .st-drop, #statement .st-text').forEach((e) => { e.style.visibility = p < 0.999 ? 'hidden' : ''; }); }
     },
   });
 }
@@ -2483,7 +2484,7 @@ ready.then(() => {
 (() => { const sec = document.querySelector('.about-flow'), tr = sec && sec.querySelector('.af2-track'); if (!tr) return;
   const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end') || document.createElement('i'), line = sec.querySelector('.af2-line');
   const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
-    const py = Math.min(H, Math.max(0, innerHeight * 0.52 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
+    const py = Math.min(H, Math.max(0, innerHeight * 0.72 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
     const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py >= tTop + n.offsetTop + 10)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
