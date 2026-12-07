@@ -990,8 +990,6 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 .cs-ghost { opacity: 1 !important; transform: translate(0, -50%) !important; transition: opacity .45s ease, transform .5s cubic-bezier(.55,0,.75,.3) !important; pointer-events: none; }
 .cs-ghost.go-r.out { opacity: 0 !important; transform: translate(70px, calc(-50% - 70px)) rotate(18deg) skewX(-8deg) scale(.7) !important; }
 .cs-ghost.go-l.out { opacity: 0 !important; transform: translate(-70px, calc(-50% - 70px)) rotate(-18deg) skewX(8deg) scale(.7) !important; }
-/* the drop that leaps out of the hero splash and carries on into the statement line */
-.hand-drop { position: fixed; left: 50%; top: 50vh; z-index: 19; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 1.5px solid #111; border-radius: 50%; background: #fff; box-sizing: border-box; pointer-events: none; opacity: 0; visibility: hidden; }
 </style>
 </head>
 <body>
@@ -1132,7 +1130,6 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
     <div class="af-col af-col--r"><p>Feel free to contact us</p><p><a href="mailto:aron_design@naver.com">aron_design@naver.com</a></p></div>
   </div>
 </footer>
-<span class="hand-drop" aria-hidden="true"></span>
 <div class="in-sec in-pop" id="interior" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Interior" aria-hidden="true">
   <button type="button" class="projects-close in-close" aria-label="닫기">×</button>
   <div class="in-wrap ix-wrap">
@@ -1841,8 +1838,7 @@ if (!CAPTURE) {
       const bottom = 0.52 * vh + 44, fall = Math.pow(smooth(0.05, 1, p), 1.25);   // one drop: the line keeps falling to the bottom edge and hands over to About
       const len = (bottom - top) * fall;
       lineEl.style.height = Math.max(0, len) + 'px'; lineEl.style.top = top + 'px';
-      window.__stP = p; gsap.set('.hand-drop', { autoAlpha: p > 0.0005 ? 0 : (window.__heroP > 0.54 ? 1 : 0) });
-      gsap.set(dropEl, { top: top + len, scale: 1, opacity: (p > 0.0005 ? 1 : 0) * (sec2Hidden() ? 0 : 1) });
+      gsap.set(dropEl, { top: top + len, scale: 1, opacity: smooth(0.04, 0.1, p) * (sec2Hidden() ? 0 : 1) });
       V.open = 0;   // no reveal after the statement: the page goes straight on to the spaces
       // the lobby comes into focus as it is uncovered
       // start close on the water wall, then pull back while the mist lifts: sofas, desk and wall, then ceiling and chandelier
@@ -2079,10 +2075,6 @@ if (!CAPTURE) {
       gsap.set('.mist-inner', { filter: `blur(${(16 * hit).toFixed(1)}px)`, autoAlpha: 1 - hit, scale: 1 + 0.08 * hit });
       gsap.set('.st-text, .st-tick', { filter: `blur(${(14 * (1 - d)).toFixed(1)}px)`, autoAlpha: d });
       gsap.set('.logo', { autoAlpha: smooth(0.88, 1, p) });
-      { const vh = innerHeight, a = smooth(0.54, 0.6, p), up = smooth(0.56, 0.74, p), y = 0.5 * vh + (0.3 * vh + 44 - 0.5 * vh) * up;
-        window.__heroP = p; const live = p > 0.54 && !(window.__stP > 0.0005);
-        gsap.set('.hand-drop', { top: y, autoAlpha: live ? a : 0, scale: 0.45 + 0.55 * smooth(0.56, 0.7, p) });
-        if (!(window.__stP > 0.0005)) gsap.set('.st-drop', { opacity: 0 }); }
     },
   });
 }
