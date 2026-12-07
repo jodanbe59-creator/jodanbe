@@ -484,3 +484,4 @@
 - [2안] Meaning 설명 전부 영어로: Philosophy "As a single drop ripples outward, / the first line we draw reaches the whole space." Design "We begin with how people move and feel, / and shape spaces that are calm and at ease." Promise "On the schedule we set at the start, / built exactly as drawn." 노트 "Hebrew — that which holds what is precious".
 - [2안] 왼쪽 섹션 라벨(MEANING/INTERIOR/STORIES/CONTACT) 세리프(Cormorant 500) 18~24px로 키움.
 - [1안] About 배경 차콜 → 흰색(스크롤 어두워짐 없음), 글자 어둡게, 사선 빛 숨김, 물결은 흰 배경용 ripple-still.jpg. snapshots/물방울_1안.html 수정·게시.
+- [2안] Meaning 배경을 히어로와 연동: 물빛(WebGL) 대신 히어로 물결 영상(intro-loop.mp4)을 하늘색 톤(필터)·투명도 .38로 배경에 깔고 화면에 고정(sticky)되어 흐름. 위아래 페이드. 화면에 있을 때만 재생.

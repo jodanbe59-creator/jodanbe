@@ -972,6 +972,13 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .af2-node p, .af2-note span { font-family: Inter, "Noto Sans KR", sans-serif !important; letter-spacing: .005em; }
 .sec-label span { font: 500 clamp(18px, 1.5vw, 24px)/1 "Cormorant Garamond", serif !important; letter-spacing: .22em !important; color: #3a3835 !important; }
 .sec-label { left: clamp(14px, 2.2vw, 34px) !important; }
+/* Meaning background = the hero's own water, tinted sky blue and faint, so the two scenes read as one */
+.af2-caustic { display: none !important; }
+.af2-water { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 160px, #000 calc(100% - 260px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 160px, #000 calc(100% - 260px), transparent 100%); }
+.af2-water video { position: sticky; top: 0; display: block; width: 100%; height: 100vh; object-fit: cover; opacity: .38;
+  filter: grayscale(1) sepia(1) hue-rotate(165deg) saturate(1.5) brightness(1.18) contrast(.85); }
+@media (prefers-reduced-motion: reduce) { .af2-water video { display: none; } }
 </style>
 </head>
 <body>
@@ -1027,6 +1034,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
   
 
   <section class="about-flow" id="about" aria-label="About">
+    <div class="af2-water" aria-hidden="true"><video src="intro-loop.mp4" muted loop playsinline preload="metadata"></video></div>
     <canvas class="af2-ripple af2-caustic" aria-hidden="true"></canvas>
     <span class="af2-line" aria-hidden="true"><i></i></span>
     <span class="af2-dot" aria-hidden="true"></span>
@@ -2476,6 +2484,11 @@ ready.then(() => {
   wrap.querySelectorAll('.ix-card').forEach((c) => { c.addEventListener('click', () => show(c.dataset.k)); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.dataset.k); } }); });
   back.addEventListener('click', () => show(null));
 })();
+</script>
+<script>
+/* Meaning water video: plays only while the section is on screen */
+(() => { const v = document.querySelector('.af2-water video'); if (!v) return;
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0 }).observe(v.parentElement); })();
 </script>
 </body>
 </html>
