@@ -485,3 +485,4 @@
 - [2안] 왼쪽 섹션 라벨(MEANING/INTERIOR/STORIES/CONTACT) 세리프(Cormorant 500) 18~24px로 키움.
 - [1안] About 배경 차콜 → 흰색(스크롤 어두워짐 없음), 글자 어둡게, 사선 빛 숨김, 물결은 흰 배경용 ripple-still.jpg. snapshots/물방울_1안.html 수정·게시.
 - [2안] Meaning 배경을 히어로와 연동: 물빛(WebGL) 대신 히어로 물결 영상(intro-loop.mp4)을 하늘색 톤(필터)·투명도 .38로 배경에 깔고 화면에 고정(sticky)되어 흐름. 위아래 페이드. 화면에 있을 때만 재생.
+- [2안] Meaning 물결 영상 색: 하늘색 필터 제거 → 히어로와 같은 톤(sepia .12, brightness 1.08), 투명도 .55.
