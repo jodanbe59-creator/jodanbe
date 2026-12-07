@@ -995,6 +995,8 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 .mist-white { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 45%, #fff 0%, #fff 55%, #fbfbfa 100%); opacity: 0; pointer-events: none; }
 .mist .mist-inner { z-index: 3; }
 #statement .st-text { display: none !important; }   /* the sentence lives only on the hero water now */
+#statement .st-tick { display: none !important; }
+.mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -1013,7 +1015,7 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 </div>
 <div class="scrim"></div>
 
-<div class="mist video-intro" aria-hidden="true"><video class="mist-video" data-src="intro-drop.mp4" data-loop="intro-loop.mp4" poster="intro-drop.jpg" muted playsinline preload="auto"></video><div class="mist-veil"></div><div class="warm"></div><p class="st-text mist-line" aria-hidden="true">The first drop in a vessel of <em>light</em>.</p><div class="mist-white"></div><div class="mist-inner"><p class="mist-logo"><svg class="aron-mark am-hero" viewBox="-6 20 822 240" role="img" aria-label="ARON"><defs><linearGradient id="amg-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M96.30 40.00 L103.70 40.00 L21.85 240.00 L18.15 240.00 Z M95.84 40.00 L112.16 40.00 L187.74 240.00 L180.26 240.00 Z" fill="currentColor"/><path d="M230 43.36 H300 A46.64 46.64 0 0 1 300 136.64 H274" fill="none" stroke="currentColor" stroke-width="6.720000000000001"/><path d="M230.00 40.00 L300.00 40.00 L300.00 46.72 L230.00 48.40 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="2.3100000000000005"/><path d="M284.52 136.64 L299.48 136.64 L358.08 240.00 L349.92 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M422.32 172.81 A80.66 95.38 -24.0 1 1 569.68 107.19 A80.66 95.38 -24.0 1 1 422.32 172.81 Z" fill="url(#amg-hero)" fill-rule="evenodd"/><path d="M638.00 40.00 L640.52 40.00 L642.20 240.00 L638.00 240.00 Z M765.48 40.00 L768.00 40.00 L768.00 240.00 L763.80 240.00 Z M638.00 40.00 L648.20 40.00 L768.00 240.00 L755.25 240.00 Z" fill="url(#amg-hero)"/><path d="M0 0" fill="url(#amg-hero)"/></g></svg></p><p class="mist-sub">CLINIC &amp; HOSPITAL INTERIOR</p></div></div>
+<div class="mist video-intro" aria-hidden="true"><video class="mist-video" data-src="intro-drop.mp4" data-loop="intro-loop.mp4" poster="intro-drop.jpg" muted playsinline preload="auto"></video><div class="mist-veil"></div><div class="warm"></div><p class="st-text mist-line" aria-hidden="true">The first drop in a vessel of <em>light</em>.</p><canvas class="mist-water" aria-hidden="true"></canvas><div class="mist-white"></div><div class="mist-inner"><p class="mist-logo"><svg class="aron-mark am-hero" viewBox="-6 20 822 240" role="img" aria-label="ARON"><defs><linearGradient id="amg-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M96.30 40.00 L103.70 40.00 L21.85 240.00 L18.15 240.00 Z M95.84 40.00 L112.16 40.00 L187.74 240.00 L180.26 240.00 Z" fill="currentColor"/><path d="M230 43.36 H300 A46.64 46.64 0 0 1 300 136.64 H274" fill="none" stroke="currentColor" stroke-width="6.720000000000001"/><path d="M230.00 40.00 L300.00 40.00 L300.00 46.72 L230.00 48.40 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="2.3100000000000005"/><path d="M284.52 136.64 L299.48 136.64 L358.08 240.00 L349.92 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M422.32 172.81 A80.66 95.38 -24.0 1 1 569.68 107.19 A80.66 95.38 -24.0 1 1 422.32 172.81 Z" fill="url(#amg-hero)" fill-rule="evenodd"/><path d="M638.00 40.00 L640.52 40.00 L642.20 240.00 L638.00 240.00 Z M765.48 40.00 L768.00 40.00 L768.00 240.00 L763.80 240.00 Z M638.00 40.00 L648.20 40.00 L768.00 240.00 L755.25 240.00 Z" fill="url(#amg-hero)"/><path d="M0 0" fill="url(#amg-hero)"/></g></svg></p><p class="mist-sub">CLINIC &amp; HOSPITAL INTERIOR</p></div></div>
 <canvas class="splash" aria-hidden="true"></canvas>
 <button type="button" class="scroll-cue intro-cue" aria-label="아래로 스크롤"><span class="mouse"><i></i></span></button>
 <a class="logo" href="#intro" aria-label="ARON, 맨 위로"><svg class="aron-mark am-top" viewBox="-8 20 826 240" role="img" aria-label="ARON" shape-rendering="geometricPrecision"><defs><linearGradient id="amg-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M93.32 40.00 L106.68 40.00 L23.34 240.00 L16.66 240.00 Z M92.66 40.00 L115.34 40.00 L189.20 240.00 L178.80 240.00 Z" fill="currentColor"/><path d="M230 46.075 H300 A43.925 43.925 0 0 1 300 133.925 H274" fill="none" stroke="currentColor" stroke-width="12.15"/><path d="M230.00 40.00 L300.00 40.00 L300.00 52.15 L230.00 55.19 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="4.95"/><path d="M281.61 133.93 L302.39 133.93 L359.67 240.00 L348.33 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M427.74 170.39 A74.72 90.10 -24.0 1 1 564.26 109.61 A74.72 90.10 -24.0 1 1 427.74 170.39 Z" fill="url(#amg-top)" fill-rule="evenodd"/><path d="M638.00 40.00 L643.40 40.00 L647.00 240.00 L638.00 240.00 Z M762.60 40.00 L768.00 40.00 L768.00 240.00 L759.00 240.00 Z M638.00 40.00 L654.80 40.00 L768.00 240.00 L747.00 240.00 Z" fill="url(#amg-top)"/><path d="M0 0" fill="url(#amg-top)"/></g></svg></a>
@@ -1838,12 +1840,12 @@ if (!CAPTURE) {
   ScrollTrigger.create({
     trigger: '#statement', start: 'top top', end: 'bottom 52%', scrub: reduceMotion ? true : 1.2,
     onUpdate: (st) => {
-      const p = st.progress, vh = innerHeight, top = 0.3 * vh + 44, land = LAND_Y * vh + 44;   // +44: room for the longer tick above the sentence
+      const p = st.progress, vh = innerHeight, top = 0, land = LAND_Y * vh + 44;   // +44: room for the longer tick above the sentence
       const sec2Hidden = () => { const a = document.getElementById('about'); return a && a.getBoundingClientRect().top < innerHeight * 0.52; };
       const bottom = 0.52 * vh + 44, fall = Math.pow(smooth(0.05, 1, p), 1.25);   // one drop: the line keeps falling to the bottom edge and hands over to About
       const len = (bottom - top) * fall;
       lineEl.style.height = Math.max(0, len) + 'px'; lineEl.style.top = top + 'px';
-      gsap.set(dropEl, { top: top + len, scale: 1, opacity: smooth(0.04, 0.1, p) * (sec2Hidden() ? 0 : 1) });
+      gsap.set(dropEl, { top: top + len, scale: 1, opacity: (len > 2 ? 1 : 0) * (sec2Hidden() ? 0 : 1) });
       V.open = 0;   // no reveal after the statement: the page goes straight on to the spaces
       // the lobby comes into focus as it is uncovered
       // start close on the water wall, then pull back while the mist lifts: sofas, desk and wall, then ceiling and chandelier
@@ -2078,6 +2080,7 @@ if (!CAPTURE) {
       const wl = smooth(0.8, 0.985, p);
       gsap.set('.mist', { filter: 'none', autoAlpha: 1 - smooth(0.985, 1, p) });
       gsap.set('.mist-white', { opacity: wl });
+      window.__waterOn = smooth(0.55, 0.66, p); gsap.set('.mist-water', { opacity: window.__waterOn });
       // the sentence is pushed up out of the ripple centre, then settles where the statement page keeps it
       { const vh = innerHeight, rise = smooth(0.6, 0.74, p), drift = smooth(0.74, 0.97, p);
         const y = (0.5 * vh - (0.15 * vh + 44)) * (1 - drift) + 24 * (1 - rise);
@@ -2530,6 +2533,70 @@ ready.then(() => {
   const open = () => { L.querySelector('.ix-back')?.hidden || L.querySelector('.ix-back')?.click(); L.classList.add('open'); L.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('layer-open'); if (window.__lenis) window.__lenis.stop(); L.scrollTop = 0; setTimeout(() => x.focus(), 60); };
   const close = () => { if (!L.classList.contains('open')) return; L.classList.remove('open'); L.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('layer-open'); if (window.__lenis) window.__lenis.start(); btn.focus(); };
   btn.addEventListener('click', open); x.addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); })();
+</script>
+<script>
+/* Hero water after the drop: interactive ripple surface (adapted from "Elemental Water"), graded to the hero's pale tones */
+(() => { const cv = document.querySelector('.mist-water'); if (!cv) return;
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: false }); if (!gl || !gl.getExtension('EXT_color_buffer_float')) { cv.remove(); return; }
+  const VS = `#version 300 es
+out vec2 vUv; void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); vUv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+  const SIM = `#version 300 es
+precision highp float; uniform sampler2D uState; uniform vec2 uTexel; uniform vec3 uDrop; in vec2 vUv; out vec4 frag;
+void main(){ vec2 s = texture(uState, vUv).rg;
+  float l = texture(uState, vUv - vec2(uTexel.x, 0.0)).r, r = texture(uState, vUv + vec2(uTexel.x, 0.0)).r;
+  float u = texture(uState, vUv + vec2(0.0, uTexel.y)).r, d = texture(uState, vUv - vec2(0.0, uTexel.y)).r;
+  float n = (l + r + u + d) * 0.5 - s.g; n *= 0.984;
+  if (uDrop.z != 0.0) { float dd = distance(vUv, uDrop.xy); n += uDrop.z * exp(-dd * dd * 3800.0); }
+  frag = vec4(n, s.r, 0.0, 1.0); }`;
+  const FS = `#version 300 es
+precision highp float; uniform sampler2D uState; uniform vec2 uSimTexel; uniform float uAspect, uTime; uniform vec3 uBg, uBase, uAccent; in vec2 vUv; out vec4 frag;
+float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); float a = hash21(i), b = hash21(i+vec2(1,0)), c = hash21(i+vec2(0,1)), d = hash21(i+vec2(1,1)); return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; mat2 r = mat2(0.8,-0.6,0.6,0.8); for (int i = 0; i < 5; i++){ v += a * vnoise(p); p = r * p * 2.03; a *= 0.5; } return v; }
+vec2 simUV(vec2 uv){ return 0.5 + (uv - 0.5) * vec2(uAspect, 1.0) / max(uAspect, 1.0); }
+void main(){ vec2 suv = simUV(vUv); float h = texture(uState, suv).r;
+  float hx = texture(uState, suv + vec2(uSimTexel.x, 0.0)).r - texture(uState, suv - vec2(uSimTexel.x, 0.0)).r;
+  float hy = texture(uState, suv + vec2(0.0, uSimTexel.y)).r - texture(uState, suv - vec2(0.0, uSimTexel.y)).r;
+  vec2 grad = vec2(hx, hy); vec3 nrm = normalize(vec3(-grad * 30.0, 1.0));
+  vec3 col = mix(uBg, uBase, 0.35 + 0.65 * (1.0 - vUv.y) * 0.4 + h * 0.25);
+  col += (fbm(vUv * vec2(uAspect, 1.0) * 3.0 + uTime * 0.05) - 0.5) * 0.05;
+  col += vec3(0.06) * clamp(h * 1.8, -1.0, 1.0);                      // crests lighter, troughs a touch darker
+  col -= vec3(0.10, 0.09, 0.08) * clamp(-h * 2.2, 0.0, 1.0);
+  vec3 L = normalize(vec3(-0.35, 0.55, 0.75)), H = normalize(L + vec3(0.0, 0.0, 1.0));
+  col += pow(max(dot(nrm, H), 0.0), 150.0) * uAccent * 0.8;           // glint
+  col -= dot(grad, vec2(0.7, -0.7)) * 0.9;                             // shading across the slope
+  col += (hash21(vUv * 617.0 + uTime) - 0.5) / 160.0;
+  frag = vec4(clamp(col, 0.0, 1.0), 1.0); }`;
+  const mk = (vs, fs) => { const c = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+    const p = gl.createProgram(); gl.attachShader(p, c(gl.VERTEX_SHADER, vs)); gl.attachShader(p, c(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; };
+  const prog = mk(VS, FS), sim = mk(VS, SIM), N = 512, tex = [], fbo = []; let src = 0;
+  for (let i = 0; i < 2; i++) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, N, N, 0, gl.RG, gl.HALF_FLOAT, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); tex.push(t); fbo.push(f); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const U = (p, n) => gl.getUniformLocation(p, n);
+  const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+  const BG = hex('#cfd2d4'), BASE = hex('#f1efeb'), ACC = hex('#ffffff');
+  const drops = []; let clock = 0, next = 0.4, last = performance.now(), raf = 0, armed = true, lx = .5, ly = .5, lt = 0;
+  const R = (() => { let a = 20260825; return () => { a += 0x6d2b79f5; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+  addEventListener('pointermove', (e) => { if (!(window.__waterOn > .05)) return; const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight, now = performance.now();
+    const sp = Math.hypot(x - lx, y - ly) / Math.max(1 / 240, (now - lt) / 1000); lt = now; if (sp > .05 && drops.length < 6) drops.push({ x, y, s: Math.min(sp * .14, .55) * .7 }); lx = x; ly = y; }, { passive: true });
+  const frame = (now) => { raf = requestAnimationFrame(frame); const on = window.__waterOn || 0;
+    if (on < 0.01) { armed = true; last = now; return; }
+    if (armed) { armed = false; drops.push({ x: .5, y: .52, s: .9 }); }                     // the hero drop lands: one strong ring from the centre
+    const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt * .22;
+    const D = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * D), h = Math.round(cv.clientHeight * D);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    if (clock > next) { drops.push({ x: .15 + R() * .7, y: .15 + R() * .7, s: .12 + R() * .25 }); next = clock + .5 + R() * 1.4; }
+    gl.useProgram(sim); gl.viewport(0, 0, N, N); gl.uniform2f(U(sim, 'uTexel'), 1 / N, 1 / N); const a = w / Math.max(h, 1), f = Math.max(a, 1);
+    for (let i = 0; i < 2; i++) { const d = drops.shift(); gl.uniform3f(U(sim, 'uDrop'), d ? .5 + (d.x - .5) * (a / f) : 0, d ? .5 + (d.y - .5) / f : 0, d ? d.s : 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[1 - src]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[src]); gl.uniform1i(U(sim, 'uState'), 1); gl.drawArrays(gl.TRIANGLES, 0, 3); src = 1 - src; }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(prog); gl.viewport(0, 0, w, h);
+    gl.uniform1f(U(prog, 'uTime'), clock); gl.uniform1f(U(prog, 'uAspect'), a); gl.uniform3f(U(prog, 'uBg'), ...BG); gl.uniform3f(U(prog, 'uBase'), ...BASE); gl.uniform3f(U(prog, 'uAccent'), ...ACC);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[src]); gl.uniform1i(U(prog, 'uState'), 1); gl.uniform2f(U(prog, 'uSimTexel'), 1 / N, 1 / N);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  raf = requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
