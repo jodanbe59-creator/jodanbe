@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Drop 01 · sunlight to indirect light</title>
-<style>html,body{margin:0;background:#111}canvas{display:block;width:800px;height:600px}</style></head>
-<body><canvas id="c" width="800" height="600"></canvas>
+<style>html,body{margin:0;background:#111}canvas{display:block;width:800px}</style></head>
+<body><canvas id="c"></canvas>
 <script>
 // Drop 01 film: dappled sunlight on a plaster wall gathers into one line of indirect light.
 // Deterministic: draw(t) renders the frame at t seconds, so frames can be captured one by one.
-const W = 800, H = 600, DUR = 10;
-const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const W = 800, H = 600, DUR = 10, PW = +(new URLSearchParams(location.search).get("w") || 800), PH = PW * 3 / 4, S = PW / 800;   // draw in 800×600 units, render at PW
+const cv = document.getElementById('c'); cv.width = PW; cv.height = PH; const ctx = cv.getContext('2d'); ctx.setTransform(S, 0, 0, S, 0, 0);
+const mk = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; c.getContext('2d').setTransform(S, 0, 0, S, 0, 0); return c; };
 const wall = mk(), lightC = mk(), tmp = mk();
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -23,7 +23,7 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
     gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`);
     g.fillStyle = gr; g.save(); g.translate(x, y); g.scale(1.8, 0.6); g.translate(-x, -y); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
   }
-  const id = g.getImageData(0, 0, W, H), d = id.data;
+  const id = g.getImageData(0, 0, PW, PH), d = id.data;
   for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
   g.putImageData(id, 0, 0);
 })();
@@ -49,12 +49,12 @@ function draw(t) {
   if (sh > 0.01) {
     L.globalCompositeOperation = 'destination-out';
     // window frame: one mullion and one transom, slanted with the sun
-    L.filter = `blur(${(3 + 10 * (1 - sh)).toFixed(1)}px)`; L.fillStyle = `rgba(0,0,0,${(0.9 * sh).toFixed(3)})`;
+    L.filter = `blur(${((3 + 10 * (1 - sh)) * S).toFixed(1)}px)`; L.fillStyle = `rgba(0,0,0,${(0.9 * sh).toFixed(3)})`;
     { const mx = (x0 + x1) / 2; L.beginPath(); L.moveTo(mx + skew - 9, top - 20); L.lineTo(mx + skew + 9, top - 20); L.lineTo(mx - skew * 0.4 + 9, bot + 20); L.lineTo(mx - skew * 0.4 - 9, bot + 20); L.closePath(); L.fill();
       const ty = top + (bot - top) * 0.38; L.fillRect(x0 - 200, ty - 7, x1 - x0 + 400, 14); }
     // two depths of foliage: far leaves are big and soft, near leaves are smaller and crisper
     for (const layer of [0, 1]) {
-      L.filter = `blur(${((layer ? 4 : 11) + 16 * (1 - sh)).toFixed(1)}px)`;
+      L.filter = `blur(${(((layer ? 4 : 11) + 16 * (1 - sh)) * S).toFixed(1)}px)`;
       leaves.forEach((f, i) => {
         if (i % 2 !== layer) return;
         const k = layer ? 1 : 1.7, sp = layer ? f.sp : f.sp * 0.6;
@@ -68,17 +68,17 @@ function draw(t) {
   }
   // overall softness: crisp sun → wide glow
   const T = tmp.getContext('2d'); T.clearRect(0, 0, W, H);
-  T.filter = `blur(${(5 + 38 * m).toFixed(1)}px)`; T.drawImage(lightC, 0, 0); T.filter = 'none';
+  T.filter = `blur(${((5 + 38 * m) * S).toFixed(1)}px)`; T.drawImage(lightC, 0, 0, W, H); T.filter = 'none';
   // compose
   ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
-  ctx.drawImage(wall, 0, 0);
+  ctx.drawImage(wall, 0, 0, W, H);
   // the room is a touch dimmer once the sun has become a lamp, so the glow reads
   ctx.fillStyle = `rgba(70,58,46,${(0.16 * m).toFixed(3)})`; ctx.fillRect(0, 0, W, H);
   // warm sunlight: tint then add
-  ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5; ctx.drawImage(tmp, 0, 0);
+  ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5; ctx.drawImage(tmp, 0, 0, W, H);
   ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = 0.11 + 0.16 * m;
-  ctx.drawImage(tinted(tmp, m), 0, 0);
+  ctx.drawImage(tinted(tmp, m), 0, 0, W, H);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   // the hidden cove: a crisp bright edge right at the top once the light has gathered
   const cove = smooth(6.2, 7.6, t) * (1 - smooth(9.0, 9.8, t));
@@ -97,7 +97,7 @@ function draw(t) {
 const tc = mk();
 function tinted(src, m) {
   const g = tc.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
-  g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in';
+  g.drawImage(src, 0, 0, W, H); g.globalCompositeOperation = 'source-in';
   // morning sun is a pale gold; the lamp is a little warmer (≈3000K)
   g.fillStyle = m < 0.5 ? '#fff3dc' : '#ffe4bf'; g.fillRect(0, 0, W, H);
   return tc;
