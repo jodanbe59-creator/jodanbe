@@ -486,3 +486,5 @@
 - [1안] About 배경 차콜 → 흰색(스크롤 어두워짐 없음), 글자 어둡게, 사선 빛 숨김, 물결은 흰 배경용 ripple-still.jpg. snapshots/물방울_1안.html 수정·게시.
 - [2안] Meaning 배경을 히어로와 연동: 물빛(WebGL) 대신 히어로 물결 영상(intro-loop.mp4)을 하늘색 톤(필터)·투명도 .38로 배경에 깔고 화면에 고정(sticky)되어 흐름. 위아래 페이드. 화면에 있을 때만 재생.
 - [2안] Meaning 물결 영상 색: 하늘색 필터 제거 → 히어로와 같은 톤(sepia .12, brightness 1.08), 투명도 .55.
+- [2안] INTERIOR 다시 메뉴 전용 레이어(홈에서 제거, 푸터 뒤에 둬서 겹침 해결). 홈: Hero → Meaning → Stories → Contact. 메뉴: MEANING · STORIES · INTERIOR · CONTACT · FOLLOW. 왼쪽 라벨에서 Interior 제거.
+- [2안] Stories 미리보기 좌우 번갈아(01·03 오른쪽, 02·04 왼쪽), 줄을 벗어나면 이전 사진이 대각선 위로 휘며(회전·기울임·축소) 바로 사라짐.
