@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Drop 01 · sunlight to indirect light</title>
+<style>html,body{margin:0;background:#111}canvas{display:block;width:800px;height:600px}</style></head>
+<body><canvas id="c" width="800" height="600"></canvas>
+<script>
+// Drop 01 film: dappled sunlight on a plaster wall gathers into one line of indirect light.
+// Deterministic: draw(t) renders the frame at t seconds, so frames can be captured one by one.
+const W = 800, H = 600, DUR = 10;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const wall = mk(), lightC = mk(), tmp = mk();
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// plaster wall: warm off-white with soft trowel texture
+(() => {
+  const g = wall.getContext('2d');
+  g.fillStyle = '#d8d1c6'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * W, y = rnd() * H, r = 20 + rnd() * 90, a = 0.025 + rnd() * 0.03;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    const c = rnd() > 0.5 ? '255,252,246' : '205,198,188';
+    gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`);
+    g.fillStyle = gr; g.save(); g.translate(x, y); g.scale(1.8, 0.6); g.translate(-x, -y); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+  }
+  const id = g.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(id, 0, 0);
+})();
+
+// leaves: clusters that sway on a breeze
+const leaves = [];
+for (let i = 0; i < 260; i++) leaves.push({ x: rnd() * 1.3 - 0.15, y: rnd() * 1.2 - 0.1, r: 7 + rnd() * 24, a: rnd() * Math.PI, ph: rnd() * 6.28, sp: 0.6 + rnd() * 0.8, amp: 6 + rnd() * 12 });
+
+function draw(t) {
+  // 0–3.6 s dappled sun · 3.6–7 s it gathers and softens · 7–9.2 s one line of indirect light · 9.2–10 s back to sun (loop)
+  const m = smooth(3.4, 7.0, t) * (1 - smooth(9.0, 10, t));
+  const L = lightC.getContext('2d');
+  L.clearRect(0, 0, W, H);
+  L.filter = 'none'; L.globalCompositeOperation = 'source-over';
+  // the sun patch: a slanted window of light that slides up and narrows into a band along the top
+  const top = 40 * (1 - m) + (-30) * m, bot = 580 * (1 - m) + 70 * m;
+  const skew = 150 * (1 - m);
+  const x0 = 120 * (1 - m) - 40 * m, x1 = 690 * (1 - m) + 840 * m;
+  L.fillStyle = '#fff';
+  L.beginPath(); L.moveTo(x0 + skew, top); L.lineTo(x1 + skew, top); L.lineTo(x1 - skew * 0.4, bot); L.lineTo(x0 - skew * 0.4, bot); L.closePath(); L.fill();
+  // leaf shadows cut out of the light, fading as the light gathers
+  const sh = 1 - smooth(3.6, 6.2, t) * (1 - smooth(9.0, 10, t));
+  if (sh > 0.01) {
+    L.globalCompositeOperation = 'destination-out';
+    // window frame: one mullion and one transom, slanted with the sun
+    L.filter = `blur(${(3 + 10 * (1 - sh)).toFixed(1)}px)`; L.fillStyle = `rgba(0,0,0,${(0.9 * sh).toFixed(3)})`;
+    { const mx = (x0 + x1) / 2; L.beginPath(); L.moveTo(mx + skew - 9, top - 20); L.lineTo(mx + skew + 9, top - 20); L.lineTo(mx - skew * 0.4 + 9, bot + 20); L.lineTo(mx - skew * 0.4 - 9, bot + 20); L.closePath(); L.fill();
+      const ty = top + (bot - top) * 0.38; L.fillRect(x0 - 200, ty - 7, x1 - x0 + 400, 14); }
+    // two depths of foliage: far leaves are big and soft, near leaves are smaller and crisper
+    for (const layer of [0, 1]) {
+      L.filter = `blur(${((layer ? 4 : 11) + 16 * (1 - sh)).toFixed(1)}px)`;
+      leaves.forEach((f, i) => {
+        if (i % 2 !== layer) return;
+        const k = layer ? 1 : 1.7, sp = layer ? f.sp : f.sp * 0.6;
+        const sway = Math.sin(t * sp * 1.3 + f.ph) * f.amp + Math.sin(t * 0.6 + f.ph * 2) * 5;
+        const x = f.x * W + sway, y = f.y * H + Math.cos(t * sp + f.ph) * f.amp * 0.35, r = f.r * k;
+        L.fillStyle = `rgba(0,0,0,${((layer ? 0.92 : 0.7) * sh).toFixed(3)})`;
+        L.save(); L.translate(x, y); L.rotate(f.a + Math.sin(t * sp + f.ph) * 0.15);
+        L.beginPath(); L.moveTo(-r, 0); L.quadraticCurveTo(0, -r * 0.55, r, 0); L.quadraticCurveTo(0, r * 0.55, -r, 0); L.fill(); L.restore();
+      });
+    }
+  }
+  // overall softness: crisp sun → wide glow
+  const T = tmp.getContext('2d'); T.clearRect(0, 0, W, H);
+  T.filter = `blur(${(5 + 38 * m).toFixed(1)}px)`; T.drawImage(lightC, 0, 0); T.filter = 'none';
+  // compose
+  ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  ctx.drawImage(wall, 0, 0);
+  // the room is a touch dimmer once the sun has become a lamp, so the glow reads
+  ctx.fillStyle = `rgba(70,58,46,${(0.16 * m).toFixed(3)})`; ctx.fillRect(0, 0, W, H);
+  // warm sunlight: tint then add
+  ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5; ctx.drawImage(tmp, 0, 0);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.11 + 0.16 * m;
+  ctx.drawImage(tinted(tmp, m), 0, 0);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  // the hidden cove: a crisp bright edge right at the top once the light has gathered
+  const cove = smooth(6.2, 7.6, t) * (1 - smooth(9.0, 9.8, t));
+  if (cove > 0.01) {
+    const g = ctx.createLinearGradient(0, 0, 0, 260);
+    g.addColorStop(0, `rgba(255,236,206,${(0.95 * cove).toFixed(3)})`); g.addColorStop(0.08, `rgba(255,232,200,${(0.6 * cove).toFixed(3)})`);
+    g.addColorStop(0.4, `rgba(255,228,192,${(0.2 * cove).toFixed(3)})`); g.addColorStop(1, 'rgba(255,228,192,0)');
+    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, 260); ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = `rgba(60,52,44,${(0.55 * cove).toFixed(3)})`; ctx.fillRect(0, 0, W, 6);   // the shadow line of the recess
+  }
+  // gentle vignette
+  const v = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.35, W / 2, H * 0.5, H * 0.95);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(40,32,24,${(0.10 + 0.10 * m).toFixed(3)})`);
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+const tc = mk();
+function tinted(src, m) {
+  const g = tc.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in';
+  // morning sun is a pale gold; the lamp is a little warmer (≈3000K)
+  g.fillStyle = m < 0.5 ? '#fff3dc' : '#ffe4bf'; g.fillRect(0, 0, W, H);
+  return tc;
+}
+window.drawAt = (t) => { draw(t); return true; };
+window.frame = (t) => { draw(t); return cv.toDataURL('image/jpeg', 0.92); };
+if (!location.hash.includes('still')) { const t0 = performance.now(); (function loop() { draw(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); }
+</script></body></html>

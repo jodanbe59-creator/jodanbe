@@ -906,7 +906,8 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .sec-label span.on { opacity: 1; transform: none; }
 .af2-caustic { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); }
 @media (max-width: 760px) { .sec-label { display: none; } }
-@media (min-width: 761px) { #t-stories.cs-label { display: none; } }   /* the vertical side label already says Stories; mobile keeps the horizontal one */
+@media (min-width: 761px) { #t-stories.cs-label { display: none; } }
+.af2-k { display: none !important; }   /* no 01/02/03 above the Meaning titles */   /* the vertical side label already says Stories; mobile keeps the horizontal one */
 /* INTERIOR: 3 representative projects stacked on the left (APF style cards); click opens a split detail */
 .in-pop { justify-content: flex-start !important; }
 .ix-wrap { max-width: 1400px; margin: 0 auto; padding: clamp(80px, 11vh, 120px) clamp(20px, 3vw, 40px) 80px !important; }
@@ -1109,7 +1110,7 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 </section>
 
   <section class="c-stories" id="stories" aria-labelledby="t-stories">
-    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><video class="cs-peek-vid" muted loop playsinline preload="metadata"></video><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img="photos/work-01.mp4"><span class="cs-no">Drop 01</span><h3>Where light settles</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img="photos/work-02.mp4"><span class="cs-no">Drop 02</span><h3>Quiet by nature</h3><span class="cs-cat">Eco</span></li><li class="cs-item" data-img="photos/work-03-plan-img.svg"><span class="cs-no">Drop 03</span><h3>The softness of a curve</h3><span class="cs-cat">Form</span></li><li class="cs-item" data-img=""><span class="cs-no">Drop 04</span><h3>Texture you can feel</h3><span class="cs-cat">Touch</span></li></ol></div>
+    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><video class="cs-peek-vid" muted loop playsinline preload="metadata"></video><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img="photos/drop01-light.mp4"><span class="cs-no">Drop 01</span><h3>Where light settles</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img="photos/work-02.mp4"><span class="cs-no">Drop 02</span><h3>Quiet by nature</h3><span class="cs-cat">Eco</span></li><li class="cs-item" data-img="photos/work-03-plan-img.svg"><span class="cs-no">Drop 03</span><h3>The softness of a curve</h3><span class="cs-cat">Form</span></li><li class="cs-item" data-img=""><span class="cs-no">Drop 04</span><h3>Texture you can feel</h3><span class="cs-cat">Touch</span></li></ol></div>
   </section>
 
 
