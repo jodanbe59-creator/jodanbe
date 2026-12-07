@@ -730,7 +730,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
 .ab-mark, .ab-dict { position: relative; z-index: 1; }
 @media (max-width: 760px) { .ab-water { width: 220px; } }
 /* ABOUT background D: deep charcoal */
-.about-layer { background: #161615 !important; }
+.about-layer { background: #fff !important; }
 .about-layer .ab-entry, .about-layer .ab-entry b, .about-layer .ab-col h3 { color: #f2f0ec !important; }
 .about-layer .ab-entry i, .about-layer .ab-ph, .about-layer .ab-sep { color: #8f8c86 !important; }
 .about-layer .ab-story, .about-layer .ab-col p { color: #bdbab4 !important; }
@@ -819,6 +819,15 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .cs-peek-img { transform: none !important; transition: none !important; }
 .cs-no { font-family: Jost, Inter, sans-serif !important; font-size: 12px !important; letter-spacing: .18em; text-transform: uppercase; }
 .cw-no, .in-no { text-transform: uppercase; letter-spacing: .18em; }
+/* About on white (1안 update) */
+.about-layer .ab-entry, .about-layer .ab-entry b, .about-layer .ab-col h3 { color: #111 !important; }
+.about-layer .ab-entry i, .about-layer .ab-ph, .about-layer .ab-sep { color: #8d8b86 !important; }
+.about-layer .ab-story, .about-layer .ab-col p { color: #4a4844 !important; }
+.about-layer.ink .ab-story, .about-layer.ink .ab-col p, .about-layer.ink .ab-entry { color: #0b0b0a !important; }
+.about-layer .ab-vline { background: #bdbcb8 !important; }
+.about-layer .ab-fig img { mix-blend-mode: multiply; filter: none !important; }
+.ab-beam { display: none !important; }
+.about-layer .ab-fig::after { display: none !important; }
 </style>
 </head>
 <body>
@@ -873,7 +882,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 
   <section class="about-layer about-sec" id="about" aria-label="About">
   <section class="ab-intro">
-    <figure class="ab-fig"><span class="ab-beam" aria-hidden="true"><i></i></span><img src="photos/ripple-still-dark.png" alt="" aria-hidden="true"></figure>
+    <figure class="ab-fig"><span class="ab-beam" aria-hidden="true"><i></i></span><img src="photos/ripple-still.jpg" alt="" aria-hidden="true"></figure>
     <div class="ab-id">
       <div class="ab-dict">
         <p class="ab-entry"><i>n.</i> <b>aron</b> <span class="ab-ph">[아론]</span> <span class="ab-sep">:</span> 히브리어로 소중한 것을 담는 그릇</p>
@@ -2171,7 +2180,7 @@ ready.then(() => {
 <script>
 /* top bar turns light while the dark About section sits under it */
 (() => { const a = document.getElementById('about'); if (!a) return;
-  const upd = () => { const b = a.getBoundingClientRect(); document.body.classList.toggle('on-dark', b.top < 60 && b.bottom > 60); };
+  const upd = () => { const b = a.getBoundingClientRect(); document.body.classList.toggle('on-dark', false); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   if (window.__lenis) window.__lenis.on('scroll', upd); setTimeout(() => { if (window.__lenis) window.__lenis.on('scroll', upd); }, 1500); upd(); })();
 </script>
@@ -2185,7 +2194,7 @@ ready.then(() => {
 <script>
 /* About background deepens from white to charcoal as the section scrolls in */
 (() => { const a = document.getElementById('about'); if (!a) return;
-  const A = [255, 255, 255], B = [22, 22, 21];
+  const A = [255, 255, 255], B = [255, 255, 255];
   const upd = () => { const r = a.getBoundingClientRect(), vh = innerHeight;
     let t = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.95))); t = t * t * (3 - 2 * t);
     const c = A.map((v, i) => Math.round(v + (B[i] - v) * t));
