@@ -994,6 +994,7 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 .mist-line { z-index: 2; color: #111; opacity: 0; visibility: hidden; text-shadow: 0 1px 14px rgba(255,255,255,.55); }
 .mist-white { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 45%, #fff 0%, #fff 55%, #fbfbfa 100%); opacity: 0; pointer-events: none; }
 .mist .mist-inner { z-index: 3; }
+#statement .st-text { display: none !important; }   /* the sentence lives only on the hero water now */
 </style>
 </head>
 <body>
@@ -2080,7 +2081,7 @@ if (!CAPTURE) {
       // the sentence is pushed up out of the ripple centre, then settles where the statement page keeps it
       { const vh = innerHeight, rise = smooth(0.6, 0.74, p), drift = smooth(0.74, 0.97, p);
         const y = (0.5 * vh - (0.15 * vh + 44)) * (1 - drift) + 24 * (1 - rise);
-        gsap.set('.mist-line', { y, autoAlpha: rise, filter: `blur(${(10 * (1 - rise)).toFixed(1)}px)` }); }
+        gsap.set('.mist-line', { y, autoAlpha: rise * (1 - smooth(0.9, 0.98, p)), filter: `blur(${(10 * (1 - rise) + 8 * smooth(0.9, 0.98, p)).toFixed(1)}px)` }); }
       // the drop hits ARON at p=0.3 (film 1.76 s), the water jumps up, then the logo spreads out of focus and dissolves
       const hit = smooth(0.48, 0.66, p);   // after the splash peaks (≈3.0 s), as the droplet falls back
       gsap.set('.mist-inner', { filter: `blur(${(16 * hit).toFixed(1)}px)`, autoAlpha: 1 - hit, scale: 1 + 0.08 * hit });
