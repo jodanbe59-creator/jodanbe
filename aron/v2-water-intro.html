@@ -997,6 +997,7 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 #statement .st-text { display: none !important; }   /* the sentence lives only on the hero water now */
 #statement .st-tick { display: none !important; }
 .mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
+body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop on screen once About takes over */
 </style>
 </head>
 <body>
@@ -1842,7 +1843,7 @@ if (!CAPTURE) {
     onUpdate: (st) => {
       const p = st.progress, vh = innerHeight, top = 0, land = LAND_Y * vh + 44;   // +44: room for the longer tick above the sentence
       const sec2Hidden = () => { const a = document.getElementById('about'); return a && a.getBoundingClientRect().top < innerHeight * 0.52; };
-      const bottom = 0.52 * vh + 44, fall = Math.pow(smooth(0.05, 1, p), 1.25);   // one drop: the line keeps falling to the bottom edge and hands over to About
+      const bottom = 0.52 * vh, fall = Math.pow(smooth(0.05, 1, p), 1.25);   // one drop: the line keeps falling to the bottom edge and hands over to About
       const len = (bottom - top) * fall;
       lineEl.style.height = Math.max(0, len) + 'px'; lineEl.style.top = top + 'px';
       gsap.set(dropEl, { top: top + len, scale: 1, opacity: (len > 2 ? 1 : 0) * (sec2Hidden() ? 0 : 1) });
@@ -2463,7 +2464,7 @@ ready.then(() => {
 (() => { const sec = document.querySelector('.about-flow'), tr = sec && sec.querySelector('.af2-track'); if (!tr) return;
   const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end') || document.createElement('i'), line = sec.querySelector('.af2-line');
   const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
-    const py = Math.min(H, Math.max(0, innerHeight * 0.52 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0);
+    const py = Math.min(H, Math.max(0, innerHeight * 0.52 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
     const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py >= tTop + n.offsetTop + 10)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
