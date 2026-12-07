@@ -906,6 +906,7 @@ body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
 .sec-label span.on { opacity: 1; transform: none; }
 .af2-caustic { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 220px), transparent 100%); }
 @media (max-width: 760px) { .sec-label { display: none; } }
+@media (min-width: 761px) { #t-stories.cs-label { display: none; } }   /* the vertical side label already says Stories; mobile keeps the horizontal one */
 /* INTERIOR: 3 representative projects stacked on the left (APF style cards); click opens a split detail */
 .in-pop { justify-content: flex-start !important; }
 .ix-wrap { max-width: 1400px; margin: 0 auto; padding: clamp(80px, 11vh, 120px) clamp(20px, 3vw, 40px) 80px !important; }
