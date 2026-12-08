@@ -1123,6 +1123,13 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 .lsz button { all: unset; cursor: pointer; float: right; font-size: 11px; color: #888; }
 .lsz.min { width: auto; } .lsz.min > :not(.lsz-top) { display: none; }
 .af .afg-sep { margin: 0 .7em; opacity: .6; }
+/* phones: the falling line runs down the left edge, in line with the Meaning line, and the ideas sit clear of each other */
+@media (max-width: 760px) {
+  .hero-drip, #statement .st-line, #statement .st-drop { left: 34px !important; }
+  .af2-track > .af2-node:nth-child(2) { top: 14% !important; }
+  .af2-track > .af2-node:nth-child(3) { top: 44% !important; }
+  .af2-track > .af2-node:nth-child(4) { top: 73% !important; }
+}
 /* Meaning starts sooner: the ideas and the sky-blue wash rise up beside the falling line */
 .af2-track { transform: translateY(-30vh); }
 .about-flow::before { top: -30vh !important; }
@@ -2204,7 +2211,9 @@ function applyLine(p) {
   const y = 0.5 * vh - h / 2 - (0.15 * vh + 44) + 24 * (1 - rise);
   const S = window.__lineSize || { start: 2.2, end: 0.7 };
   const fade = smooth(0.84, 0.98, p);
-  const sc = reduceMotion ? 1 : S.start + (S.end - S.start) * smooth(0.6, 0.98, p);
+  const k0 = gsap.getProperty(el, 'scale') || 1, rr = document.createRange(); rr.selectNodeContents(el);
+  const tw = rr.getBoundingClientRect().width / k0, s0 = Math.max(S.end, Math.min(S.start, innerWidth * 0.92 / Math.max(1, tw)));   // phones: never wider than the screen
+  const sc = reduceMotion ? 1 : s0 + (S.end - s0) * smooth(0.6, 0.98, p);
   gsap.set(el, { y, scale: sc, autoAlpha: rise * (1 - fade), filter: `blur(${(10 * (1 - rise)).toFixed(1)}px)` });
 }
 window.__applyLine = () => applyLine(window.__lineP || 0);

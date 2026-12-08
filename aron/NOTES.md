@@ -537,3 +537,4 @@
 - [2안·라이브] 위 CALM SPACES 사라짐 되돌림 (원래대로 유지).
 - [배포] aron/site/ 폴더 생성: 최신 라이브 2안(index.html) + 사진/영상 22개 + stories.html + llms.txt + robots.txt(Sitemap: https://aron.kr/sitemap.xml) + sitemap.xml. index에 canonical·og 태그, JSON-LD url 추가. Vercel Root Directory = aron/site.
 - [2안·라이브] 푸터 주소 → '강남구 논현로121길 50 / 웨이브123, 4F'. JSON-LD·llms.txt·site/ 반영.
+- [2안·라이브+site] 모바일 정리: 히어로 문장이 화면 폭(92%)을 넘지 않게 시작 크기 자동 축소, 떨어지는 선을 왼쪽 34px로(Meaning 선과 한 줄), Meaning 항목 간격(14/44/73%)으로 겹침 해소.
