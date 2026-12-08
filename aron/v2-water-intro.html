@@ -1122,6 +1122,9 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 .lsz p { margin: 8px 0 0; color: #888; font-size: 11px; }
 .lsz button { all: unset; cursor: pointer; float: right; font-size: 11px; color: #888; }
 .lsz.min { width: auto; } .lsz.min > :not(.lsz-top) { display: none; }
+/* Meaning starts sooner: the ideas and the sky-blue wash rise up beside the falling line */
+.af2-track { transform: translateY(-30vh); }
+.about-flow::before { top: -30vh !important; }
 </style>
 <script type="application/ld+json">
 {
@@ -2665,7 +2668,7 @@ ready.then(() => {
   const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end') || document.createElement('i'), line = sec.querySelector('.af2-line');
   const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
     const py = Math.min(H, Math.max(0, innerHeight * 0.72 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
-    const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py + innerHeight * 0.22 >= tTop + n.offsetTop)); end.classList.toggle('in', py >= H - 2); };
+    const tTop = tr.offsetTop; const heroDone = (window.__lineP ?? 1) > 0.94; nodes.forEach((n) => n.classList.toggle('in', heroDone && n.getBoundingClientRect().top < innerHeight * 0.9)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
