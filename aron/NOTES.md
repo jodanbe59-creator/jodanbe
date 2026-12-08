@@ -518,3 +518,4 @@
 - [2안·라이브] 푸터 TOGETHER WITH: Medigoround 줄 삭제, MGR ↗만.
 - [2안·라이브] 푸터 4칸 블록 16px 아래로(bottom 30→14px).
 - 라이브 2안(다른 대화 수정 포함)을 로컬로 동기화: v2-water-intro.html, v2-stories.html, photos/drop01-sunset·drop02-plaster-v2·drop03-v6·drop04-stone·drop01-leaves.
+- [AI 1단계] 사이트 제목 "ARON Design 아론디자인 | 인테리어 디자인 스튜디오", 소개글(meta description) 교체(병의원 문구 제거). 아티팩트 제목은 작업명 물방울_2안 유지, 배포본에만 새 제목.
