@@ -529,3 +529,4 @@
 - [2안·라이브] 한글 표기 아론 → 아르온 (meta·JSON-LD·푸터·llms.txt). 검색용으로 '아론디자인'은 alternateName에 남김.
 - [2안·라이브] 주소 → 서울 강남구 논현로121길 50, 4층 (푸터·JSON-LD·llms.txt). 사업자등록번호 202-15-12391 추가 (푸터 Office 3번째 줄, JSON-LD taxID, llms.txt).
 - [2안·라이브] 푸터 Together with → Backed by (MGR 투자). llms.txt도 투자사로.
+- [2안·라이브] 푸터 Backed by → Invested by (사용자 선택).
