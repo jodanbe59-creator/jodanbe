@@ -520,3 +520,4 @@
 - 라이브 2안(다른 대화 수정 포함)을 로컬로 동기화: v2-water-intro.html, v2-stories.html, photos/drop01-sunset·drop02-plaster-v2·drop03-v6·drop04-stone·drop01-leaves.
 - [AI 1단계] 사이트 제목 "ARON Design 아론디자인 | 인테리어 디자인 스튜디오", 소개글(meta description) 교체(병의원 문구 제거). 아티팩트 제목은 작업명 물방울_2안 유지, 배포본에만 새 제목.
 - [AI 2단계] JSON-LD 구조화 데이터(ProfessionalService: 아론디자인, 대표 김경범, 강남구 논현동 171-23 웨이브123빌딩 4층, 전화, 이메일, 인스타) head에 추가.
+- [AI 3단계] aron/llms.txt(아론 소개서, Promise 문구는 시공 오해 없게 "약속한 디자인을 끝까지 책임집니다"), aron/robots.txt(검색엔진·AI 로봇 전부 허용). 사이트맵은 배포 주소 생기면.
