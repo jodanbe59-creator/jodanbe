@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARON · 히어로 스크롤 표시 후보</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<style>
+:root { --ink: #1b1a18; --soft: #6b6964; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f3f1; color: var(--ink); font-family: "Noto Sans KR", sans-serif; }
+header { padding: 40px clamp(20px, 5vw, 64px) 8px; }
+h1 { margin: 0 0 6px; font-weight: 500; font-size: 22px; }
+header p { margin: 0; color: var(--soft); font-size: 14px; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 24px clamp(20px, 5vw, 64px) 64px; }
+.card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.stage { position: relative; height: 260px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 30%, #f6f5f2 0%, #e4e5e6 60%, #d3d6d8 100%); }
+.stage::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 40%, rgba(255,255,255,.0) 0 22px, rgba(255,255,255,.35) 23px 24px, rgba(255,255,255,0) 25px 46px); opacity: .35; }
+.cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); }
+.meta { padding: 14px 18px 18px; }
+.meta b { display: block; font-weight: 500; font-size: 15px; margin-bottom: 4px; }
+.meta span { color: var(--soft); font-size: 13px; line-height: 1.55; }
+.no { font: 400 11px/1 Jost, sans-serif; letter-spacing: .2em; color: #9a9893; margin-right: 8px; }
+
+/* 1 · falling drop on a hairline */
+.c1 { width: 1px; height: 64px; background: rgba(27,26,24,.18); }
+.c1 i { position: absolute; left: 50%; top: 0; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ink); animation: c1 2.4s cubic-bezier(.55,0,.75,.4) infinite; }
+@keyframes c1 { 0% { transform: translateY(-4px); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(60px); opacity: 1; } 100% { transform: translateY(64px); opacity: 0; } }
+
+/* 2 · ripple rings */
+.c2 { width: 40px; height: 40px; }
+.c2 i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink); }
+.c2 b { position: absolute; left: 50%; top: 50%; width: 40px; height: 14px; margin: -7px 0 0 -20px; border: 1px solid var(--ink); border-radius: 50%; opacity: 0; animation: c2 2.8s ease-out infinite; }
+.c2 b:nth-of-type(2) { animation-delay: .9s; } .c2 b:nth-of-type(3) { animation-delay: 1.8s; }
+@keyframes c2 { 0% { transform: scale(.15); opacity: .7; } 100% { transform: scale(1.4); opacity: 0; } }
+
+/* 3 · serif word with a growing line */
+.c3 { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.c3 em { font: italic 400 17px/1 "Cormorant Garamond", serif; letter-spacing: .06em; color: var(--ink); }
+.c3 i { display: block; width: 1px; height: 38px; background: var(--ink); transform-origin: top; animation: c3 2.2s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes c3 { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* 4 · breathing drop */
+.c4 { width: 14px; height: 18px; }
+.c4 svg { width: 14px; height: 18px; display: block; animation: c4 2.6s ease-in-out infinite; }
+@keyframes c4 { 0%, 100% { transform: translateY(0) scale(1); opacity: .55; } 50% { transform: translateY(6px) scale(1.08); opacity: 1; } }
+
+/* 5 · vertical SCROLL letters */
+.c5 { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.c5 span { writing-mode: vertical-rl; font: 400 10px/1 Jost, sans-serif; letter-spacing: .42em; color: var(--ink); }
+.c5 i { position: relative; display: block; width: 1px; height: 34px; background: rgba(27,26,24,.15); overflow: hidden; }
+.c5 i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--ink); animation: c5 1.8s linear infinite; }
+@keyframes c5 { to { top: 100%; } }
+
+/* 6 · drop falls and lands as a ripple */
+.c6 { width: 60px; height: 70px; }
+.c6 .d { position: absolute; left: 50%; top: 0; width: 5px; height: 7px; margin-left: -2.5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ink); animation: c6d 3s cubic-bezier(.55,0,.9,.5) infinite; }
+.c6 .r { position: absolute; left: 50%; bottom: 4px; width: 48px; height: 12px; margin-left: -24px; border: 1px solid var(--ink); border-radius: 50%; opacity: 0; animation: c6r 3s ease-out infinite; }
+.c6 .r:nth-of-type(3) { animation-delay: .25s; }
+@keyframes c6d { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 45% { transform: translateY(58px); opacity: 1; } 47%, 100% { transform: translateY(58px); opacity: 0; } }
+@keyframes c6r { 0%, 44% { transform: scale(.1); opacity: 0; } 46% { opacity: .75; } 100% { transform: scale(1.2); opacity: 0; } }
+
+/* 7 · Korean line */
+.c7 { display: flex; flex-direction: column; align-items: center; gap: 10px; font: 300 12px/1 "Noto Sans KR", sans-serif; letter-spacing: .2em; color: var(--ink); }
+.c7 i { width: 22px; height: 1px; background: var(--ink); animation: c7 2.4s ease-in-out infinite; }
+@keyframes c7 { 0%, 100% { width: 10px; opacity: .4; } 50% { width: 34px; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></head>
+<body>
+<header>
+  <h1>히어로 스크롤 표시 · 후보 7개</h1>
+  <p>지금의 마우스 아이콘 대신 쓸 표시들이에요. 배경은 히어로 물 화면 톤으로 깔았어요. 마음에 드는 번호를 알려주세요.</p>
+</header>
+<div class="grid">
+  <div class="card"><div class="stage"><div class="cue c1"><i></i></div></div>
+    <div class="meta"><b><span class="no">01</span>물방울 한 줄</b><span>가는 선을 따라 작은 물방울이 천천히 떨어져요. 사이트 전체에 흐르는 '한 줄의 물방울'과 바로 이어져요.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c2"><i></i><b></b><b></b><b></b></div></div>
+    <div class="meta"><b><span class="no">02</span>파문</b><span>점 하나에서 물결 고리가 조용히 퍼져요. 히어로의 물 표면과 같은 언어예요.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c3"><em>scroll</em><i></i></div></div>
+    <div class="meta"><b><span class="no">03</span>세리프 글자 + 선</b><span>Meaning 라벨과 같은 세리프 서체로 'scroll', 아래 선이 그려졌다 사라져요. 가장 에디토리얼한 느낌.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c4"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1 C7 1 1.5 8 1.5 11.6 A5.5 5.5 0 0 0 12.5 11.6 C12.5 8 7 1 7 1 Z" fill="none" stroke="#1b1a18" stroke-width="1"/></svg></div></div>
+    <div class="meta"><b><span class="no">04</span>숨 쉬는 물방울</b><span>물방울 윤곽이 숨 쉬듯 살짝 내려앉았다 올라와요. 아주 조용한 표시.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c5"><span>SCROLL</span><i></i></div></div>
+    <div class="meta"><b><span class="no">05</span>세로 글자</b><span>세로로 쓴 SCROLL 아래, 가는 선 안에서 빛이 흘러내려요. 왼쪽 세로 라벨과 결이 맞아요.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c6"><i class="d"></i><i class="r"></i><i class="r"></i></div></div>
+    <div class="meta"><b><span class="no">06</span>떨어지고, 번지고</b><span>물방울이 떨어져 바닥에 닿으면 파문이 퍼져요. 01과 02를 합친 버전 — 이야기가 가장 분명해요.</span></div></div>
+  <div class="card"><div class="stage"><div class="cue c7"><span>아래로</span><i></i></div></div>
+    <div class="meta"><b><span class="no">07</span>한글 + 숨 쉬는 선</b><span>'아래로' 한 단어와 짧은 선이 늘었다 줄었다 해요. 국문 사이트 느낌을 원할 때.</span></div></div>
+</div>
+</body></html>
