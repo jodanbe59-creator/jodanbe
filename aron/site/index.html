@@ -848,7 +848,7 @@ body.bar-up.bar-peek .topbar, body.bar-up.bar-peek a.logo, body.bar-up .topbar:f
 .cs-peek-img { position: absolute; inset: 0; background: center / cover no-repeat; }
 .cs-peek-cat { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 Jost, Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8d8b86; }
 .cs-peek.has-img .cs-peek-cat { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
-@media (hover: none) { .cs-peek { display: none; } }
+@media (hover: none) { .cs-peek { width: min(62vw, 300px) !important; } }   /* phones: a tap shows the preview in the middle of the screen */
 /* Stories preview, Leon North style: tall 2:3 image ~150px right of the cursor, vertically centred on it; title greys and shows ↗ */
 .cs-peek { width: clamp(260px, 26vw, 400px) !important; aspect-ratio: 2 / 3 !important; border-radius: 4px; }
 .cs-item h3 { position: relative; display: inline-block; }
@@ -2598,7 +2598,7 @@ ready.then(() => {
 </script>
 <script>
 /* Stories hover preview: alternates sides (01 right, 02 left, 03 right, 04 left); on leaving a row the image bends away diagonally at once */
-(() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek || matchMedia('(hover: none)').matches) return;
+(() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek) return; const touch = matchMedia('(hover: none)').matches;
   document.body.appendChild(peek);   // lift the preview out of the section so the next section never cuts it off
   const img = peek.querySelector('.cs-peek-img'), cat = peek.querySelector('.cs-peek-cat'), items = [...list.querySelectorAll('.cs-item')];
   let cur = null;
@@ -2610,6 +2610,7 @@ ready.then(() => {
   baseVid.remove();
   const sideOf = (li) => items.indexOf(li) % 2 === 0 ? 'r' : 'l';
   const place = (li) => { const r = li.getBoundingClientRect(), l = list.getBoundingClientRect(), w = peek.offsetWidth;
+    if (touch) { peek.style.left = Math.round((innerWidth - w) / 2) + 'px'; peek.style.top = Math.round(innerHeight / 2) + 'px'; return; }
     peek.style.left = Math.round(sideOf(li) === 'r' ? l.right - l.width * 0.18 : l.left + l.width * 0.18 - w) + 'px';
     peek.style.top = Math.round(r.top + r.height / 2) + 'px'; };
   const fly = (li) => { if (!peek.classList.contains('on')) return;

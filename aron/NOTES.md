@@ -542,3 +542,4 @@
 - [배포] 사이트 주소를 아르온.kr(xn--2w2b19suta.kr)로 교체: canonical·og·JSON-LD url·sitemap·robots·llms.txt.
 - [배포] og:url·og:image 임시로 aron-site-psi.vercel.app (아르온.kr 인증서 발급 전 카톡 미리보기용). 자물쇠 붙으면 되돌릴 것.
 - [배포] 링크 미리보기 사진 → 히어로 첫 화면(ARON 로고+물결) 1200×630 site/og-image.jpg.
+- [2안·라이브+site] 모바일 Stories: 탭하면 미리보기(사진/영상) 화면 가운데에 표시, 바깥 탭·스크롤 시 사라짐 (전엔 터치 기기에서 꺼져 있었음).
