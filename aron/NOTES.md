@@ -528,3 +528,4 @@
 - [2안·라이브] Meaning 앞당김: 아이디어 묶음(.af2-track)과 하늘색 배경을 30vh 위로 → 히어로 선이 떨어질 때부터 Philosophy→Design→Promise. 라벨은 히어로 끝(p>0.94) 이후 화면 90% 안에 들어오면 등장.
 - [2안·라이브] 한글 표기 아론 → 아르온 (meta·JSON-LD·푸터·llms.txt). 검색용으로 '아론디자인'은 alternateName에 남김.
 - [2안·라이브] 주소 → 서울 강남구 논현로121길 50, 4층 (푸터·JSON-LD·llms.txt). 사업자등록번호 202-15-12391 추가 (푸터 Office 3번째 줄, JSON-LD taxID, llms.txt).
+- [2안·라이브] 푸터 Together with → Backed by (MGR 투자). llms.txt도 투자사로.
