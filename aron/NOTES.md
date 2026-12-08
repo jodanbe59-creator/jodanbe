@@ -517,3 +517,4 @@
 - [2안·라이브] 푸터 행·열 정렬: 모든 칸을 제목+두 줄로 통일(Instagram/@aron_design, MGR↗/Medigoround), 칸 간격 균등·양끝 정렬.
 - [2안·라이브] 푸터 TOGETHER WITH: Medigoround 줄 삭제, MGR ↗만.
 - [2안·라이브] 푸터 4칸 블록 16px 아래로(bottom 30→14px).
+- 라이브 2안(다른 대화 수정 포함)을 로컬로 동기화: v2-water-intro.html, v2-stories.html, photos/drop01-sunset·drop02-plaster-v2·drop03-v6·drop04-stone·drop01-leaves.

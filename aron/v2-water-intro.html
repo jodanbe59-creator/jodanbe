@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARON 미리보기 · 물방울이 로비로</title>
+<title>물방울_2안</title>
 <meta name="description" content="아론 디자인: 병의원 인테리어. More than a space. A place where care begins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -419,9 +419,13 @@ body.capture .mist, body.capture .intro-cue, body.capture .logo { display: none;
 .af-base { position: absolute; left: 40px; right: 40px; bottom: 38px; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; font-size: 16px; font-weight: 400; line-height: 1.5; }
 .af-base p { margin: 0; } .af-base a { color: inherit; text-decoration: none; } .af-base a:hover { opacity: .6; }
 .af-col--c { text-align: center; } .af-col--r { text-align: right; }
+.sec-label span.gone { opacity: 0 !important; transition: opacity .6s ease !important; }
+.cs-item { cursor: pointer; }
+.st-text .w { display: inline-block; transform-origin: 50% 60%; will-change: transform, filter, opacity; }   /* each word of the sentence can be touched */
+html.over-word, html.over-word * { cursor: pointer !important; }
 /* business details under the footer, small and quiet like a colophon */
-.af .af-base { bottom: 205px; }
-.af-legal { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: #fff; padding: 18px 40px 26px !important; font: 400 13px/1.6 Inter, "Pretendard", sans-serif; color: #6b6964; border-top: 1px solid rgba(0,0,0,.08); padding-top: 18px; }
+.af .af-base { bottom: 190px; }
+.af-legal { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: #fff; padding: 22px 40px 26px !important; font: 400 13px/1.7 Inter, "Noto Sans KR", sans-serif; letter-spacing: -0.005em; color: rgba(17,17,17,.5); }   /* same type family and ink as the footer row above, just smaller and lighter */
 .af-legal p { margin: 0 0 10px; } .af-legal a { color: inherit; text-decoration: none; } .af-legal a:hover { color: #111; }
 .afl-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .afl-links a i { font-style: normal; margin-left: 3px; font-size: 11px; }
@@ -781,6 +785,7 @@ html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behav
 /* menu bar slides up after the hero, slides back down on return */
 .topbar, a.logo { translate: 0 0; transition: translate .7s cubic-bezier(.22,.7,.2,1); }
 body.bar-up .topbar, body.bar-up a.logo { translate: 0 -160%; }
+body.bar-up.bar-peek .topbar, body.bar-up.bar-peek a.logo, body.bar-up .topbar:focus-within { translate: 0 0; }
 .st-label { position: absolute; left: 50%; top: calc(43vh + 44px + 22px); transform: translateX(-50%); margin: 0; font-family: Jost, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; color: #4a4844; opacity: 0; }
 /* INTERIOR: project list layer (category tabs with underline, wide photo cards, name + gradient on hover, soft blob following the cursor) */
 .in-layer { position: fixed; inset: 0; z-index: 42; background: #fff; color: #111; overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
@@ -1038,6 +1043,78 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 .af2-water { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 260px), transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 45vh, #000 calc(100% - 260px), transparent 100%) !important; }
 .af2-water::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50vh; z-index: 1; background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.85) 30%, rgba(255,255,255,0) 100%); pointer-events: none; }
 .af2-wcanvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
+/* the sentence now zooms in, shrinks and fades out inside the hero, so the statement page no longer shows its copy */
+#statement .st-text { opacity: 0 !important; }
+/* centre caption flips (top over bottom) from the word to its nature → interior line, set in black */
+.cs-peek-cat { perspective: 600px; }
+/* letter by letter: each letter of the word flips away, then the nature line flips in one letter at a time */
+.cs-peek-cat .flip { position: relative; display: grid; place-items: center; }
+.cs-peek-cat .flip b { grid-area: 1 / 1; font-weight: 500; white-space: nowrap; }
+.cs-peek-cat .flip i { display: inline-block; font-style: normal; transform-origin: 50% 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cs-peek-cat .flip .f i { animation: cs-out .4s cubic-bezier(.6,0,.3,1) both; animation-delay: calc(.8s + var(--i) * 50ms); }
+.cs-peek-cat .flip .b { color: #111; padding: 0 14px; text-shadow: 0 0 14px rgba(255,255,255,.9), 0 0 4px rgba(255,255,255,.8); }
+.cs-peek-cat .flip .b i { animation: cs-in .45s cubic-bezier(.3,0,.2,1) both; animation-delay: calc(1.05s + var(--i) * 32ms); }
+/* each letter rolls over from top to bottom: the old one tips down and away, the new one swings down into place */
+@keyframes cs-out { from { transform: perspective(300px) rotateX(0); } to { transform: perspective(300px) rotateX(-90deg); opacity: 0; } }
+@keyframes cs-in { from { transform: perspective(300px) rotateX(90deg); opacity: 0; } to { transform: perspective(300px) rotateX(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cs-peek-cat .flip .f { display: none; } .cs-peek-cat .flip i { animation: none !important; } }
+/* Stories on a soft stone-grey ground (a step darker than white, not heavy), easing in from the white above */
+
+/* Meaning: a soft sky-blue wash over the water, fading in from the top and back out to white at the bottom */
+.about-flow::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(223,234,245,0) 0%, rgba(223,234,245,.55) 18%, rgba(214,229,244,.8) 50%, rgba(223,234,245,.55) 78%, rgba(255,255,255,0) 100%); }
+/* Stories previews: every clip is loaded up front; only the hovered one shows */
+.cs-peek .cs-peek-vid { display: block !important; opacity: 0; }
+.cs-peek .cs-peek-vid.on { opacity: 1; }
+/* left section label: same size and weight as the footer's Our Work */
+.sec-label span { font: 700 clamp(30px, 2.8vw, 42px)/1 "Cormorant Garamond", serif !important; letter-spacing: .04em !important; }
+.sec-label { height: auto !important; }
+/* footer Our Work: outline letters that fill with ink from the bottom when the footer comes into view */
+.af-label .wl { position: relative; display: inline-block; }
+.af-label .wl b { font: inherit; }
+.af-label .o { color: transparent; -webkit-text-stroke: .8px #6b6964; }
+.af-label .k { position: absolute; inset: 0; color: #1c1b19; clip-path: inset(100% 0 0 0); transition: clip-path 2.2s cubic-bezier(.45,.05,.3,1) .3s; }
+.af.ink-in .af-label .k { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .af-label .k { clip-path: none; transition: none; } }
+/* left section label: outline letters that fill with ink as the section is read */
+.sec-label span b { font: inherit; letter-spacing: inherit; display: block; }
+.sec-label span .o { color: transparent !important; -webkit-text-stroke: .7px #6b6964; }
+.sec-label span .k { position: absolute; inset: 0; color: #1c1b19; clip-path: inset(0 0 calc(100% - var(--p, 0) * 100%) 0); }
+.sec-label span { transition: opacity .2s ease, transform .25s ease !important; }   /* keep pace with the scroll, switch right at the section edge */
+/* footer: the blurred shadow row runs tight, names almost touching, so there are no empty gaps */
+.af-row--2 .af-names span { padding-right: .18em !important; }
+/* footer label in serif */
+.af-label { font: 700 clamp(30px, 2.8vw, 42px)/1.1 "Cormorant Garamond", serif !important; letter-spacing: .01em !important; text-transform: none !important; color: #1c1b19 !important; }
+/* Stories preview: the word at the bottom of the card, centred and larger */
+.cs-peek-cat { left: 0 !important; right: 0; bottom: auto !important; top: 50%; transform: translateY(-50%); line-height: 1.2 !important; text-align: center; font-size: clamp(15px, 1.3vw, 19px) !important; letter-spacing: .28em !important; padding-left: .28em; }
+/* Meaning water reaches up behind the first lines (aron — a vessel, Philosophy): short soft fade, no white band */
+.af2-water { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 5vh, #000 14vh, #000 calc(100% - 260px), transparent 100%) !important; mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.6) 5vh, #000 14vh, #000 calc(100% - 260px), transparent 100%) !important; }
+.af2-water::before { display: none !important; }
+/* colour gradient instead of an edge: white melts into the water's grey-blue over a long, soft distance */
+.af2-water { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%) !important; mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent 100%) !important; }
+.af2-water::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 70vh; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.9) 8%, rgba(250,249,247,.68) 22%, rgba(244,245,246,.42) 40%, rgba(238,241,244,.2) 62%, rgba(238,241,244,0) 100%); }
+/* one water surface behind the falling line AND Meaning, so the ripples carry straight through (no seam) */
+.mw-fixed { position: fixed; inset: 0; width: 100%; height: 100vh; z-index: 0; display: block; pointer-events: none; }
+#statement { background: transparent !important; }
+#statement .st-veil { display: none !important; }
+#statement .st-sticky { z-index: 2; }
+#statement::before { display: none; }
+#intro { background: transparent !important; }
+.af2-line { background: transparent !important; }   /* no pale guide track ahead of the drop: only the drawn black line shows */   /* the shared water sits under the hero, ready to show through as it ends */
+.about-flow { background: transparent !important; }
+.af2-water { display: none !important; }
+.about-flow::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 260px; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
+
+/* size panel for the hero sentence */
+.lsz { position: fixed; right: 14px; bottom: 14px; z-index: 80; width: 240px; padding: 12px 14px; background: rgba(255,255,255,.95); border: 1px solid rgba(0,0,0,.1); border-radius: 12px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.3); font: 400 12px/1.4 "Noto Sans KR", sans-serif; color: #222; }
+.lsz b { display: block; margin-bottom: 8px; font-weight: 500; font-size: 13px; }
+.lsz label { display: block; margin-top: 8px; }
+.lsz label span { float: right; font-variant-numeric: tabular-nums; color: #8d6f4a; }
+.lsz input { width: 100%; margin: 6px 0 0; accent-color: #111; }
+.lsz p { margin: 8px 0 0; color: #888; font-size: 11px; }
+.lsz button { all: unset; cursor: pointer; float: right; font-size: 11px; color: #888; }
+.lsz.min { width: auto; } .lsz.min > :not(.lsz-top) { display: none; }
 </style>
 </head>
 <body>
@@ -1056,7 +1133,7 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 </div>
 <div class="scrim"></div>
 
-<span class="hero-drip" aria-hidden="true"><i></i></span><div class="mist video-intro" aria-hidden="true"><video class="mist-video" data-src="intro-drop.mp4" data-loop="intro-loop.mp4" poster="intro-drop.jpg" muted playsinline preload="auto"></video><div class="mist-veil"></div><div class="warm"></div><p class="st-text mist-line" aria-hidden="true">The first drop in a vessel of <em>light</em>.</p><canvas class="mist-water" aria-hidden="true"></canvas><div class="mist-white"></div><div class="mist-inner"><p class="mist-logo"><svg class="aron-mark am-hero" viewBox="-6 20 822 240" role="img" aria-label="ARON"><defs><linearGradient id="amg-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M96.30 40.00 L103.70 40.00 L21.85 240.00 L18.15 240.00 Z M95.84 40.00 L112.16 40.00 L187.74 240.00 L180.26 240.00 Z" fill="currentColor"/><path d="M230 43.36 H300 A46.64 46.64 0 0 1 300 136.64 H274" fill="none" stroke="currentColor" stroke-width="6.720000000000001"/><path d="M230.00 40.00 L300.00 40.00 L300.00 46.72 L230.00 48.40 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="2.3100000000000005"/><path d="M284.52 136.64 L299.48 136.64 L358.08 240.00 L349.92 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M422.32 172.81 A80.66 95.38 -24.0 1 1 569.68 107.19 A80.66 95.38 -24.0 1 1 422.32 172.81 Z" fill="url(#amg-hero)" fill-rule="evenodd"/><path d="M638.00 40.00 L640.52 40.00 L642.20 240.00 L638.00 240.00 Z M765.48 40.00 L768.00 40.00 L768.00 240.00 L763.80 240.00 Z M638.00 40.00 L648.20 40.00 L768.00 240.00 L755.25 240.00 Z" fill="url(#amg-hero)"/><path d="M0 0" fill="url(#amg-hero)"/></g></svg></p><p class="mist-sub">CLINIC &amp; HOSPITAL INTERIOR</p></div></div>
+<span class="hero-drip" aria-hidden="true"><i></i></span><div class="mist video-intro" aria-hidden="true"><video class="mist-video" data-src="intro-drop.mp4" data-loop="intro-loop.mp4" poster="intro-drop.jpg" muted playsinline preload="auto"></video><div class="mist-veil"></div><div class="warm"></div><p class="st-text mist-line" aria-hidden="true">The first <em>drop in a vessel</em> of light.</p><canvas class="mist-water" aria-hidden="true"></canvas><div class="mist-white"></div><div class="mist-inner"><p class="mist-logo"><svg class="aron-mark am-hero" viewBox="-6 20 822 240" role="img" aria-label="ARON"><defs><linearGradient id="amg-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M96.30 40.00 L103.70 40.00 L21.85 240.00 L18.15 240.00 Z M95.84 40.00 L112.16 40.00 L187.74 240.00 L180.26 240.00 Z" fill="currentColor"/><path d="M230 43.36 H300 A46.64 46.64 0 0 1 300 136.64 H274" fill="none" stroke="currentColor" stroke-width="6.720000000000001"/><path d="M230.00 40.00 L300.00 40.00 L300.00 46.72 L230.00 48.40 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="2.3100000000000005"/><path d="M284.52 136.64 L299.48 136.64 L358.08 240.00 L349.92 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M422.32 172.81 A80.66 95.38 -24.0 1 1 569.68 107.19 A80.66 95.38 -24.0 1 1 422.32 172.81 Z" fill="url(#amg-hero)" fill-rule="evenodd"/><path d="M638.00 40.00 L640.52 40.00 L642.20 240.00 L638.00 240.00 Z M765.48 40.00 L768.00 40.00 L768.00 240.00 L763.80 240.00 Z M638.00 40.00 L648.20 40.00 L768.00 240.00 L755.25 240.00 Z" fill="url(#amg-hero)"/><path d="M0 0" fill="url(#amg-hero)"/></g></svg></p><p class="mist-sub">CALM SPACES, DRAWN FROM NATURE</p></div></div>
 <canvas class="splash" aria-hidden="true"></canvas>
 <button type="button" class="scroll-cue intro-cue" aria-label="아래로 스크롤"><span class="mouse"><i></i></span></button>
 <a class="logo" href="#intro" aria-label="ARON, 맨 위로"><svg class="aron-mark am-top" viewBox="-8 20 826 240" role="img" aria-label="ARON" shape-rendering="geometricPrecision"><defs><linearGradient id="amg-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--on1)"/><stop offset=".55" style="stop-color:var(--on2)"/><stop offset="1" style="stop-color:var(--on3)"/></linearGradient></defs><path d="M93.32 40.00 L106.68 40.00 L23.34 240.00 L16.66 240.00 Z M92.66 40.00 L115.34 40.00 L189.20 240.00 L178.80 240.00 Z" fill="currentColor"/><path d="M230 46.075 H300 A43.925 43.925 0 0 1 300 133.925 H274" fill="none" stroke="currentColor" stroke-width="12.15"/><path d="M230.00 40.00 L300.00 40.00 L300.00 52.15 L230.00 55.19 Z" fill="currentColor"/><path d="" fill="currentColor" fill-rule="evenodd"/><path d="M0 0" fill="currentColor"/><path d="M0 0" fill="none" stroke="currentColor" stroke-width="4.95"/><path d="M281.61 133.93 L302.39 133.93 L359.67 240.00 L348.33 240.00 Z" fill="currentColor"/><g transform="translate(0,0)"><path d="M400 140 A96 100 0 1 0 592 140 A96 100 0 1 0 400 140 Z M427.74 170.39 A74.72 90.10 -24.0 1 1 564.26 109.61 A74.72 90.10 -24.0 1 1 427.74 170.39 Z" fill="url(#amg-top)" fill-rule="evenodd"/><path d="M638.00 40.00 L643.40 40.00 L647.00 240.00 L638.00 240.00 Z M762.60 40.00 L768.00 40.00 L768.00 240.00 L759.00 240.00 Z M638.00 40.00 L654.80 40.00 L768.00 240.00 L747.00 240.00 Z" fill="url(#amg-top)"/><path d="M0 0" fill="url(#amg-top)"/></g></svg></a>
@@ -1064,13 +1141,13 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
   <nav class="menu" aria-label="메뉴">
     <button type="button" class="menu-link" data-open="about" aria-controls="statement">MEANING</button>
     <a class="menu-link" href="#stories">STORIES</a>
-    <button type="button" class="menu-link" data-open="interior" aria-controls="interior">INTERIOR</button>
     <a class="menu-link" href="#contact">CONTACT</a>
-    <a class="menu-link" href="#follow">FOLLOW</a>
+    <a class="menu-link" href="https://www.instagram.com/aron_design/" target="_blank" rel="noopener">FOLLOW</a>
   </nav>
 </header>
 
 <main>
+  <canvas class="mw-fixed" aria-hidden="true"></canvas>
   <div class="sec-label" aria-hidden="true"><span data-for="statement">Meaning</span><span data-for="stories">Stories</span><span data-for="contact">Contact</span></div>
   <section id="intro" aria-label="ARON"></section>
 
@@ -1081,7 +1158,7 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
       <div class="st-paper">
         <canvas class="st-veil"></canvas>
         <span class="st-tick" aria-hidden="true"></span>
-        <p class="st-text">The first drop in a vessel of <em>light</em>.</p>
+        <p class="st-text">The first <em>drop in a vessel</em> of light.</p>
         <span class="st-line" aria-hidden="true"></span>
       </div>
       <div class="st-fx" aria-hidden="true">
@@ -1135,7 +1212,7 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 </section>
 
   <section class="c-stories" id="stories" aria-labelledby="t-stories">
-    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><video class="cs-peek-vid" muted loop playsinline preload="metadata"></video><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img="photos/drop01-light.mp4"><span class="cs-no">Drop 01</span><h3>Where light settles</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img="photos/work-02.mp4"><span class="cs-no">Drop 02</span><h3>Quiet by nature</h3><span class="cs-cat">Eco</span></li><li class="cs-item" data-img="photos/work-03-plan-img.svg"><span class="cs-no">Drop 03</span><h3>The softness of a curve</h3><span class="cs-cat">Form</span></li><li class="cs-item" data-img=""><span class="cs-no">Drop 04</span><h3>Texture you can feel</h3><span class="cs-cat">Touch</span></li></ol></div>
+    <div class="cs-wrap"><h2 id="t-stories" class="cs-label">Stories</h2><div class="cs-peek" aria-hidden="true"><i class="cs-peek-img"></i><video class="cs-peek-vid" muted loop playsinline preload="metadata"></video><span class="cs-peek-cat"></span></div><ol class="cs-list"><li class="cs-item" data-img="photos/drop01-sunset.mp4" data-nature="Lighting"><span class="cs-no">Drop 01</span><h3>Where light settles</h3><span class="cs-cat">Light</span></li><li class="cs-item" data-img="photos/drop02-plaster-v2.mp4" data-nature="Plaster"><span class="cs-no">Drop 02</span><h3>Made of earth</h3><span class="cs-cat">Earth</span></li><li class="cs-item" data-img="photos/drop03-v6.mp4" data-nature="Curve"><span class="cs-no">Drop 03</span><h3>The softness of a curve</h3><span class="cs-cat">Sand</span></li><li class="cs-item" data-img="photos/drop04-stone.mp4" data-nature="Floor"><span class="cs-no">Drop 04</span><h3>Texture you can feel</h3><span class="cs-cat">Stone</span></li></ol></div>
   </section>
 
 
@@ -1168,7 +1245,7 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
 <footer class="af" id="contact">
   <div class="af-drop" aria-hidden="true"><i class="af-line"></i><i class="af-dot"></i></div>
   <div class="af-marquee">
-    <p class="af-label">Clients</p>
+    <p class="af-label"><span class="wl"><b class="o">Our Work</b><b class="k" aria-hidden="true">Our Work</b></span></p>
     <div class="af-row af-row--1" aria-hidden="true"><div class="af-track af-names"><span><b>Kyunghee Onsaeng</b> <i>Korean Medicine</i></span><span><i>Gwangmyeong Madione</i> <b>Orthopedics</b></span><span><i>Dasan AI</i> <b>Orthopedics</b></span><span><b>Kyunghee Onsaeng</b> <i>Korean Medicine</i></span><span><i>Gwangmyeong Madione</i> <b>Orthopedics</b></span><span><i>Dasan AI</i> <b>Orthopedics</b></span></div></div>
     <div class="af-row af-row--2" aria-hidden="true"><div class="af-track af-names"><span><i>Kyunghee Onsaeng</i> <b>Korean Medicine</b></span><span><b>Gwangmyeong Madione</b> <i>Orthopedics</i></span><span><b>Dasan AI</b> <i>Orthopedics</i></span><span><i>Kyunghee Onsaeng</i> <b>Korean Medicine</b></span><span><b>Gwangmyeong Madione</b> <i>Orthopedics</i></span><span><b>Dasan AI</b> <i>Orthopedics</i></span></div></div>
   </div>
@@ -1845,7 +1922,7 @@ if (!CAPTURE) {
   scene.traverse((o) => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
     for (const m of ms) if (m && !m.isShaderMaterial) { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 4; } });
   gsap.set('.scrim', { opacity: 0 });
-  window.DRIP = { top: () => 0.5 * innerHeight + (document.querySelector('.mist-line')?.offsetHeight || 54) / 2 + 22, lead: 1 };   // where the line starts (under the sentence) and how much it falls on the hero
+  window.DRIP = { top: () => 0, lead: 1 };   // the sentence is gone by now, so the line falls from the very top of the screen (no empty gap above it)   // where the line starts (under the sentence) and how much it falls on the hero
   ScrollTrigger.create({ trigger: '#statement', start: 'top 60%', end: 'bottom 40%', onToggle: (st) => { if (st.isActive) showKey('concept'); } });
   // white veil drawn on canvas: the drop lands, a few fine ink ripples spread on the paper, then the paper
   // opens around the impact with a soft, slowly breathing organic edge, like water parting
@@ -2086,6 +2163,17 @@ function resetSplash() {
   gsap.set('.mist-inner', { clearProps: 'filter,transform' }); gsap.set('.mist-inner', { xPercent: video ? -50 : 0, yPercent: video ? -40 : 0, y: 0 }); gsap.set('#statement .st-text, .st-tick', { clearProps: 'filter,transform,opacity,visibility' });
   if (video) { gsap.set('.mist-logo', { autoAlpha: 1, y: 0, scaleX: 1, scaleY: 1 }); gsap.set('.mist-sub', { autoAlpha: 1, y: 0 }); video.play().catch(() => {}); }
 }
+/* hero sentence: appears very large right after ARON fades, then shrinks and fades away (sizes set by the size panel) */
+function applyLine(p) {
+  const vh = innerHeight, rise = smooth(0.6, 0.74, p), el = document.querySelector('.mist-line'), h = el.offsetHeight;
+  document.documentElement.style.setProperty('--sth', h + 'px');
+  const y = 0.5 * vh - h / 2 - (0.15 * vh + 44) + 24 * (1 - rise);
+  const S = window.__lineSize || { start: 2.2, end: 0.7 };
+  const fade = smooth(0.84, 0.98, p);
+  const sc = reduceMotion ? 1 : S.start + (S.end - S.start) * smooth(0.6, 0.98, p);
+  gsap.set(el, { y, scale: sc, autoAlpha: rise * (1 - fade), filter: `blur(${(10 * (1 - rise)).toFixed(1)}px)` });
+}
+window.__applyLine = () => applyLine(window.__lineP || 0);
 const scrubVideo = video ? video.cloneNode() : null;
 if (scrubVideo) {
   scrubVideo.removeAttribute('data-src'); scrubVideo.muted = true; scrubVideo.style.opacity = '0';
@@ -2122,14 +2210,13 @@ if (!CAPTURE) {
       const d = smooth(0.7, 1, p);
       // the water stays in focus; light fills it to white, then the scene hands over to the white statement page
       const wl = smooth(0.8, 0.985, p);
-      gsap.set('.mist', { filter: 'none', autoAlpha: p < 0.999 ? 1 : 0 });   // already pure white here, so the swap to the statement page is invisible
-      gsap.set('.mist-white', { opacity: wl });
+      // no white-out any more: the hero water dissolves straight into the shared water behind the falling line
+      window.__heroEnd = smooth(0.7, 0.86, p);
+      gsap.set('.mist', { filter: 'none', autoAlpha: p < 0.999 ? 1 - smooth(0.86, 0.985, p) : 0 });
+      gsap.set('.mist-white', { opacity: 0 });
       window.__waterOn = smooth(0.55, 0.66, p); gsap.set('.mist-water', { opacity: window.__waterOn });
       // the sentence is pushed up out of the ripple centre, then settles where the statement page keeps it
-      { const vh = innerHeight, rise = smooth(0.6, 0.74, p), h = document.querySelector('.mist-line').offsetHeight;   // rises out of the ripple and stays sharp, dead centre
-        document.documentElement.style.setProperty('--sth', h + 'px');
-        const y = 0.5 * vh - h / 2 - (0.15 * vh + 44) + 24 * (1 - rise);
-        gsap.set('.mist-line', { y, autoAlpha: rise, filter: `blur(${(10 * (1 - rise)).toFixed(1)}px)` }); }
+      window.__lineP = p; applyLine(p);
       // the drop hits ARON at p=0.3 (film 1.76 s), the water jumps up, then the logo spreads out of focus and dissolves
       const hit = smooth(0.48, 0.66, p);   // after the splash peaks (≈3.0 s), as the droplet falls back
       gsap.set('.mist-inner', { filter: `blur(${(16 * hit).toFixed(1)}px)`, autoAlpha: 1 - hit, scale: 1 + 0.08 * hit });
@@ -2373,6 +2460,7 @@ ready.then(() => {
 /* footer: the line falls as the footer scrolls into view and ends in the drop */
 (() => {
   const af = document.querySelector('.af'); if (!af) return;
+  new IntersectionObserver((es) => es.forEach((e) => af.classList.toggle('ink-in', e.isIntersecting)), { threshold: 0.35 }).observe(af);   // Our Work fills with ink on arrival
   const upd = () => { const r = af.getBoundingClientRect(), vh = innerHeight;
     const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.95)));
     af.style.setProperty('--af', (1 - Math.pow(1 - p, 2)).toFixed(3));
@@ -2416,7 +2504,8 @@ ready.then(() => {
 <script>
 (() => { const L = document.getElementById('about'), btn = document.querySelector('[data-open="about"]'); if (!L) return;
   /* ABOUT menu scrolls down to the section; the light fades in when the section comes into view */
-  if (btn) btn.addEventListener('click', () => { const T = document.getElementById('statement') || L; if (window.__lenis) window.__lenis.scrollTo(T, { duration: 1.6 }); else T.scrollIntoView({ behavior: 'smooth' }); });
+  if (btn) btn.addEventListener('click', () => { const T = L;   // land on the Meaning ideas (Philosophy first), not the empty falling line above them
+    if (window.__lenis) window.__lenis.scrollTo(T, { duration: 1.6, offset: -10 }); else T.scrollIntoView({ behavior: 'smooth' }); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { L.classList.add('open', 'play', 's1', 's2'); io.disconnect(); } }), { threshold: 0.35 });
   io.observe(L); })();
 </script>
@@ -2434,7 +2523,13 @@ ready.then(() => {
 <script>
 /* menu bar: up once the hero has scrolled past, down again when you come back to it */
 (() => { const hero = document.getElementById('intro'); if (!hero) return;
-  const upd = () => { const b = hero.getBoundingClientRect(); document.body.classList.toggle('bar-up', b.bottom < innerHeight * 0.5); };
+  /* hidden as soon as the drop starts falling (first scroll); a pointer near the top of the screen brings it back */
+  const upd = () => { document.body.classList.toggle('bar-up', (window.__lenis ? window.__lenis.scroll : scrollY) > 30); };
+  const bar = document.querySelector('.topbar');
+  addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return;
+    const near = e.clientY < 90 || (bar && bar.matches(':hover'));
+    document.body.classList.toggle('bar-peek', near); }, { passive: true });
+  document.addEventListener('mouseleave', () => document.body.classList.remove('bar-peek'));
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
@@ -2450,28 +2545,55 @@ ready.then(() => {
 <script>
 /* Stories hover preview: alternates sides (01 right, 02 left, 03 right, 04 left); on leaving a row the image bends away diagonally at once */
 (() => { const list = document.querySelector('.cs-list'), peek = document.querySelector('.cs-peek'); if (!list || !peek || matchMedia('(hover: none)').matches) return;
+  document.body.appendChild(peek);   // lift the preview out of the section so the next section never cuts it off
   const img = peek.querySelector('.cs-peek-img'), cat = peek.querySelector('.cs-peek-cat'), items = [...list.querySelectorAll('.cs-item')];
   let cur = null;
+  /* preload every preview: one ready video per drop (and images warmed), so hovering shows it at once */
+  const vids = {}, baseVid = peek.querySelector('.cs-peek-vid');
+  items.forEach((li) => { const s = li.dataset.img || ''; if (!s) return;
+    if (/\.mp4$/i.test(s)) { if (vids[s]) return; const v = baseVid.cloneNode(); v.src = s; v.preload = 'auto'; v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); peek.insertBefore(v, cat); v.load(); vids[s] = v; }
+    else { const im = new Image(); im.src = s; } });
+  baseVid.remove();
   const sideOf = (li) => items.indexOf(li) % 2 === 0 ? 'r' : 'l';
   const place = (li) => { const r = li.getBoundingClientRect(), l = list.getBoundingClientRect(), w = peek.offsetWidth;
     peek.style.left = Math.round(sideOf(li) === 'r' ? l.right - l.width * 0.18 : l.left + l.width * 0.18 - w) + 'px';
     peek.style.top = Math.round(r.top + r.height / 2) + 'px'; };
   const fly = (li) => { if (!peek.classList.contains('on')) return;
     const g = peek.cloneNode(true); g.classList.remove('on'); g.classList.add('cs-ghost', sideOf(li) === 'r' ? 'go-r' : 'go-l');
-    const v0 = peek.querySelector('.cs-peek-vid'), v1 = g.querySelector('.cs-peek-vid'); if (v0 && v1 && v0.style.display === 'block') { v1.currentTime = v0.currentTime; v1.play().catch(() => {}); }
+    g.querySelectorAll('.cs-peek-vid:not(.on)').forEach((x) => x.remove());
+    const v0 = peek.querySelector('.cs-peek-vid.on'), v1 = g.querySelector('.cs-peek-vid.on'); if (v0 && v1) { v1.currentTime = v0.currentTime; v1.play().catch(() => {}); }
     peek.after(g); requestAnimationFrame(() => g.classList.add('out')); setTimeout(() => g.remove(), 600);
     peek.classList.add('no-anim'); peek.classList.remove('on'); void peek.offsetWidth; peek.classList.remove('no-anim'); };
-  items.forEach((li) => {
-    li.addEventListener('mouseenter', () => { cur = li; const src = li.dataset.img;
-      const isVid = /\.mp4$/i.test(src || ''), vid = peek.querySelector('.cs-peek-vid');
-      if (isVid) { img.style.backgroundImage = 'none'; if (vid.getAttribute('src') !== src) vid.src = src; vid.currentTime = 0; vid.play().catch(() => {}); vid.style.display = 'block'; }
-      else { vid.pause(); vid.style.display = 'none'; img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; }
+  let pinned = null;   // a clicked drop keeps its picture up after the pointer leaves
+  const show = (li) => { cur = li; const src = li.dataset.img;
+      const isVid = /\.mp4$/i.test(src || ''), vid = vids[src];
+      Object.values(vids).forEach((v) => { if (v !== vid) { v.classList.remove('on'); v.pause(); } });
+      if (isVid && vid) { img.style.backgroundImage = 'none'; vid.classList.add('on'); try { vid.currentTime = 0; } catch (e) {} vid.play().catch(() => {}); }
+      else { img.style.backgroundImage = src ? `url("${src.replace(/"/g, '')}")` : 'none'; }
       peek.classList.toggle('has-img', !!src); peek.classList.toggle('is-plan', /\.svg$/i.test(src || ''));
       peek.classList.toggle('side-l', sideOf(li) === 'l');
-      cat.textContent = (li.querySelector('.cs-cat') || {}).textContent || '';
-      place(li); void peek.offsetWidth; peek.classList.add('on'); });
-    li.addEventListener('mouseleave', () => { fly(li); if (cur === li) cur = null; });
+      /* centre word flips over to its nature → interior line, in black */
+      cat.textContent = '';
+      const fl = document.createElement('span'); fl.className = 'flip';
+      const letters = (cls, text) => { const w = document.createElement('b'); w.className = cls;
+        [...text].forEach((ch, i) => { const s = document.createElement('i'); s.textContent = ch === ' ' ? ' ' : ch; s.style.setProperty('--i', i); w.append(s); }); return w; };
+      fl.append(letters('f', (li.querySelector('.cs-cat') || {}).textContent || ''), letters('b', li.dataset.nature || '')); cat.append(fl);
+      place(li); void peek.offsetWidth; peek.classList.add('on'); };
+  items.forEach((li) => {
+    li.addEventListener('mouseenter', () => { if (cur === li && peek.classList.contains('on')) return; if (cur && cur !== li) fly(cur); show(li); });
+    li.addEventListener('mouseleave', () => { if (pinned === li) return; fly(li); if (cur === li) cur = null; if (pinned) show(pinned); });
+    li.addEventListener('click', () => { if (pinned === li) { pinned = null; li.classList.remove('is-pinned'); return; }
+      if (pinned) pinned.classList.remove('is-pinned'); pinned = li; li.classList.add('is-pinned'); if (cur !== li || !peek.classList.contains('on')) show(li);
+      /* a soft press: the row and its picture swell a little, then settle */
+      const pop = { duration: 560, easing: 'cubic-bezier(.3,.7,.25,1)' };
+      li.animate([{ scale: '1' }, { scale: '1.05', offset: .4 }, { scale: '1' }], pop);
+      peek.animate([{ scale: '1' }, { scale: '1.1', offset: .4 }, { scale: '1' }], pop); });
   });
+  /* let go of a kept picture: click anywhere else, or scroll Stories off the screen */
+  const unpin = () => { if (!pinned) return; const p = pinned; pinned = null; p.classList.remove('is-pinned'); if (!p.matches(':hover')) { fly(p); if (cur === p) cur = null; } };
+  addEventListener('pointerdown', (e) => { if (pinned && !e.target.closest('.cs-item')) unpin(); });
+  const offscreen = () => { if (!pinned) return; const r = list.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) unpin(); };
+  addEventListener('scroll', offscreen, { passive: true }); setTimeout(() => { if (window.__lenis) window.__lenis.on('scroll', offscreen); }, 1500);
   addEventListener('scroll', () => { if (cur) place(cur); }, { passive: true });
   if (window.__lenis) window.__lenis.on('scroll', () => { if (cur) place(cur); });
 })();
@@ -2555,13 +2677,29 @@ ready.then(() => {
 <script>
 /* left section label follows the scroll: Meaning (statement + About) → Stories → Contact */
 (() => { const box = document.querySelector('.sec-label'); if (!box) return;
+  document.body.appendChild(box);   // above every section, so the footer or Stories never cut the label off
   const spans = [...box.querySelectorAll('span')], about = document.getElementById('about');
-  const zones = [['statement', ['statement', 'about']], ['stories', ['stories']], ['contact', ['contact']]];
-  const upd = () => { const mid = innerHeight * .5; let cur = null;
-    for (const [key, ids] of zones) for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) cur = key; }
-    spans.forEach((sp) => sp.classList.toggle('on', sp.dataset.for === cur)); };
+  const nodes = document.querySelectorAll('.about-flow .af2-node'); if (nodes.length) nodes[nodes.length - 1].id = 'meaning-end';   // Promise closes Meaning
+  const sItems = document.querySelectorAll('#stories .cs-item'); if (sItems.length) sItems[sItems.length - 1].id = 'stories-end';   // Drop 04 closes Stories
+  // [label, sections it covers, element whose arrival fills the label completely]
+  const zones = [['statement', ['statement', 'meaning-end'], 'meaning-end'], ['stories', ['stories'], 'stories-end'], ['contact', ['contact'], 'contact']];
+  /* each name is an outline that fills with ink, from the bottom up, as you read through its section */
+  spans.forEach((sp) => { const t = sp.textContent; sp.textContent = '';
+    const o = document.createElement('b'); o.className = 'o'; o.textContent = t;
+    const k = document.createElement('b'); k.className = 'k'; k.textContent = t; sp.append(o, k); });
+  const upd = () => { const mid = innerHeight * .5; let cur = null, prog = 0, prevBot = null;   // called on every Lenis frame below, so it never trails the page
+    const ref = innerHeight * .78;   // the label is full the moment its last line (Promise / Texture you can feel) is up on screen
+    for (const [key, ids, endId] of zones) { let top = Infinity, bot = -Infinity;
+      for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const r = el.getBoundingClientRect(); top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); }
+      if (prevBot !== null && top > prevBot) top = prevBot;   // the next section takes over right where the previous one ends (Stories starts after Promise)
+      prevBot = bot;
+      const endEl = document.getElementById(endId), endB = endEl ? (endId === 'contact' ? endEl.getBoundingClientRect().top + innerHeight * .5 : endEl.getBoundingClientRect().bottom) : bot;
+      if (top <= mid && bot >= mid) { cur = key; prog = Math.min(1, Math.max(0, (ref - top) / Math.max(1, endB - top))); } }
+    spans.forEach((sp) => { const on = sp.dataset.for === cur; sp.classList.toggle('on', on); if (on) sp.style.setProperty('--p', prog.toFixed(3));
+      sp.classList.toggle('gone', on && sp.dataset.for === 'contact' && prog >= 0.995); }); };   // Contact steps aside once it is filled, so Our Work stands alone; back on scroll up
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
-  const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
+  let hooked = false; const hook = () => { if (!hooked && window.__lenis) { window.__lenis.on('scroll', upd); hooked = true; } }; hook(); setTimeout(hook, 300); setTimeout(hook, 1500);
+  const tick = () => { upd(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();
 </script>
 <script>
 /* INTERIOR: open a project's detail from its card; back returns to the list */
@@ -2581,7 +2719,7 @@ ready.then(() => {
 </script>
 <script>
 /* Hero water after the drop: interactive ripple surface (adapted from "Elemental Water"), graded to the hero's pale tones */
-const mkWater = (cv, onFn) => { if (!cv) return;
+const mkWater = (cv, onFn, toneFn, AMP = 1, CALM = 1) => { if (!cv) return;   // AMP: ripple height, CALM: spacing between the water's own drops
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false }); if (!gl || !gl.getExtension('EXT_color_buffer_float')) { cv.remove(); return; }
   const VS = `#version 300 es
 out vec2 vUv; void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); vUv = p; gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
@@ -2608,7 +2746,7 @@ void main(){ vec2 suv = simUV(vUv); float h = texture(uState, suv).r;
   col += vec3(0.06) * clamp(h * 1.8, -1.0, 1.0);                      // crests lighter, troughs a touch darker
   col -= vec3(0.10, 0.09, 0.08) * clamp(-h * 2.2, 0.0, 1.0);
   vec3 L = normalize(vec3(-0.35, 0.55, 0.75)), H = normalize(L + vec3(0.0, 0.0, 1.0));
-  col += pow(max(dot(nrm, H), 0.0), 150.0) * uAccent * 0.8;           // glint
+  col = mix(col, uAccent, clamp(pow(max(dot(nrm, H), 0.0), 150.0) * 0.8, 0.0, 1.0));   // glint takes the accent colour (mixed, so a tint still shows on pale water)
   col -= dot(grad, vec2(0.7, -0.7)) * 0.9;                             // shading across the slope
   col += (hash21(vUv * 617.0 + uTime) - 0.5) / 160.0;
   frag = vec4(clamp(col, 0.0, 1.0), 1.0); }`;
@@ -2622,6 +2760,13 @@ void main(){ vec2 suv = simUV(vUv); float h = texture(uState, suv).r;
   const U = (p, n) => gl.getUniformLocation(p, n);
   const hex = (h) => { const n = parseInt(h.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
   const BG = hex('#cfd2d4'), BASE = hex('#f1efeb'), ACC = hex('#ffffff');
+  // warm end of the tone shift: ivory paper water with champagne-gold glints
+  // tone path: hero grey → pale sky blue → white (ripples stay faintly visible as soft blue)
+  // no blue: hero grey simply lightens to white
+  const BG2 = hex('#dfe0e1'), BASE2 = hex('#f8f7f5'), ACC2 = hex('#ffffff');
+  const BG3 = hex('#f0f1f2'), BASE3 = hex('#ffffff'), ACC3 = hex('#ffffff');
+  const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const path3 = (a, b, c, t) => t < 0.5 ? mix3(a, b, t * 2) : mix3(b, c, (t - 0.5) * 2);
   const drops = []; let clock = 0, next = 0.4, last = performance.now(), raf = 0, armed = true, lx = .5, ly = .5, lt = 0;
   const R = (() => { let a = 20260825; return () => { a += 0x6d2b79f5; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
   addEventListener('pointermove', (e) => { if (!(onFn() > .05)) return; const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight, now = performance.now();
@@ -2632,19 +2777,67 @@ void main(){ vec2 suv = simUV(vUv); float h = texture(uState, suv).r;
     const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt * .22;
     const D = Math.min(devicePixelRatio || 1, 1.5), w = Math.round(cv.clientWidth * D), h = Math.round(cv.clientHeight * D);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    if (clock > next) { drops.push({ x: .15 + R() * .7, y: .15 + R() * .7, s: .12 + R() * .25 }); next = clock + .5 + R() * 1.4; }
+    if (clock > next) { drops.push({ x: .15 + R() * .7, y: .15 + R() * .7, s: .12 + R() * .25 }); next = clock + (.5 + R() * 1.4) * CALM; }
     gl.useProgram(sim); gl.viewport(0, 0, N, N); gl.uniform2f(U(sim, 'uTexel'), 1 / N, 1 / N); const a = w / Math.max(h, 1), f = Math.max(a, 1);
-    for (let i = 0; i < 2; i++) { const d = drops.shift(); gl.uniform3f(U(sim, 'uDrop'), d ? .5 + (d.x - .5) * (a / f) : 0, d ? .5 + (d.y - .5) / f : 0, d ? d.s : 0);
+    for (let i = 0; i < 2; i++) { const d = drops.shift(); gl.uniform3f(U(sim, 'uDrop'), d ? .5 + (d.x - .5) * (a / f) : 0, d ? .5 + (d.y - .5) / f : 0, d ? d.s * AMP : 0);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[1 - src]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[src]); gl.uniform1i(U(sim, 'uState'), 1); gl.drawArrays(gl.TRIANGLES, 0, 3); src = 1 - src; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(prog); gl.viewport(0, 0, w, h);
-    gl.uniform1f(U(prog, 'uTime'), clock); gl.uniform1f(U(prog, 'uAspect'), a); gl.uniform3f(U(prog, 'uBg'), ...BG); gl.uniform3f(U(prog, 'uBase'), ...BASE); gl.uniform3f(U(prog, 'uAccent'), ...ACC);
+    gl.uniform1f(U(prog, 'uTime'), clock); gl.uniform1f(U(prog, 'uAspect'), a); const tn = toneFn ? Math.min(1, Math.max(0, toneFn())) : 0;
+    gl.uniform3f(U(prog, 'uBg'), ...path3(BG, BG2, BG3, tn)); gl.uniform3f(U(prog, 'uBase'), ...path3(BASE, BASE2, BASE3, tn)); gl.uniform3f(U(prog, 'uAccent'), ...path3(ACC, ACC2, ACC3, tn));
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[src]); gl.uniform1i(U(prog, 'uState'), 1); gl.uniform2f(U(prog, 'uSimTexel'), 1 / N, 1 / N);
     gl.drawArrays(gl.TRIANGLES, 0, 3); };
   raf = requestAnimationFrame(frame);
 };
 mkWater(document.querySelector('.mist-water'), () => window.__waterOn || 0);
-{ const m = document.querySelector('.about-flow'); let vis = 0; if (m) new IntersectionObserver((es) => { vis = es[0].isIntersecting ? 1 : 0; }).observe(m);
-  mkWater(document.querySelector('.af2-wcanvas'), () => vis); }
+/* size panel: drag the sliders while the sentence is on screen; values are remembered in this browser */
+(() => { let S = { start: 2.2, end: 0.7 };
+  try { const v = JSON.parse(localStorage.getItem('aronLineSize') || 'null'); if (v && v.start) S = v; } catch (e) {}
+  window.__lineSize = S;
+  const box = document.createElement('div'); box.className = 'lsz';
+  box.innerHTML = '<div class="lsz-top"><button type="button">접기</button><b>문구 크기</b></div>'
+    + '<label>나타날 때 크기 <span data-v="start"></span><input type="range" min="1" max="5" step="0.1" data-k="start"></label>'
+    + '<label>사라질 때 크기 <span data-v="end"></span><input type="range" min="0.2" max="2" step="0.05" data-k="end"></label>'
+    + '<p>문구가 보이는 곳까지 스크롤한 뒤 조절해 보세요. 정한 숫자를 알려 주시면 고정해 드릴게요.</p>';
+  document.body.appendChild(box);
+  const show = () => box.querySelectorAll('[data-v]').forEach((s) => { s.textContent = '×' + Number(S[s.dataset.v]).toFixed(2); });
+  box.querySelectorAll('input').forEach((i) => { i.value = S[i.dataset.k];
+    i.addEventListener('input', () => { S[i.dataset.k] = parseFloat(i.value); show(); try { localStorage.setItem('aronLineSize', JSON.stringify(S)); } catch (e) {} if (window.__applyLine) window.__applyLine(); }); });
+  const tg = box.querySelector('button'); tg.addEventListener('click', () => { box.classList.toggle('min'); tg.textContent = box.classList.contains('min') ? '문구 크기 ▲' : '접기'; });
+  show(); })();
+{ const s = document.getElementById('statement'), m = document.querySelector('.about-flow'); let vs = 0, vm = 0;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.target === s) vs = e.isIntersecting; else vm = e.isIntersecting; }));
+  if (s) io.observe(s); if (m) io.observe(m);
+  // tone: hero's cool grey at the top of the falling line, warming to ivory + gold by the middle of Meaning
+  const tone = () => { if (!s || !m) return 0; const r = s.getBoundingClientRect();
+    // hero grey holds behind the falling line; whitening starts once Meaning comes up the screen
+    // white already behind the falling line: the water lightens to white as the statement page rises in, and stays white through Meaning
+    const t = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight));
+    return t * t * (3 - 2 * t); };
+  // calmer than the hero water: lower ripples and fewer self-made drops, so reading the page doesn't feel like it's moving
+  mkWater(document.querySelector('.mw-fixed'), () => (vs || vm || (window.__heroEnd || 0) > 0.01) ? 1 : 0, tone, 0.32, 2.2); }
+</script>
+<script>
+/* touch a word of the sentence: it swells softly, then thins out like ink in water, and slowly comes back */
+(() => { const texts = document.querySelectorAll('.st-text'); if (!texts.length) return;
+  const wrap = (el) => { [...el.childNodes].forEach((n) => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { f.append(p); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.append(s); });
+      n.replaceWith(f); }
+    else if (n.nodeType === 1 && !n.classList.contains('w')) wrap(n); }); };
+  texts.forEach(wrap);
+  const shown = (w) => { let e = w; while (e && e !== document.body) { const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.15) return false; e = e.parentElement; } return true; };
+  const hit = (x, y) => [...document.querySelectorAll('.st-text .w')].find((w) => { const r = w.getBoundingClientRect(); return r.width && x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 6 && y <= r.bottom + 6 && shown(w); });
+  const melt = (w) => { if (w.__a && w.__a.playState === 'running') return;
+    w.__a = w.animate([
+      { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+      { transform: 'scale(1.14)', filter: 'blur(0.6px)', opacity: 0.85, offset: 0.22 },
+      { transform: 'scale(1.2)', filter: 'blur(5px)', opacity: 0.14, offset: 0.55 },
+      { transform: 'scale(1.06)', filter: 'blur(2px)', opacity: 0.5, offset: 0.8 },
+      { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 } ],
+      { duration: 4600, easing: 'cubic-bezier(.25,.6,.2,1)' }); };
+  addEventListener('pointerdown', (e) => { const w = hit(e.clientX, e.clientY); if (w) melt(w); }, { passive: true });
+  addEventListener('pointermove', (e) => { document.documentElement.classList.toggle('over-word', !!hit(e.clientX, e.clientY)); }, { passive: true });
+})();
 </script>
 </body>
 </html>
