@@ -530,3 +530,4 @@
 - [2안·라이브] 주소 → 서울 강남구 논현로121길 50, 4층 (푸터·JSON-LD·llms.txt). 사업자등록번호 202-15-12391 추가 (푸터 Office 3번째 줄, JSON-LD taxID, llms.txt).
 - [2안·라이브] 푸터 Together with → Backed by (MGR 투자). llms.txt도 투자사로.
 - [2안·라이브] 푸터 Backed by → Invested by (사용자 선택).
+- [2안·라이브] 푸터 정리: Office = 주소 2줄(서울 강남구 논현로121길 50 / 4F, Seoul). 상호·대표·사업자번호는 맨 아래 회색 ©줄로. '문구 크기' 패널 제거, 문장 크기 ×2.20/×0.70 고정.
