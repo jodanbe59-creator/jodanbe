@@ -419,6 +419,16 @@ body.capture .mist, body.capture .intro-cue, body.capture .logo { display: none;
 .af-base { position: absolute; left: 40px; right: 40px; bottom: 38px; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; font-size: 16px; font-weight: 400; line-height: 1.5; }
 .af-base p { margin: 0; } .af-base a { color: inherit; text-decoration: none; } .af-base a:hover { opacity: .6; }
 .af-col--c { text-align: center; } .af-col--r { text-align: right; }
+/* business details under the footer, small and quiet like a colophon */
+.af .af-base { bottom: 205px; }
+.af-legal { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; background: #fff; padding: 18px 40px 26px !important; font: 400 13px/1.6 Inter, "Pretendard", sans-serif; color: #6b6964; border-top: 1px solid rgba(0,0,0,.08); padding-top: 18px; }
+.af-legal p { margin: 0 0 10px; } .af-legal a { color: inherit; text-decoration: none; } .af-legal a:hover { color: #111; }
+.afl-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.afl-links a i { font-style: normal; margin-left: 3px; font-size: 11px; }
+.afl-tbd { color: #b3b0aa; }
+.af-legal details summary { cursor: pointer; list-style: none; margin-bottom: 8px; } .af-legal details summary::-webkit-details-marker { display: none; }
+.af-legal details summary::before { content: "▸"; display: inline-block; margin-right: 6px; font-size: 10px; transition: transform .2s; } .af-legal details[open] summary::before { transform: rotate(90deg); }
+@media (max-width: 760px) { .af .af-base { bottom: 250px; } .af-legal { padding: 16px 20px 22px !important; font-size: 12px; } .afl-top { flex-direction: column; gap: 4px; } }
 @media (max-width: 760px) { .af-base { flex-direction: column; align-items: center; gap: 18px; text-align: center; } .af-col--r { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .af-track { animation: none; } }
 
@@ -1151,6 +1161,11 @@ body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop 
     <div class="af-col"><p>&copy;2026 ARON Design</p><p>All rights reserved</p></div>
     <div class="af-col af-col--c" id="follow"><p><a href="https://www.instagram.com/aron_design/" target="_blank" rel="noopener">Instagram @aron_design</a></p><p><a href="tel:01042593537">010-4259-3537</a></p></div>
     <div class="af-col af-col--r"><p>Feel free to contact us</p><p><a href="mailto:aron_design@naver.com">aron_design@naver.com</a></p></div>
+  </div>
+  <div class="af-legal">
+    <div class="afl-top"><span></span><span class="afl-links">투자 <a href="#" target="_blank" rel="noopener">MGR (Medigoround)<i aria-hidden="true">↗</i></a></span></div>
+    <p>아론디자인 (ARON Design), 대표 <span class="afl-tbd">준비 중</span>, 사업자등록번호 <span class="afl-tbd">준비 중</span>, 문의 <a href="mailto:aron_design@naver.com">aron_design@naver.com</a></p>
+    <details><summary>사업자 정보</summary><p>주소 <span class="afl-tbd">준비 중</span>, 전화 <a href="tel:01042593537">010-4259-3537</a></p></details>
   </div>
 </footer>
 <div class="in-sec in-pop" id="interior" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Interior" aria-hidden="true">
