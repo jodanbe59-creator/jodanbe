@@ -31,4 +31,4 @@ User-agent: Bytespider
 User-agent: CCBot
 Allow: /
 
-# Sitemap: added once the site has its own address (step 4)
+Sitemap: https://aron.kr/sitemap.xml
