@@ -2665,7 +2665,7 @@ ready.then(() => {
   const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end') || document.createElement('i'), line = sec.querySelector('.af2-line');
   const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
     const py = Math.min(H, Math.max(0, innerHeight * 0.72 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
-    const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py + innerHeight * 0.22 >= tTop + n.offsetTop));   // ideas show a little before the drop reaches them end.classList.toggle('in', py >= H - 2); };
+    const tTop = tr.offsetTop; nodes.forEach((n) => n.classList.toggle('in', py + innerHeight * 0.22 >= tTop + n.offsetTop)); end.classList.toggle('in', py >= H - 2); };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
