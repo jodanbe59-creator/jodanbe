@@ -515,3 +515,4 @@
 - [2안·라이브] 푸터 회사 정보 줄에 주소 추가: 서울 논현동 171-23 웨이브123빌딩, 4층. (번지 171-17 → 171-23 정정)
 - [2안·라이브] 푸터 4칸 정리형: CONTACT / FOLLOW / OFFICE / TOGETHER WITH(MGR), 14px 왼쪽 정렬 통일, 맨 아래 © 한 줄.
 - [2안·라이브] 푸터 행·열 정렬: 모든 칸을 제목+두 줄로 통일(Instagram/@aron_design, MGR↗/Medigoround), 칸 간격 균등·양끝 정렬.
+- [2안·라이브] 푸터 TOGETHER WITH: Medigoround 줄 삭제, MGR ↗만.
