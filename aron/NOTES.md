@@ -536,3 +536,4 @@
 - [2안·라이브] 히어로 'CALM SPACES, DRAWN FROM NATURE'(.mist-sub): 물방울이 수면에 닿는 순간(p 0.24→0.3) 사라짐, 위로 올리면 다시 보임.
 - [2안·라이브] 위 CALM SPACES 사라짐 되돌림 (원래대로 유지).
 - [배포] aron/site/ 폴더 생성: 최신 라이브 2안(index.html) + 사진/영상 22개 + stories.html + llms.txt + robots.txt(Sitemap: https://aron.kr/sitemap.xml) + sitemap.xml. index에 canonical·og 태그, JSON-LD url 추가. Vercel Root Directory = aron/site.
+- [2안·라이브] 푸터 주소 → '강남구 논현로121길 50 / 웨이브123, 4F'. JSON-LD·llms.txt·site/ 반영.
