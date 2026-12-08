@@ -31,4 +31,4 @@ User-agent: Bytespider
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://aron.kr/sitemap.xml
+Sitemap: https://xn--2w2b19suta.kr/sitemap.xml

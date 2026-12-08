@@ -539,3 +539,4 @@
 - [2안·라이브] 푸터 주소 → '강남구 논현로121길 50 / 웨이브123, 4F'. JSON-LD·llms.txt·site/ 반영.
 - [2안·라이브+site] 모바일 정리: 히어로 문장이 화면 폭(92%)을 넘지 않게 시작 크기 자동 축소, 떨어지는 선을 왼쪽 34px로(Meaning 선과 한 줄), Meaning 항목 간격(14/44/73%)으로 겹침 해소.
 - [배포] site/vercel.json 추가(사진·영상 7일 캐시, llms.txt UTF-8). main 브랜치 생성, Vercel Production Branch = main.
+- [배포] 사이트 주소를 아르온.kr(xn--2w2b19suta.kr)로 교체: canonical·og·JSON-LD url·sitemap·robots·llms.txt.
