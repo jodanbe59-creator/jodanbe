@@ -2240,7 +2240,6 @@ if (!CAPTURE) {
       const p = st.progress;
       HERO.scrub = p; HERO.target = heroT(p); heroMode(p > 0.002);
       gsap.set('.intro-cue', { autoAlpha: 1 - smooth(0, 0.05, p) });
-      if (p > 0.002) gsap.set('.mist-sub', { autoAlpha: 1 - smooth(0.24, 0.3, p) });   // the tagline fades as the drop meets the water (p=0.3)
       // blur dissolve: the water and ARON lose focus while the statement below comes into focus
       const d = smooth(0.7, 1, p);
       // the water stays in focus; light fills it to white, then the scene hands over to the white statement page
