@@ -430,12 +430,13 @@ body.capture .mist, body.capture .intro-cue, body.capture .logo { display: none;
 .af-legal details summary::before { content: "▸"; display: inline-block; margin-right: 6px; font-size: 10px; transition: transform .2s; } .af-legal details[open] summary::before { transform: rotate(90deg); }
 @media (max-width: 760px) { .af .af-base { bottom: 250px; } .af-legal { padding: 16px 20px 22px !important; font-size: 12px; } .afl-top { flex-direction: column; gap: 4px; } }
 /* tidy footer: the client names sit fully above the contact row; one quiet line of company details at the very bottom */
-.af .af-marquee { bottom: 150px !important; }
-.af .af-base { bottom: 78px !important; }
-.af .af-legal { left: 40px; right: 40px; bottom: 0; background: none; padding: 14px 0 22px !important; border-top: 1px solid rgba(17,17,17,.08); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 12px; }
+.af .af-marquee { bottom: 160px !important; }
+.af .af-base { bottom: 28px !important; }
+.af .af-drop { display: none !important; }   /* no long vertical line in the footer */
+.af .af-legal { left: 40px; right: 40px; bottom: 96px; background: none; padding: 0 0 14px !important; border-top: 0; border-bottom: 1px solid rgba(17,17,17,.08); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 12px; }
 .af .af-legal p { margin: 0; } .af .af-legal a { color: inherit; } .af .af-legal a:hover { color: #111; }
 .af .af-legal .sep { font-style: normal; margin: 0 .7em; opacity: .6; }
-@media (max-width: 760px) { .af .af-marquee { bottom: 230px !important; } .af .af-base { bottom: 92px !important; } .af .af-legal { left: 20px; right: 20px; padding: 12px 0 18px !important; flex-direction: column; align-items: center; gap: 4px; text-align: center; } }
+@media (max-width: 760px) { .af .af-marquee { bottom: 300px !important; } .af .af-base { bottom: 24px !important; } .af .af-legal { left: 20px; right: 20px; bottom: 210px; padding: 0 0 12px !important; flex-direction: column; align-items: center; gap: 4px; text-align: center; } }
 @media (max-width: 760px) { .af-base { flex-direction: column; align-items: center; gap: 18px; text-align: center; } .af-col--r { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .af-track { animation: none; } }
 
