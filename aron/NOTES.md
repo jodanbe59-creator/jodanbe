@@ -580,3 +580,4 @@
 - 네이버 서치어드바이저 소유확인: 메타태그 + naver3ffd364c822ec01790fb4698da49e097.html 추가 (지우지 말 것)
 - 구글 서치콘솔 소유확인 파일 googlec82a189d39e85d59.html 추가 (지우지 말 것)
 - sitemap.xml: stories 페이지 추가, llms.txt 제거, lastmod 추가
+- og:url/og:image 도메인(아르온.kr)으로 복귀, stories에 canonical 추가
