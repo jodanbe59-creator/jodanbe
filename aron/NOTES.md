@@ -581,3 +581,4 @@
 - 구글 서치콘솔 소유확인 파일 googlec82a189d39e85d59.html 추가 (지우지 말 것)
 - sitemap.xml: stories 페이지 추가, llms.txt 제거, lastmod 추가
 - og:url/og:image 도메인(아르온.kr)으로 복귀, stories에 canonical 추가
+- 2026-12-09 검색/지도 등록: 네이버 서치어드바이저(소유확인+사이트맵), 구글 서치콘솔(파일 인증+사이트맵+색인요청), 티맵 장소정보 제보 완료(심사 1~2주)
