@@ -562,3 +562,4 @@
 - 2026-12-09: 메뉴용 로고 A 양쪽 다리 굵기 똑같이(14) 맞춤, PNG 전부 재생성
 - 2026-12-09: 세리프 로고 시안 3개(logo-kit/serif: Cormorant/Playfair/Bodoni, ON 그라데이션 유지, color/black/white svg+png)
 - 2026-12-09: 세리프 시안 삭제. 메뉴용 로고를 원래 A 모양으로 되돌리고 굵기만 키움. 번짐 줄인 ARON_nav_color_crisp(그라데이션 끝색 진하게) 추가
+- 2026-12-09: 메뉴용 최종 SVG ARON_menu.svg(=crisp) + 메디고 히어로 배경 위 미리보기
