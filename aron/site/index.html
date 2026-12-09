@@ -1054,6 +1054,7 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 html.layer-open .hero-drip { visibility: hidden !important; }
 .mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
 body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop on screen once About takes over */
+body.flow-fixed .st-line, body.flow-fixed .st-drop, body.flow-fixed .about-flow > .af2-line, body.flow-fixed .about-flow > .af2-dot { visibility: hidden !important; }   /* the pinned line draws instead */
 .hero-drip i, .st-drop, .about-flow > .af2-dot { animation: drop-beat 1.7s ease-out infinite; }
 /* the drop at the tip of the line is alive: a double heartbeat (thump-thump) of warm light, then a rest; a ring ripples out with each beat */
 .hero-drip i::after, .st-drop::after, .about-flow > .af2-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(circle, rgba(170,214,255,.75) 0%, rgba(170,214,255,.3) 38%, rgba(170,214,255,0) 70%); pointer-events: none; opacity: 0; transform: scale(.2); animation: drop-ring 1.7s ease-out infinite; z-index: -1; }
@@ -2314,7 +2315,7 @@ if (!CAPTURE) {
       gsap.set('#statement .st-text, .st-tick', { filter: 'none', autoAlpha: 1 });
       gsap.set('.logo', { autoAlpha: smooth(0.88, 1, p) });
       { const g = smooth(0.84, 1, p), T0 = DRIP.top(), L = (0.72 * innerHeight - T0) * DRIP.lead * g, el = document.querySelector('.hero-drip');
-        const on = g > 0.001 && p < 0.999;
+        const on = g > 0.001 && (p < 0.999 || document.body.classList.contains('flow-fixed'));
         el.style.top = T0 + 'px'; el.style.height = L + 'px'; el.style.visibility = on ? 'visible' : 'hidden';
         el.firstElementChild.style.opacity = L > 6 ? 1 : 0;
         document.querySelectorAll('.st-line, .st-drop, #statement .st-text').forEach((e) => { e.style.visibility = p < 0.999 ? 'hidden' : ''; }); }
@@ -2730,7 +2731,12 @@ ready.then(() => {
   const nodes = [...tr.querySelectorAll('.af2-node')], end = tr.querySelector('.af2-end') || document.createElement('i'), line = sec.querySelector('.af2-line');
   const upd = () => { const r = sec.getBoundingClientRect(), H = line.offsetHeight;
     const py = Math.min(H, Math.max(0, innerHeight * 0.72 - r.top)); sec.style.setProperty('--py', py + 'px'); sec.style.setProperty('--dv', py > 0 ? 1 : 0); document.body.classList.toggle('drop-handed', py > 0);
-    const tTop = tr.offsetTop; const heroDone = (window.__lineP ?? 1) > 0.94; nodes.forEach((n) => n.classList.toggle('in', heroDone && n.getBoundingClientRect().top < innerHeight * 0.9)); end.classList.toggle('in', py >= H - 2); };
+    const tTop = tr.offsetTop; const heroDone = (window.__lineP ?? 1) > 0.94; nodes.forEach((n) => n.classList.toggle('in', heroDone && n.getBoundingClientRect().top < innerHeight * 0.9)); end.classList.toggle('in', py >= H - 2);
+    /* from the end of the hero until the line reaches its end, one line pinned to the screen does the drawing (top of the screen → 72%),
+       so a fast swipe on a phone never shows a gap or a jumping drop; the in-page line only takes over for its last stretch */
+    const heroEnd = (window.__lineP ?? 1) >= 0.999, fixedOn = heroEnd && py < H - 1, hd = document.querySelector('.hero-drip');
+    document.body.classList.toggle('flow-fixed', fixedOn);
+    if (heroEnd && hd) { if (fixedOn) { hd.style.top = '0px'; hd.style.height = Math.round(innerHeight * 0.72) + 'px'; hd.firstElementChild.style.opacity = 1; } hd.style.visibility = fixedOn ? 'visible' : 'hidden'; } };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   const hook = () => { if (window.__lenis) window.__lenis.on('scroll', upd); }; hook(); setTimeout(hook, 1500); upd(); })();
 </script>
