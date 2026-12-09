@@ -1187,18 +1187,10 @@ body.flow-fixed .st-line, body.flow-fixed .st-drop, body.flow-fixed .about-flow 
 .af .afg-copy { margin-top: 64px !important; }
 /* mobile: second (blurred) name row runs right, like on PC */
 @media (max-width: 760px) { .af .af-row--2 { display: block !important; } .af .af-row--2 .af-names span { font-size: 64px !important; } .af .af-row.af-row--2 .af-track span { color: #dcdcdc !important; filter: blur(3px) !important; -webkit-filter: blur(3px) !important; } }
-@media (max-width: 760px) { .af .af-label { justify-content: flex-start !important; text-align: left !important; } .af .af-marquee { margin: 0 !important; } .af .af-marquee .af-label { margin-bottom: 36px !important; } .af .af-label::before { display: none; } .af .af-base.af-grid { margin-top: 76px !important; } .af .af-base.af-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 30px 0 !important; text-align: center !important; justify-items: center; } .af-top { display: none !important; } }
+@media (max-width: 760px) { .af .af-label { justify-content: flex-start !important; text-align: left !important; } .af .af-marquee { margin: 0 !important; } .af .af-marquee .af-label { margin-bottom: 36px !important; } .af .af-label::before { display: none; } .af .af-base.af-grid { margin-top: 76px !important; } .af .af-base.af-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 30px 0 !important; text-align: center !important; justify-items: center; } }
 .af .afg-col a i { color: #8d8b86; }
 /* mobile hero: the scroll drop sits clear of the browser's bottom bar and reads a little stronger */
 @media (max-width: 760px) { .intro-cue { display: none !important; } }
-/* back to top: a small glass drop at the footer's lower left that floats up */
-.af-top { position: absolute; left: 40px; bottom: 44px; z-index: 4; width: 44px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.af-top svg { width: 26px; height: 35px; overflow: visible; animation: aftop 2.6s cubic-bezier(.45,0,.35,1) infinite; }
-.af-top:hover svg, .af-top:focus-visible svg { animation-play-state: paused; transform: translateY(-5px); }
-.af-top:focus-visible { outline: 1.5px solid #111; outline-offset: 2px; border-radius: 6px; }
-@keyframes aftop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (max-width: 760px) { .af-top { left: 14px; bottom: 18px; } }
-@media (prefers-reduced-motion: reduce) { .af-top svg { animation: none; } }
 /* footer names: a little darker so they read, not just a white haze */
 .af .af-row--1 .af-track span { color: #d6d6d6 !important; }
 .af .af-row--2 .af-track span { color: #e2e2e2 !important; filter: blur(4px) !important; }
@@ -1369,7 +1361,6 @@ body.past-hero .intro-cue { visibility: hidden !important; opacity: 0 !important
     <div class="afg-col"><p class="afg-h">Invested by</p><p><a href="https://medigoround.kr" target="_blank" rel="noopener" aria-label="MGR (Medigoround)" style="display:inline-flex;align-items:center;"><img src="mgr-logo.png" alt="MGR" style="height:13px;width:auto;display:block;"><i aria-hidden="true" style="margin-left:6px;">↗</i></a></p></div>
     <p class="afg-copy"><span class="afc">&copy;2026 ARON Design<span class="afg-sep">·</span>아르온디자인</span><span class="afg-sep afg-sep-b">·</span><span class="afc">대표 김경범<span class="afg-sep">·</span>사업자등록번호 202-15-12391</span></p>
   </div>
-<button type="button" class="af-top" aria-label="맨 위로"><svg viewBox="0 0 34 46" aria-hidden="true"><defs><radialGradient id="gt-a" cx="45%" cy="62%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".4"/><stop offset=".75" stop-color="#d4dade" stop-opacity=".6"/><stop offset="1" stop-color="#8e989f" stop-opacity=".9"/></radialGradient></defs><path d="M17 1.5 C17 1.5 3 18.5 3 28.5 A14 14 0 0 0 31 28.5 C31 18.5 17 1.5 17 1.5 Z" fill="url(#gt-a)" stroke="rgba(70,80,88,.55)" stroke-width=".9"/><ellipse cx="12" cy="24" rx="2.4" ry="6" fill="#fff" opacity=".8" transform="rotate(18 12 24)"/></svg></button>
 </footer>
 <div class="in-sec in-pop" id="interior" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Interior" aria-hidden="true">
   <button type="button" class="projects-close in-close" aria-label="닫기">×</button>
@@ -2361,7 +2352,6 @@ if (!CAPTURE) {
     },
   });
 }
-document.querySelector('.af-top')?.addEventListener('click', () => { if (window.__lenis) window.__lenis.scrollTo(0, { duration: 2 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
 document.querySelector('.intro-cue').addEventListener('click', () => {
   const to = document.getElementById('statement').offsetTop;
   if (lenis) lenis.scrollTo(to, { duration: 1.6 }); else window.scrollTo({ top: to, behavior: reduceMotion ? 'auto' : 'smooth' });
