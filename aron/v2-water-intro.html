@@ -354,7 +354,9 @@ body.capture .topbar, body.capture main, body.capture .site-foot, body.capture .
 @media (max-width: 600px) {
   .logo { top: 8px; height: 54px; left: 14px; }
   .logo { font-size: 1.1rem; letter-spacing: 0.3em; }
-  .topbar { left: auto; right: 8px; transform: none; }
+  .topbar { left: 50%; right: auto; transform: translateX(-50%); top: 26px; }   /* phones: menu centred, the small ARON centred above it */
+  a.logo { left: 50%; top: 4px; height: 30px; transform: translateX(-50%); }
+  a.logo .am-top { width: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .mist::before, .mist::after { animation: none; } }
 body.capture .mist, body.capture .intro-cue, body.capture .logo { display: none; }
@@ -1042,6 +1044,24 @@ html.layer-open .st-drop, html.layer-open .st-line, html.layer-open .af-drop { v
 html.layer-open .hero-drip { visibility: hidden !important; }
 .mist-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; pointer-events: none; }
 body.drop-handed .st-drop { visibility: hidden !important; }   /* only one drop on screen once About takes over */
+.hero-drip i, .st-drop, .about-flow > .af2-dot { animation: drop-beat 1.7s ease-out infinite; }
+/* the drop at the tip of the line is alive: a double heartbeat (thump-thump) of warm light, then a rest; a ring ripples out with each beat */
+.hero-drip i::after, .st-drop::after, .about-flow > .af2-dot::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1px solid rgba(17,17,17,.55); pointer-events: none; opacity: 0; animation: drop-ring 1.7s ease-out infinite; }
+@keyframes drop-beat {
+  0%   { box-shadow: 0 0 0 0 rgba(255,206,140,0); }
+  7%   { box-shadow: 0 0 14px 4px rgba(255,206,140,.95); }
+  15%  { box-shadow: 0 0 6px 1px rgba(255,206,140,.35); }
+  23%  { box-shadow: 0 0 18px 6px rgba(255,206,140,1); }
+  45%, 100% { box-shadow: 0 0 0 0 rgba(255,206,140,0); }
+}
+@keyframes drop-ring {
+  0%   { transform: scale(1); opacity: .7; }
+  14%  { transform: scale(1.9); opacity: 0; }
+  16%  { transform: scale(1); opacity: .7; }
+  42%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-drip i, .st-drop, .about-flow > .af2-dot, .hero-drip i::after, .st-drop::after, .about-flow > .af2-dot::after { animation: none; } }
 /* shorter Meaning: the line drops straight into the ideas */
 #statement { height: 72vh !important; }
 #statement .st-sticky { height: 72vh !important; }
@@ -2281,7 +2301,7 @@ if (!CAPTURE) {
       gsap.set('.mist-inner', { filter: `blur(${(16 * hit).toFixed(1)}px)`, autoAlpha: 1 - hit, scale: 1 + 0.08 * hit });
       gsap.set('#statement .st-text, .st-tick', { filter: 'none', autoAlpha: 1 });
       gsap.set('.logo', { autoAlpha: smooth(0.88, 1, p) });
-      { const g = Math.pow(smooth(0.94, 1, p), 1.15), T0 = DRIP.top(), L = (0.72 * innerHeight - T0) * DRIP.lead * g, el = document.querySelector('.hero-drip');
+      { const g = smooth(0.84, 1, p), T0 = DRIP.top(), L = (0.72 * innerHeight - T0) * DRIP.lead * g, el = document.querySelector('.hero-drip');
         const on = g > 0.001 && p < 0.999;
         el.style.top = T0 + 'px'; el.style.height = L + 'px'; el.style.visibility = on ? 'visible' : 'hidden';
         el.firstElementChild.style.opacity = L > 6 ? 1 : 0;
@@ -2642,7 +2662,7 @@ ready.then(() => {
   items.forEach((li) => {
     li.addEventListener('mouseenter', () => { if (cur === li && peek.classList.contains('on')) return; if (cur && cur !== li) fly(cur); show(li); });
     li.addEventListener('mouseleave', () => { if (pinned === li) return; fly(li); if (cur === li) cur = null; if (pinned) show(pinned); });
-    li.addEventListener('click', () => { if (pinned === li) { pinned = null; li.classList.remove('is-pinned'); return; }
+    li.addEventListener('click', () => { if (pinned === li) { pinned = null; li.classList.remove('is-pinned'); if (touch) { fly(li); if (cur === li) cur = null; } return; }
       if (pinned) pinned.classList.remove('is-pinned'); pinned = li; li.classList.add('is-pinned'); if (cur !== li || !peek.classList.contains('on')) show(li);
       /* a soft press: the row and its picture swell a little, then settle */
       const pop = { duration: 560, easing: 'cubic-bezier(.3,.7,.25,1)' };
@@ -2650,7 +2670,9 @@ ready.then(() => {
       peek.animate([{ scale: '1' }, { scale: '1.1', offset: .4 }, { scale: '1' }], pop); });
   });
   /* let go of a kept picture: click anywhere else, or scroll Stories off the screen */
-  const unpin = () => { if (!pinned) return; const p = pinned; pinned = null; p.classList.remove('is-pinned'); if (!p.matches(':hover')) { fly(p); if (cur === p) cur = null; } };
+  const unpin = () => { if (!pinned) return; const p = pinned; pinned = null; p.classList.remove('is-pinned'); if (touch || !p.matches(':hover')) { fly(p); if (cur === p) cur = null; } };
+  let ty0 = 0; addEventListener('touchstart', (e) => { ty0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { if (pinned && Math.abs(e.touches[0].clientY - ty0) > 12) unpin(); }, { passive: true });   // a swipe also puts it away
   addEventListener('pointerdown', (e) => { if (pinned && !e.target.closest('.cs-item')) unpin(); });
   const offscreen = () => { if (!pinned) return; const r = list.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) unpin(); };
   addEventListener('scroll', offscreen, { passive: true }); setTimeout(() => { if (window.__lenis) window.__lenis.on('scroll', offscreen); }, 1500);
@@ -2727,6 +2749,9 @@ ready.then(() => {
   size(); new ResizeObserver(size).observe(sec);
   sec.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); tx = (e.clientX - r.left) * D; ty = (r.bottom - e.clientY) * D; tmi = 1; });
   sec.addEventListener('pointerleave', () => { tmi = 0; });
+  sec.addEventListener('touchstart', (e) => { const t = e.touches[0], r = cv.getBoundingClientRect(); tx = mx = (t.clientX - r.left) * D; ty = my = (r.bottom - t.clientY) * D; tmi = 1; }, { passive: true });   // a finger lights the water too
+  sec.addEventListener('touchmove', (e) => { const t = e.touches[0], r = cv.getBoundingClientRect(); tx = (t.clientX - r.left) * D; ty = (r.bottom - t.clientY) * D; }, { passive: true });
+  sec.addEventListener('touchend', () => { tmi = 0; }, { passive: true });
   const t0 = performance.now();
   const loop = (now) => { raf = 0; if (!vis) return; mx += (tx - mx) * .08; my += (ty - my) * .08; mi += (tmi - mi) * .05;
     gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform1f(uMI, mi);
@@ -2833,6 +2858,12 @@ void main(){ vec2 suv = simUV(vUv); float h = texture(uState, suv).r;
   const R = (() => { let a = 20260825; return () => { a += 0x6d2b79f5; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
   addEventListener('pointermove', (e) => { if (!(onFn() > .05)) return; const x = e.clientX / innerWidth, y = 1 - e.clientY / innerHeight, now = performance.now();
     const sp = Math.hypot(x - lx, y - ly) / Math.max(1 / 240, (now - lt) / 1000); lt = now; if (sp > .05 && drops.length < 6) drops.push({ x, y, s: Math.min(sp * .14, .55) * .7 }); lx = x; ly = y; }, { passive: true });
+  /* fingers too: a tap drops a ring where it lands, and a drag (or a scroll) trails small ones behind it */
+  const touchAt = (t, tap) => { if (!(onFn() > .05)) return; const x = t.clientX / innerWidth, y = 1 - t.clientY / innerHeight, now = performance.now();
+    if (tap) { if (drops.length < 6) drops.push({ x, y, s: .4 }); } else { const sp = Math.hypot(x - lx, y - ly) / Math.max(1 / 240, (now - lt) / 1000); if (sp > .05 && drops.length < 6) drops.push({ x, y, s: Math.min(sp * .14, .55) * .55 }); }
+    lx = x; ly = y; lt = now; };
+  addEventListener('touchstart', (e) => touchAt(e.touches[0], true), { passive: true });
+  addEventListener('touchmove', (e) => touchAt(e.touches[0], false), { passive: true });
   const frame = (now) => { raf = requestAnimationFrame(frame); const on = onFn();
     if (on < 0.01) { armed = true; last = now; return; }
     if (armed) { armed = false; drops.push({ x: .5, y: .52, s: .9 }); }                     // the hero drop lands: one strong ring from the centre
