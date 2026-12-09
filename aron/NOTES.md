@@ -560,3 +560,4 @@
 - 2026-12-09: 메뉴 크기 딱 맞춘 PNG(ARON_nav_color_{24,28}px@{2,3}x.png) 추가 — 큰 PNG를 작게 줄여서 깨지는 문제 대응
 - 2026-12-09: 흰 배경 깔린 메뉴 로고(ARON_nav_color_white-bg.png/jpg) 추가 — 투명 PNG가 카톡 다크모드 등 어두운 배경에서 깨져 보이는 문제
 - 2026-12-09: 메뉴용 로고 A 양쪽 다리 굵기 똑같이(14) 맞춤, PNG 전부 재생성
+- 2026-12-09: 세리프 로고 시안 3개(logo-kit/serif: Cormorant/Playfair/Bodoni, ON 그라데이션 유지, color/black/white svg+png)
