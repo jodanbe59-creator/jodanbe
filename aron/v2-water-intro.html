@@ -1172,14 +1172,13 @@ body.flow-fixed .st-line, body.flow-fixed .st-drop, body.flow-fixed .about-flow 
 .af .afg-copy { text-align: center; justify-content: center; }
 @media (max-width: 760px) { .af .af-base.af-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; text-align: center; } .af .afg-copy { align-items: center; } }
 /* footer tidy (designer pass, layout only): one centred axis, calmer spacing, nothing added */
-.af .af-label { justify-content: center; padding-left: 0 !important; }
 @media (min-width: 761px) { .af .af-base.af-grid { bottom: 44px !important; left: 8vw !important; right: 8vw !important; } }
 .af .afg-h { margin-bottom: 14px !important; }
 .af .afg-copy { margin-top: 64px !important; }
 /* mobile: second (blurred) name row runs right, like on PC */
-@media (max-width: 760px) { .af .af-row--2 { display: block !important; } .af .af-row--2 .af-names span { font-size: 64px !important; } }
+@media (max-width: 760px) { .af .af-row--2 { display: block !important; } .af .af-row--2 .af-names span { font-size: 64px !important; } .af .af-row.af-row--2 .af-track span { color: #c9c9c9 !important; filter: blur(2px) !important; } }
 /* mobile hero: the scroll drop sits clear of the browser's bottom bar and reads a little stronger */
-@media (max-width: 760px) { .intro-cue { bottom: calc(env(safe-area-inset-bottom, 0px) + 7vh) !important; } .intro-cue .gdrop svg { filter: drop-shadow(0 1px 2px rgba(60,70,78,.35)); } }
+@media (max-width: 760px) { .intro-cue { display: none !important; } }
 /* back to top: a small glass drop at the footer's lower left that floats up */
 .af-top { position: absolute; left: 40px; bottom: 44px; z-index: 4; width: 44px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .af-top svg { width: 26px; height: 35px; overflow: visible; animation: aftop 2.6s cubic-bezier(.45,0,.35,1) infinite; }
