@@ -1191,8 +1191,8 @@ body.flow-fixed .st-line, body.flow-fixed .st-drop, body.flow-fixed .about-flow 
 .af .afg-col a i { color: #8d8b86; }
 /* mobile hero: the scroll drop sits clear of the browser's bottom bar and reads a little stronger */
 @media (max-width: 760px) { .intro-cue { display: none !important; } }
-/* PC: footer info moved down by its own height (~74px): the footer grows, the marquee keeps its place */
-@media (min-width: 761px) { .af { height: calc(100vh + 74px) !important; } .af .af-marquee { bottom: 274px !important; } }
+/* PC: under the second name row, an empty band as tall as that row; the info sits below it. Name size follows screen height too, so Our Work, both rows and the info all fit in one screen */
+@media (min-width: 761px) { .af { --mq: min(12.5vw, 15.5vh); } .af .af-names span { font-size: var(--mq) !important; } .af .af-marquee { bottom: calc(210px + 1.24 * var(--mq)) !important; } }
 /* footer names: a little darker so they read, not just a white haze */
 .af .af-row--1 .af-track span { color: #d6d6d6 !important; }
 .af .af-row--2 .af-track span { color: #e2e2e2 !important; filter: blur(4px) !important; }
