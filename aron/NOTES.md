@@ -598,3 +598,4 @@
 - 검색·지도 등록 가이드 1장(HTML+PDF) guides/ — 아티팩트 https://claude.ai/artifact/68znS1u4CiQkDN9AorU1qL
 - 로고 교체: 새 세리프 ARON(사용자 이미지 → potrace 벡터, R 윗선 왼쪽 튀어나온 부분 중간 가로획에 맞춰 잘라냄). 로더·히어로·메뉴·스토리 전부, og-image 새로 촬영, logo-kit/ARON_serif*.svg — 라이브 1797178303-b33d
 - R 윗선 자른 것 취소(원본 이미지 그대로) — 라이브 재게시
+- 물방울 심볼 시안 3종(A 유리/B 선/C 면) logo-kit/symbol/ — 사이트 미적용
