@@ -597,3 +597,4 @@
 - PC 푸터: 마퀴 2행 아래 2행 높이만큼 빈 여백, 정보 영역 그 아래. 푸터 100vh 복귀(Our Work가 화면 위로 밀려 안 보이던 문제), 이름 크기 min(12.5vw,15.5vh) — 라이브 1796836284-3ff1
 - 검색·지도 등록 가이드 1장(HTML+PDF) guides/ — 아티팩트 https://claude.ai/artifact/68znS1u4CiQkDN9AorU1qL
 - 로고 교체: 새 세리프 ARON(사용자 이미지 → potrace 벡터, R 윗선 왼쪽 튀어나온 부분 중간 가로획에 맞춰 잘라냄). 로더·히어로·메뉴·스토리 전부, og-image 새로 촬영, logo-kit/ARON_serif*.svg — 라이브 1797178303-b33d
+- R 윗선 자른 것 취소(원본 이미지 그대로) — 라이브 재게시
