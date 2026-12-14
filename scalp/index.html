@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[브랜드명] 두피관리 · 홈페이지 뼈대 v0.1</title>
+<meta name="claude:search" content="두피관리 브랜드 홈페이지의 와이어프레임(뼈대)입니다. 병원 프랜차이즈 제휴 유치와 두피 샴푸 판매, 두 갈래 동선으로 섹션을 배치했습니다. 회색 사진 자리와 노란 기획 메모가 있는 회색조 시안입니다.">
 <meta name="description" content="두피관리 브랜드 홈페이지 와이어프레임: 프랜차이즈 병원 유치와 샴푸 판매">
 <style>
 /* 뼈대(와이어프레임) 단계: 색·폰트는 최소한으로, 구조와 동선만 보이게. */
@@ -376,7 +377,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
     <h2>제휴 상담 신청</h2>
     <p class="lead">남겨주시면 담당자가 영업일 기준 1일 안에 연락드립니다.</p>
     <div class="grid" style="grid-template-columns:2fr 1fr;margin-top:28px;align-items:start">
-      <form class="card" onsubmit="event.preventDefault();alert('뼈대 단계: 아직 전송되지 않습니다.')">
+      <form class="card" onsubmit="event.preventDefault();this.querySelector('.sent').hidden=false">
         <div><label>병원명</label><input placeholder="OO피부과"></div>
         <div><label>성함 / 직함</label><input placeholder="홍길동 원장"></div>
         <div><label>연락처</label><input placeholder="010-0000-0000"></div>
@@ -385,7 +386,7 @@ footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
         <div><label>희망 도입 시기</label><select><option>1개월 이내</option><option>3개월 이내</option><option>미정</option></select></div>
         <div class="full"><label>문의 내용</label><textarea placeholder="궁금하신 점"></textarea></div>
         <div class="full"><label style="font-weight:400"><input type="checkbox" style="width:auto"> 개인정보 수집·이용 동의 (필수)</label></div>
-        <div class="full"><button class="btn pri" type="submit">상담 신청</button></div>
+        <div class="full"><button class="btn pri" type="submit">상담 신청</button> <span class="sent" hidden style="margin-left:10px;color:var(--sub);font-size:14px">뼈대 단계라 아직 전송되지 않습니다.</span></div>
       </form>
       <div class="card">
         <h3>바로 연락</h3>
