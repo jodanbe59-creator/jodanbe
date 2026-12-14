@@ -600,3 +600,4 @@
 - R 윗선 자른 것 취소(원본 이미지 그대로) — 라이브 재게시
 - 물방울 심볼 시안 3종(A 유리/B 선/C 면) logo-kit/symbol/ — 사이트 미적용
 - logo-kit/ARON_serif_white_gradient.svg (어두운 배경용: A·R 흰색, O·N 흰→회색 그라데이션)
+- 2026-12-14: 푸터 MGR 글자 9px 원래대로, 심볼 13px 유지 (mgr-symbol.png / mgr-text.png 분리)
