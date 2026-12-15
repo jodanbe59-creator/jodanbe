@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>메인 | 지축탈모클리닉</title>
+<title>지축탈모클리닉</title>
 <style>
   /* 2단계 뼈대: 색·글꼴·이미지·움직임 없음. 회색 상자와 문구만. */
   * { box-sizing: border-box; }
@@ -130,27 +130,31 @@
   section { scroll-margin-top: 320px; }
   body.notes .mega .cols { font-size: 11.5px; }
   .note-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 30; background: #FFF7C2; border: 1px solid #C9B53F; padding: 10px 14px; font: inherit; font-size: 14px; cursor: pointer; min-height: 44px; }
+
+  .pg-bar { background: #222; color: #fff; padding: 20px 0; }
+  .pg-bar .wrap { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+  .pg-bar b { font-size: 24px; }
+  .pg-bar span { color: #bbb; font-size: 14px; }
+  [id] { scroll-margin-top: 320px; }
 </style>
 </head>
 <body class="notes">
+
 <header id="top">
   <div class="wrap bar">
-    <a href="01_메인.html" class="box logo" aria-label="홈으로">로고</a>
-    <nav aria-label="주 메뉴"><ul><li><a href="02_브랜드.html">브랜드</a></li><li><a href="03_케어프로그램.html">케어 프로그램</a></li><li><a href="04_제품.html">제품</a></li><li><a href="06_프랜차이즈.html">프랜차이즈</a></li><li><a href="07_성공사례.html">성공사례</a></li><li><a href="08_커뮤니티.html">커뮤니티</a></li><li><a href="09_지점찾기.html">지점 찾기</a></li></ul></nav>
+    <a href="#top" class="box logo" aria-label="홈으로">로고</a>
+    <nav aria-label="주 메뉴"><ul><li><a href="#brand--top">브랜드</a></li><li><a href="#program--top">케어 프로그램</a></li><li><a href="#products--top">제품</a></li><li><a href="#franchise--top">프랜차이즈</a></li><li><a href="#reviews--top">성공사례</a></li><li><a href="#community--top">커뮤니티</a></li><li><a href="#locations--top">지점 찾기</a></li></ul></nav>
     <div class="actions">
-      <a href="04_제품.html" class="btn">샴푸 구매</a>
-      <a href="06_프랜차이즈.html#inquiry" class="btn primary">가맹 문의</a>
+      <a href="#products--top" class="btn">샴푸 구매</a>
+      <a href="#franchise--inquiry" class="btn primary">가맹 문의</a>
     </div>
   </div>
   <div class="mega" aria-label="전체 메뉴(뼈대에서는 펼친 상태)">
-    <div class="wrap cols"><div><strong><a href="02_브랜드.html">브랜드</a></strong><ul><li><a href="02_브랜드.html#story">브랜드 스토리</a></li><li><a href="02_브랜드.html#research">두피 연구</a></li><li><a href="02_브랜드.html#patents">특허·인증</a></li><li><a href="02_브랜드.html#awards">수상</a></li><li><a href="02_브랜드.html#interior">내부 전경</a></li></ul></div><div><strong><a href="03_케어프로그램.html">케어 프로그램</a></strong><ul><li><a href="03_케어프로그램.html#diagnosis">두피 진단</a></li><li><a href="03_케어프로그램.html#scaling">두피 스케일링</a></li><li><a href="03_케어프로그램.html#sensitive">민감성 두피</a></li><li><a href="03_케어프로그램.html#oily">지성·지루성 두피</a></li><li><a href="03_케어프로그램.html#hairloss">탈모 케어</a></li><li><a href="03_케어프로그램.html#grey">새치·흰머리</a></li><li><a href="03_케어프로그램.html#hair">모발 케어</a></li></ul></div><div><strong><a href="04_제품.html">제품</a></strong><ul><li><a href="04_제품.html#shampoo">탈모 샴푸</a></li><li><a href="04_제품.html#ampoule">두피 앰플·토닉</a></li><li><a href="04_제품.html#by-concern">증상별 추천</a></li><li><a href="04_제품.html#buy-online">온라인 구매</a></li></ul></div><div><strong><a href="06_프랜차이즈.html">프랜차이즈</a></strong><ul><li><a href="06_프랜차이즈.html#why">왜 지축탈모클리닉인가</a></li><li><a href="06_프랜차이즈.html#early">초기 파트너 혜택</a></li><li><a href="06_프랜차이즈.html#support">본사 지원</a></li><li><a href="06_프랜차이즈.html#process">개설 절차</a></li><li><a href="06_프랜차이즈.html#cost">개설 비용</a></li><li><a href="06_프랜차이즈.html#faq">가맹 FAQ</a></li><li><a href="06_프랜차이즈.html#inquiry">가맹 문의</a></li></ul></div><div><strong><a href="07_성공사례.html">성공사례</a></strong><ul><li><a href="07_성공사례.html#customer">고객 후기</a></li><li><a href="07_성공사례.html#franchisee">가맹점 성공사례</a></li><li><a href="07_성공사례.html#product">제품 후기</a></li></ul></div><div><strong><a href="08_커뮤니티.html">커뮤니티</a></strong><ul><li><a href="08_커뮤니티.html#notice">공지사항</a></li><li><a href="08_커뮤니티.html#news">브랜드 뉴스</a></li><li><a href="08_커뮤니티.html#events">이벤트·혜택</a></li><li><a href="08_커뮤니티.html#video">영상</a></li><li><a href="08_커뮤니티.html#faq">FAQ</a></li></ul></div><div><strong><a href="09_지점찾기.html">지점 찾기</a></strong><ul><li><a href="09_지점찾기.html#search">지역별 지점</a></li><li><a href="09_지점찾기.html#list">지점 목록</a></li></ul></div></div>
+    <div class="wrap cols"><div><strong><a href="#brand--top">브랜드</a></strong><ul><li><a href="#brand--story">브랜드 스토리</a></li><li><a href="#brand--research">두피 연구</a></li><li><a href="#brand--patents">특허·인증</a></li><li><a href="#brand--awards">수상</a></li><li><a href="#brand--interior">내부 전경</a></li></ul></div><div><strong><a href="#program--top">케어 프로그램</a></strong><ul><li><a href="#program--diagnosis">두피 진단</a></li><li><a href="#program--scaling">두피 스케일링</a></li><li><a href="#program--sensitive">민감성 두피</a></li><li><a href="#program--oily">지성·지루성 두피</a></li><li><a href="#program--hairloss">탈모 케어</a></li><li><a href="#program--grey">새치·흰머리</a></li><li><a href="#program--hair">모발 케어</a></li></ul></div><div><strong><a href="#products--top">제품</a></strong><ul><li><a href="#products--shampoo">탈모 샴푸</a></li><li><a href="#products--ampoule">두피 앰플·토닉</a></li><li><a href="#products--by-concern">증상별 추천</a></li><li><a href="#products--buy-online">온라인 구매</a></li></ul></div><div><strong><a href="#franchise--top">프랜차이즈</a></strong><ul><li><a href="#franchise--why">왜 지축탈모클리닉인가</a></li><li><a href="#franchise--early">초기 파트너 혜택</a></li><li><a href="#franchise--support">본사 지원</a></li><li><a href="#franchise--process">개설 절차</a></li><li><a href="#franchise--cost">개설 비용</a></li><li><a href="#franchise--faq">가맹 FAQ</a></li><li><a href="#franchise--inquiry">가맹 문의</a></li></ul></div><div><strong><a href="#reviews--top">성공사례</a></strong><ul><li><a href="#reviews--customer">고객 후기</a></li><li><a href="#reviews--franchisee">가맹점 성공사례</a></li><li><a href="#reviews--product">제품 후기</a></li></ul></div><div><strong><a href="#community--top">커뮤니티</a></strong><ul><li><a href="#community--notice">공지사항</a></li><li><a href="#community--news">브랜드 뉴스</a></li><li><a href="#community--events">이벤트·혜택</a></li><li><a href="#community--video">영상</a></li><li><a href="#community--faq">FAQ</a></li></ul></div><div><strong><a href="#locations--top">지점 찾기</a></strong><ul><li><a href="#locations--search">지역별 지점</a></li><li><a href="#locations--list">지점 목록</a></li></ul></div></div>
   </div>
 </header>
 <main>
-
-
-<!-- 1. 히어로 슬라이드 -->
-<section id="hero"><aside class="note" aria-label="설명 메모"><p class="n-what">메인 배너 (히어로 · 프로모션 배너)</p><p class="n-label">역할</p><p>사이트에 들어오면 가장 먼저 보이는 영역. 1장은 브랜드, 2·3장은 할인 프로모션</p><p class="n-label">구성</p><p>슬라이드 3장<br>① 히어로: 브랜드 메인 문구, 대표 이미지<br>② 탈모 샴푸 제품 할인<br>③ 지축탈모클리닉 첫 방문 두피 진단 할인<br>배너 아래에 3장 구성을 함께 표시<br>메인 섹션은 위쪽 메뉴와 같은 순서로 배치, 스크롤하면 해당 메뉴에 밑줄 표시</p><p class="n-label">연결</p><p>① 브랜드 이야기 → 브랜드 페이지 · 브랜드 스토리<br>① 케어 프로그램 보기 → 케어 프로그램 페이지<br>② 샴푸 구매하기 → 제품 상세 · 구매 정보<br>② 제품 보기 → 제품 페이지<br>③ 할인 받기 → 커뮤니티 페이지 · 이벤트·혜택<br>③ 클리닉 위치 보기 → 지점 찾기 페이지</p></aside>
+<section id="hero"><aside class="note" aria-label="설명 메모"><p class="n-what">메인 배너 (히어로 · 프로모션 배너)</p><p class="n-label">역할</p><p>사이트에 들어오면 가장 먼저 보이는 영역. 1장은 브랜드, 2·3장은 할인 프로모션</p><p class="n-label">구성</p><p>슬라이드 3장<br>① 히어로: 브랜드 메인 문구, 대표 이미지<br>② 탈모 샴푸 제품 할인<br>③ 지축탈모클리닉 첫 방문 두피 진단 할인<br>배너 아래에 3장 구성을 함께 표시<br>아래로 스크롤하면 위쪽 메뉴 → 하위 메뉴 순서 그대로 이어짐</p><p class="n-label">연결</p><p>① 브랜드 이야기 → 브랜드 페이지 · 브랜드 스토리<br>① 케어 프로그램 보기 → 케어 프로그램 페이지<br>② 샴푸 구매하기 → 제품 상세 · 구매 정보<br>② 제품 보기 → 제품 페이지<br>③ 할인 받기 → 커뮤니티 페이지 · 이벤트·혜택<br>③ 클리닉 위치 보기 → 지점 찾기 페이지</p></aside>
   <div class="slide box">
     <div class="copy">
       <span class="tag">01 메인 배너 · 슬라이드 1 / 3 (히어로)</span>
@@ -158,8 +162,8 @@
       <h1>[메인 문구]</h1>
       <p class="lead">[브랜드 한 줄 소개]</p>
       <div class="btns">
-        <a href="02_브랜드.html#story" class="btn primary">브랜드 이야기</a>
-        <a href="03_케어프로그램.html" class="btn">케어 프로그램 보기</a>
+        <a href="#brand--story" class="btn primary">브랜드 이야기</a>
+        <a href="#program--top" class="btn">케어 프로그램 보기</a>
       </div>
     </div>
     <div class="pager" aria-hidden="true"><span>&lt;</span> 01 / 03 <span>&gt;</span></div>
@@ -167,248 +171,168 @@
   <div class="wrap slides">
     <p class="slides-title">메인 배너 슬라이드 구성 (3장)</p>
     <div class="grid g3">
-      <div class="card on"><p class="kw">슬라이드 1 · 히어로 (지금 보이는 화면)</p><h3>[메인 문구]</h3><p>대표 이미지 · 브랜드 메시지</p><div class="btns"><a href="02_브랜드.html#story" class="btn primary">브랜드 이야기</a><a href="03_케어프로그램.html" class="btn">케어 프로그램 보기</a></div></div>
-      <div class="card"><p class="kw">슬라이드 2 · 탈모 샴푸 할인</p><h3>[대표 탈모 샴푸] 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">제품 이미지</div><div class="btns"><a href="05_제품상세.html#buy" class="btn primary">샴푸 구매하기</a><a href="04_제품.html" class="btn">제품 보기</a></div></div>
-      <div class="card"><p class="kw">슬라이드 3 · 클리닉 할인</p><h3>지축탈모클리닉 첫 방문 두피 진단 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">클리닉 이미지</div><div class="btns"><a href="08_커뮤니티.html#events" class="btn primary">할인 받기</a><a href="09_지점찾기.html" class="btn">클리닉 위치 보기</a></div></div>
+      <div class="card on"><p class="kw">슬라이드 1 · 히어로 (지금 보이는 화면)</p><h3>[메인 문구]</h3><p>대표 이미지 · 브랜드 메시지</p><div class="btns"><a href="#brand--story" class="btn primary">브랜드 이야기</a><a href="#program--top" class="btn">케어 프로그램 보기</a></div></div>
+      <div class="card"><p class="kw">슬라이드 2 · 탈모 샴푸 할인</p><h3>[대표 탈모 샴푸] 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">제품 이미지</div><div class="btns"><a href="05_제품상세.html#buy" class="btn primary">샴푸 구매하기</a><a href="#products--top" class="btn">제품 보기</a></div></div>
+      <div class="card"><p class="kw">슬라이드 3 · 클리닉 할인</p><h3>지축탈모클리닉 첫 방문 두피 진단 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">클리닉 이미지</div><div class="btns"><a href="#community--events" class="btn primary">할인 받기</a><a href="#locations--top" class="btn">클리닉 위치 보기</a></div></div>
     </div>
   </div>
-</section>
-
-<!-- 3. 브랜드 강점 + 신뢰 숫자 -->
-<section id="about"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 강점</p><p class="n-label">역할</p><p>런칭 단계 브랜드의 차별점을 보여 주는 영역</p><p class="n-label">구성</p><p>강점 카드 4개: 의원 기반 클리닉 / 직영 1호점에서 검증 / 365일 운영 / 자체 개발 탈모 샴푸</p><p class="n-label">연결</p><p>브랜드 스토리 보기 → 브랜드 페이지 · 브랜드 스토리</p></aside>
-  <div class="wrap">
-    <span class="tag">02 브랜드 · 강점</span>
-    <h2>지축탈모클리닉이 다른 이유</h2>
-    <p class="lead">두피와 탈모만 생각합니다.</p>
-    <div class="grid g4">
-      <div class="card"><div class="box" style="height:140px">이미지</div><h3>01. 의원 기반 클리닉</h3><p>의사가 있는 두피·탈모 클리닉에서 시작한 브랜드예요.</p></div>
-      <div class="card"><div class="box" style="height:140px">이미지</div><h3>02. 직영 1호점에서 검증</h3><p>직접 운영하는 클리닉에서 다듬은 케어 시스템이에요.</p></div>
-      <div class="card"><div class="box" style="height:140px">이미지</div><h3>03. 365일 운영</h3><p>365일 단 하루도 쉬지 않는 클리닉이에요.</p></div>
-      <div class="card"><div class="box" style="height:140px">이미지</div><h3>04. 자체 개발 탈모 샴푸</h3><p>클리닉에서 쓰는 제품을 집에서도 이어서 써요.</p></div>
-    </div>
-    <p class="more"><a href="02_브랜드.html#story" class="btn">브랜드 스토리 보기</a></p>
-  </div>
-</section>
-
-<!-- 8. 수상·인증·특허 -->
-<section id="awards"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 인증·특허</p><p class="n-label">역할</p><p>확인 가능한 근거로 신뢰를 주는 영역</p><p class="n-label">구성</p><p>인증·특허 이미지 4칸(기능성 화장품 심사, 특허 등)</p><p class="n-label">연결</p><p>특허·인증 전체 보기 → 브랜드 페이지 · 특허·인증</p></aside>
-  <div class="wrap">
-    <span class="tag">03 브랜드 · 인증·특허</span>
-    <h2>확인할 수 있는 근거</h2>
-    <p class="lead">제품과 케어의 근거가 되는 인증·특허예요.</p>
-    <div class="grid g4">
-      <div class="box" style="height:160px">기능성 화장품 심사</div>
-      <div class="box" style="height:160px">인증 이미지 / 이름</div>
-      <div class="box" style="height:160px">특허 이미지 / 이름</div>
-      <div class="box" style="height:160px">특허 이미지 / 이름</div>
-    </div>
-    <p class="more"><a href="02_브랜드.html#patents" class="btn">특허·인증 전체 보기</a></p>
-  </div>
-</section>
-
-<!-- 2. 증상으로 찾기 -->
-<section id="concerns"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 증상으로 찾기</p><p class="n-label">역할</p><p>제품 이름을 몰라도 고민으로 바로 찾게 하는 영역</p><p class="n-label">구성</p><p>고민 해시태그 8개</p><p class="n-label">연결</p><p>#비듬 등 6개 → 제품 페이지 · 증상별 추천<br>#진정케어 · #새치 → 케어 프로그램 페이지</p></aside>
-  <div class="wrap">
-    <span class="tag">04 케어 프로그램 · 증상으로 찾기</span><span class="ref">참고: 웰킨 해시태그</span>
-    <h2>지금 내 두피에 필요한 것</h2>
-    <p class="lead">고민을 고르면 맞는 제품과 케어로 안내해요.</p>
-    <div class="chips">
-      <a href="04_제품.html#by-concern">#비듬</a>
-      <a href="04_제품.html#by-concern">#빠지는머리</a>
-      <a href="04_제품.html#by-concern">#가늘어진모발</a>
-      <a href="04_제품.html#by-concern">#지성두피</a>
-      <a href="04_제품.html#by-concern">#건성두피</a>
-      <a href="04_제품.html#by-concern">#두피가려움</a>
-      <a href="03_케어프로그램.html#sensitive">#진정케어</a>
-      <a href="03_케어프로그램.html#grey">#새치</a>
-    </div>
-  </div>
-</section>
-
-<!-- 4. 케어 프로그램 -->
-<section id="programs"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램</p><p class="n-label">역할</p><p>가맹점에서 제공하는 케어를 보여 주는 영역</p><p class="n-label">구성</p><p>프로그램 탭 6개, 프로그램 카드 6개(스케일링 / 민감성 / 지성·지루성 / 탈모 / 새치 / 모발)</p><p class="n-label">연결</p><p>전체 프로그램 보기 → 케어 프로그램 페이지<br>가까운 지점 찾기 → 지점 찾기 페이지</p></aside>
-  <div class="wrap">
-    <span class="tag">05 케어 프로그램</span><span class="ref">참고: WT메소드 프로그램 탭 + 웰킨 시즌 프로그램</span>
-    <h2>고민에 맞는 케어를 고르세요</h2>
-    <p class="lead">가맹점에서 받을 수 있는 케어 프로그램이에요.</p>
-    <div class="tabs" aria-hidden="true">
-      <span class="on">두피 스케일링</span><span>민감성 두피</span><span>지성·지루성 두피</span><span>탈모 케어</span><span>새치·흰머리</span><span>모발 케어</span>
-    </div>
-    <div class="grid g3">
-      <div class="card"><span class="kw">01 각질 · 피지 · 비듬</span><div class="box" style="height:160px">이미지</div><h3>두피 스케일링</h3><p>[프로그램 설명]</p></div>
-      <div class="card"><span class="kw">02 민감 · 유수분 불균형</span><div class="box" style="height:160px">이미지</div><h3>민감성 두피 케어</h3><p>[프로그램 설명]</p></div>
-      <div class="card"><span class="kw">03 비듬 · 염증</span><div class="box" style="height:160px">이미지</div><h3>지성·지루성 두피 케어</h3><p>[프로그램 설명]</p></div>
-      <div class="card"><span class="kw">04 모발 굵기 · 양 감소</span><div class="box" style="height:160px">이미지</div><h3>탈모 케어</h3><p>[프로그램 설명]</p></div>
-      <div class="card"><span class="kw">05 새치 · 흰머리</span><div class="box" style="height:160px">이미지</div><h3>새치·흰머리 케어</h3><p>[프로그램 설명]</p></div>
-      <div class="card"><span class="kw">06 손상 · 건조</span><div class="box" style="height:160px">이미지</div><h3>모발 케어</h3><p>[프로그램 설명]</p></div>
-    </div>
-    <p class="more"><a href="03_케어프로그램.html" class="btn">전체 프로그램 보기</a> <a href="09_지점찾기.html" class="btn">가까운 지점 찾기</a></p>
-  </div>
-</section>
-
-<!-- 5. 대표 제품: 탈모 샴푸 -->
-<section id="products"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 대표 탈모 샴푸</p><p class="n-label">역할</p><p>샴푸 판매로 이어지는 영역</p><p class="n-label">구성</p><p>대표 샴푸 1개(크게), 다른 제품 4개(작게)</p><p class="n-label">연결</p><p>구매하기 → 제품 상세 · 구매 정보<br>제품 자세히 보기 → 제품 상세<br>전체 제품 보기 → 제품 페이지</p></aside>
-  <div class="wrap">
-    <span class="tag">06 제품 · 대표 탈모 샴푸</span><span class="ref">참고: 웰킨 코스메틱·몰 / WT메소드 케어제품</span>
-    <h2>집에서도 이어 가는 두피 케어</h2>
-    <p class="lead">클리닉에서 쓰는 제품을 집에서도 이어서 써요.</p>
-    <div class="grid g2" style="margin-bottom:24px">
-      <div class="box" style="height:360px">대표 샴푸 이미지</div>
-      <div>
-        <span class="kw">BEST · 탈모 증상 완화 기능성</span>
-        <h3 style="font-size:24px">[대표 탈모 샴푸 이름]</h3>
-        <p>[핵심 성분과 특징 2~3줄]</p>
-        <p class="price"><s>[정가]원</s><b>[판매가]원</b></p>
-        <div class="btns">
-          <a href="05_제품상세.html#buy" class="btn primary">구매하기</a>
-          <a href="05_제품상세.html" class="btn">제품 자세히 보기</a>
-        </div>
-      </div>
-    </div>
-    <div class="grid g4">
-      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 2]</h3><p class="price">[가격]원</p><a href="05_제품상세.html#buy" class="btn">구매하기</a></div>
-      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 3]</h3><p class="price">[가격]원</p><a href="05_제품상세.html#buy" class="btn">구매하기</a></div>
-      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 4]</h3><p class="price">[가격]원</p><a href="05_제품상세.html#buy" class="btn">구매하기</a></div>
-      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 5]</h3><p class="price">[가격]원</p><a href="05_제품상세.html#buy" class="btn">구매하기</a></div>
-    </div>
-    <p class="more"><a href="04_제품.html" class="btn">전체 제품 보기</a></p>
-  </div>
-</section>
-
-<!-- 6. 이달의 혜택 -->
-<section id="benefits"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 이달의 혜택</p><p class="n-label">역할</p><p>런칭 기념 혜택을 보여 주는 영역</p><p class="n-label">구성</p><p>혜택 카드 3개(이미지, 설명, 정가·혜택가)</p><p class="n-label">연결</p><p>쿠폰 받기 → 커뮤니티 페이지 · 이벤트·혜택</p></aside>
-  <div class="wrap">
-    <span class="tag">07 제품 · 이달의 혜택</span><span class="ref">참고: 웰킨 스페셜 쿠폰</span>
-    <h2>이달의 혜택</h2>
-    <p class="lead">런칭 기념으로 준비한 혜택이에요.</p>
-    <div class="grid g3">
-      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 1]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="08_커뮤니티.html#events" class="btn">쿠폰 받기</a></div>
-      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 2]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="08_커뮤니티.html#events" class="btn">쿠폰 받기</a></div>
-      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 3]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="08_커뮤니티.html#events" class="btn">쿠폰 받기</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. 프랜차이즈 -->
-<section id="franchise"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 경쟁력</p><p class="n-label">역할</p><p>브랜드의 운영 시스템을 보여 주며 자연스럽게 가맹 문의로 이어지는 영역</p><p class="n-label">구성</p><p>제목: 직영 클리닉에서 검증한 케어 시스템<br>본사 지원 4개 → 개설 절차 6단계 (초기 혜택은 프랜차이즈 페이지에 배치)</p><p class="n-label">연결</p><p>프랜차이즈 개설 문의 → 메인 하단 가맹 문의<br>프랜차이즈 자세히 보기 → 프랜차이즈 페이지<br>개설 비용 보기 → 프랜차이즈 페이지 · 개설 비용</p></aside>
-  <div class="wrap">
-    <span class="tag">08 프랜차이즈 · 경쟁력</span><span class="ref">참고: 웰킨 프랜차이즈 경쟁력 / WT메소드 창업안내</span>
-    <h2>직영 클리닉에서 검증한 케어 시스템</h2>
-    <p class="lead">진료와 두피 케어, 자체 제품까지. 운영 노하우를 그대로 담았습니다.</p>
-    
-    <div class="grid g4">
-      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 1] 교육·아카데미</h3><p>[설명]</p></div>
-      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 2] 제품 공급</h3><p>[설명]</p></div>
-      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 3] 마케팅</h3><p>[설명]</p></div>
-      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 4] 운영 관리</h3><p>[설명]</p></div>
-    </div>
-    <h3 style="margin-top:48px">개설 절차</h3>
-    <div class="grid g4" style="grid-template-columns:repeat(6,1fr); gap:12px">
-      <div class="card"><p class="kw">STEP 1</p>가맹 문의</div>
-      <div class="card"><p class="kw">STEP 2</p>상담·미팅</div>
-      <div class="card"><p class="kw">STEP 3</p>상권 분석</div>
-      <div class="card"><p class="kw">STEP 4</p>가맹 계약</div>
-      <div class="card"><p class="kw">STEP 5</p>교육·인테리어</div>
-      <div class="card"><p class="kw">STEP 6</p>오픈</div>
-    </div>
-    <div class="btns more">
-      <a href="#inquiry" class="btn primary">프랜차이즈 개설 문의</a>
-      <a href="06_프랜차이즈.html" class="btn">프랜차이즈 자세히 보기</a>
-      <a href="06_프랜차이즈.html#cost" class="btn">개설 비용 보기</a>
-    </div>
-  </div>
-</section>
-
-<!-- 9. 성공사례·후기 -->
-<section id="reviews"><aside class="note" aria-label="설명 메모"><p class="n-what">성공사례 · 직영 1호점</p><p class="n-label">역할</p><p>후기 대신 실제 운영 중인 매장으로 신뢰를 주는 영역</p><p class="n-label">구성</p><p>1호점 내부 사진, 원장 인사말, 운영 방식, 위치·운영 시간</p><p class="n-label">연결</p><p>내부 둘러보기 → 브랜드 페이지 · 내부 전경<br>위치 보기 → 지점 찾기 페이지</p></aside>
-  <div class="wrap">
-    <span class="tag">09 성공사례 · 직영 1호점</span>
-    <h2>지금 운영 중인 직영 1호점</h2>
-    <p class="lead">직접 운영하며 케어 시스템을 다듬고 있어요.</p>
-    <div class="grid g2">
-      <div class="box" style="height:320px">1호점 내부 사진</div>
-      <div>
-        <h3>원장 인사말</h3><p>[원장 이름 · 인사말 3~4줄]</p>
-        <h3>운영 방식</h3><p>[진료와 두피 케어를 어떻게 함께 하는지]</p>
-        <h3>위치·운영 시간</h3><p>[주소] · 365일 운영</p>
-        <div class="btns"><a href="02_브랜드.html#interior" class="btn">내부 둘러보기</a><a href="09_지점찾기.html" class="btn">위치 보기</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. 채널 -->
-<section id="channel"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · 채널</p><p class="n-label">역할</p><p>브랜드 채널을 보여 주는 영역</p><p class="n-label">구성</p><p>유튜브 영상 1개, 인스타그램 게시물 6개</p><p class="n-label">연결</p><p>유튜브 구독 · 인스타그램 팔로우 → 연결 미정</p></aside>
-  <div class="wrap">
-    <span class="tag">10 커뮤니티 · 채널</span><span class="ref">참고: WT메소드 유튜브·인스타그램</span>
-    <h2>지축탈모클리닉의 두피 이야기</h2>
-    <p class="lead">영상과 피드로 두피 관리 이야기를 만나 보세요.</p>
-    <div class="grid g2">
-      <div><div class="box" style="height:280px">유튜브 영상</div><p class="more"><a href="#" class="btn pending">유튜브 구독</a></p></div>
-      <div>
-        <div class="grid g3" style="gap:8px">
-          <div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div>
-          <div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div>
-        </div>
-        <p class="more"><a href="#" class="btn pending">인스타그램 팔로우</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 지점 찾기 -->
-<section id="locs"><aside class="note" aria-label="설명 메모"><p class="n-what">지점 찾기</p><p class="n-label">역할</p><p>운영 지점을 안내하는 영역</p><p class="n-label">구성</p><p>안내 문구, 지도 자리</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기 페이지</p></aside>
-  <div class="wrap grid g2">
-    <div>
-      <span class="tag">11 지점 찾기</span>
-      <h2>가까운 지점을 찾아보세요</h2>
-      <p class="lead">지금은 직영 1호점이 운영 중이에요. 지점이 늘면 여기에 표시돼요.</p>
-      <a href="09_지점찾기.html" class="btn primary">지점 찾기</a>
-    </div>
-    <div class="box" style="height:240px">지도 자리</div>
-  </div>
-</section>
-
-<!-- 11. 가맹 개설 문의 -->
-<section id="inquiry"><aside class="note" aria-label="설명 메모"><p class="n-what">가맹 문의</p><p class="n-label">역할</p><p>가맹 문의를 받는 영역</p><p class="n-label">구성</p><p>문의 폼: 이름, 연락처, 희망 지역, 문의 유형, 창업 예산, 문의 내용, 개인정보 동의</p><p class="n-label">연결</p><p>문의 보내기 → 전송 방식 미정<br>개인정보 전체 보기 → 약관·정책 페이지</p></aside>
-  <div class="wrap grid g2">
-    <div>
-      <span class="tag">12 가맹 문의</span><span class="ref">참고: WT메소드 예약 문의 폼 구조</span>
-      <h2>가맹 개설 문의</h2>
-      <p class="lead">남겨 주시면 담당자가 연락드려요.</p>
-      <p>본사 대표번호 [000-0000-0000]<br>상담 시간 [평일 00:00~00:00]</p>
-      <div class="box" style="height:200px">본사 / 매장 사진</div>
-    </div>
-    <!-- 뼈대: 실제로 전송되지 않음. 전송 방식은 추후 결정 -->
+</section><div class="pg-bar" id="brand--top"><div class="wrap"><b>브랜드</b><span>브랜드 스토리 · 두피 연구 · 특허·인증 · 수상 · 내부 전경</span></div></div><section id="brand--story"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 브랜드 스토리</p><p class="n-label">역할</p><p>브랜드를 소개하고 차별점을 보여 주는 영역</p><p class="n-label">구성</p><p>대표 이미지, 브랜드 철학, 강점 카드 4개(의원 기반 / 직영 1호점 / 365일 운영 / 자체 샴푸)</p></aside><div class="wrap">
+  <span class="tag">01 브랜드 스토리</span>
+  <h2>브랜드 스토리</h2><p class="lead">두피와 탈모만 생각합니다.</p>
+  <div class="grid g2" style="margin-bottom:24px"><div class="box" style="height:280px">대표 이미지</div><div><p>[브랜드 철학 3~4줄]</p></div></div><div class="grid g4"><div class="card"><h3>01. 의원 기반 클리닉</h3><p>의사가 있는 두피·탈모 클리닉이에요.</p></div><div class="card"><h3>02. 직영 1호점에서 검증</h3><p>직접 운영하는 클리닉에서 다듬은 케어 시스템이에요.</p></div><div class="card"><h3>03. 365일 운영</h3><p>365일 단 하루도 쉬지 않는 클리닉이에요.</p></div><div class="card"><h3>04. 자체 개발 탈모 샴푸</h3><p>클리닉에서 쓰는 제품을 집에서도 이어서 써요.</p></div></div>
+</div></section><section id="brand--research"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 두피 연구</p><p class="n-label">역할</p><p>두피 연구 내용을 보여 주는 영역</p><p class="n-label">구성</p><p>연구 내용 카드 3개</p></aside><div class="wrap">
+  <span class="tag">02 두피 연구</span>
+  <h2>두피 연구</h2><p class="lead">[연구소·연구 방식 소개]</p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:160px">연구 내용</div><h3>[연구 내용 1]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:160px">연구 내용</div><h3>[연구 내용 2]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:160px">연구 내용</div><h3>[연구 내용 3]</h3><p>[설명]</p></div></div>
+</div></section><section id="brand--patents"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 특허·인증</p><p class="n-label">역할</p><p>확인 가능한 근거로 신뢰를 주는 영역</p><p class="n-label">구성</p><p>특허·인증 이미지 4칸</p></aside><div class="wrap">
+  <span class="tag">03 특허·인증</span>
+  <h2>특허·인증</h2><p class="lead">브랜드가 보유한 특허와 인증이에요.</p>
+  <div class="grid g4"><div class="box" style="height:200px">특허·인증 이미지 / 이름</div><div class="box" style="height:200px">특허·인증 이미지 / 이름</div><div class="box" style="height:200px">특허·인증 이미지 / 이름</div><div class="box" style="height:200px">특허·인증 이미지 / 이름</div></div>
+</div></section><section id="brand--awards"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 수상</p><p class="n-label">역할</p><p>수상 내역을 보여 주는 영역</p><p class="n-label">구성</p><p>수상 이미지 4칸 (내역이 생기면 표시)</p></aside><div class="wrap">
+  <span class="tag">04 수상</span>
+  <h2>수상</h2><p class="lead"></p>
+  <div class="grid g4"><div class="box" style="height:160px">수상 이미지 / 이름</div><div class="box" style="height:160px">수상 이미지 / 이름</div><div class="box" style="height:160px">수상 이미지 / 이름</div><div class="box" style="height:160px">수상 이미지 / 이름</div></div>
+</div></section><section id="brand--interior"><aside class="note" aria-label="설명 메모"><p class="n-what">브랜드 · 내부 전경</p><p class="n-label">역할</p><p>클리닉 공간을 보여 주는 영역</p><p class="n-label">구성</p><p>내부 사진 6칸</p><p class="n-label">연결</p><p>가까운 지점 찾기 → 지점 찾기</p></aside><div class="wrap">
+  <span class="tag">05 내부 전경</span>
+  <h2>내부 전경</h2><p class="lead">센터 내부 사진이에요.</p>
+  <div class="grid g3"><div class="box" style="height:200px">내부 사진</div><div class="box" style="height:200px">내부 사진</div><div class="box" style="height:200px">내부 사진</div><div class="box" style="height:200px">내부 사진</div><div class="box" style="height:200px">내부 사진</div><div class="box" style="height:200px">내부 사진</div></div><p class="more"><a href="#locations--top" class="btn">가까운 지점 찾기</a></p>
+</div></section><div class="pg-bar" id="program--top"><div class="wrap"><b>케어 프로그램</b><span>두피 진단 · 두피 스케일링 · 민감성 두피 · 지성·지루성 두피 · 탈모 케어 · 새치·흰머리 · 모발 케어</span></div></div><section id="program--diagnosis"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 두피 진단</p><p class="n-label">역할</p><p>첫 방문 흐름을 보여 주는 영역</p><p class="n-label">구성</p><p>4단계: 상담 → 두피 진단 → 맞춤 케어 → 홈케어 안내</p><p class="n-label">연결</p><p>가까운 지점 찾기 → 지점 찾기</p></aside><div class="wrap">
+  <span class="tag">01 두피 진단</span>
+  <h2>두피 진단</h2><p class="lead">처음 오시면 이렇게 진행돼요.</p>
+  <div class="grid g4"><div class="card"><p class="kw">STEP 1</p><h3>상담</h3><p>[설명]</p></div><div class="card"><p class="kw">STEP 2</p><h3>두피 진단</h3><p>[설명]</p></div><div class="card"><p class="kw">STEP 3</p><h3>맞춤 케어</h3><p>[설명]</p></div><div class="card"><p class="kw">STEP 4</p><h3>홈케어 안내</h3><p>[설명]</p></div></div><p class="more"><a href="#locations--top" class="btn primary">가까운 지점 찾기</a></p>
+</div></section><section id="program--scaling"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 두피 스케일링</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">02 두피 스케일링</span>
+  <h2>두피 스케일링</h2><p class="lead">각질 · 피지 · 비듬</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><section id="program--sensitive"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 민감성 두피</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">03 민감성 두피 케어</span>
+  <h2>민감성 두피 케어</h2><p class="lead">민감 · 유수분 불균형</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><section id="program--oily"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 지성·지루성 두피</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">04 지성·지루성 두피 케어</span>
+  <h2>지성·지루성 두피 케어</h2><p class="lead">비듬 · 염증</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><section id="program--hairloss"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 탈모 케어</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">05 탈모 케어</span>
+  <h2>탈모 케어</h2><p class="lead">모발 굵기 · 양 감소</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><section id="program--grey"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 새치·흰머리</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">06 새치·흰머리 케어</span>
+  <h2>새치·흰머리 케어</h2><p class="lead">새치 · 흰머리</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><section id="program--hair"><aside class="note" aria-label="설명 메모"><p class="n-what">케어 프로그램 · 모발 케어</p><p class="n-label">역할</p><p>케어 프로그램 소개</p><p class="n-label">구성</p><p>이미지, 프로그램 설명, 진행 순서·소요 시간</p><p class="n-label">연결</p><p>지점 찾기 → 지점 찾기<br>함께 쓰는 제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">07 모발 케어</span>
+  <h2>모발 케어</h2><p class="lead">손상 · 건조</p>
+  <div class="grid g2"><div class="box" style="height:260px">프로그램 이미지</div><div><p>[프로그램 설명]</p><p>[진행 순서 · 소요 시간]</p><div class="btns"><a href="#locations--top" class="btn primary">지점 찾기</a><a href="05_제품상세.html" class="btn">함께 쓰는 제품 보기</a></div></div></div>
+</div></section><div class="pg-bar" id="products--top"><div class="wrap"><b>제품</b><span>탈모 샴푸 · 두피 앰플·토닉 · 증상별 추천 · 온라인 구매</span></div></div><section id="products--shampoo"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 탈모 샴푸</p><p class="n-label">역할</p><p>샴푸 판매로 이어지는 핵심 영역</p><p class="n-label">구성</p><p>대표 샴푸 1개(크게), 샴푸 카드 4개</p><p class="n-label">연결</p><p>구매하기 → 제품 상세 페이지<br>제품 자세히 보기 → 제품 상세 페이지<br>자세히 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">01 탈모 샴푸</span>
+  <h2>탈모 샴푸</h2><p class="lead">클리닉에서 쓰는 제품을 집에서도 이어서 써요.</p>
+  <div class="grid g2" style="margin-bottom:24px"><div class="box" style="height:320px">대표 샴푸 이미지</div><div><p class="kw">BEST · 탈모 증상 완화 기능성</p><h3 style="font-size:24px">[대표 탈모 샴푸 이름]</h3><p>[핵심 성분과 특징 2~3줄]</p><p class="price"><s>[정가]원</s> <b>[판매가]원</b></p><div class="btns"><a href="05_제품상세.html#buy" class="btn primary">구매하기</a><a href="05_제품상세.html" class="btn">제품 자세히 보기</a></div></div></div><div class="grid g4"><div class="card"><div class="box" style="height:160px">샴푸</div><h3>[샴푸 1]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:160px">샴푸</div><h3>[샴푸 2]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:160px">샴푸</div><h3>[샴푸 3]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:160px">샴푸</div><h3>[샴푸 4]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div></div>
+</div></section><section id="products--ampoule"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 두피 앰플·토닉</p><p class="n-label">역할</p><p>함께 쓰는 제품 소개</p><p class="n-label">구성</p><p>앰플·토닉 카드 4개</p><p class="n-label">연결</p><p>자세히 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">02 두피 앰플·토닉</span>
+  <h2>두피 앰플·토닉</h2><p class="lead">[설명]</p>
+  <div class="grid g4"><div class="card"><div class="box" style="height:180px">앰플·토닉</div><h3>[앰플·토닉 1]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:180px">앰플·토닉</div><h3>[앰플·토닉 2]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:180px">앰플·토닉</div><h3>[앰플·토닉 3]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div><div class="card"><div class="box" style="height:180px">앰플·토닉</div><h3>[앰플·토닉 4]</h3><p>[설명]</p><p>[가격]원</p><a href="05_제품상세.html" class="btn">자세히 보기</a></div></div>
+</div></section><section id="products--by-concern"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 증상별 추천</p><p class="n-label">역할</p><p>고민으로 제품을 찾게 하는 영역</p><p class="n-label">구성</p><p>고민 해시태그 6개</p></aside><div class="wrap">
+  <span class="tag">03 증상별 추천</span>
+  <h2>증상별 추천</h2><p class="lead">고민을 고르면 맞는 제품을 보여 줘요.</p>
+  <div class="chips"><a href="#products--shampoo">#비듬</a><a href="#products--shampoo">#빠지는머리</a><a href="#products--shampoo">#가늘어진모발</a><a href="#products--shampoo">#지성두피</a><a href="#products--shampoo">#건성두피</a><a href="#products--shampoo">#두피가려움</a></div>
+</div></section><section id="products--buy-online"><aside class="note" aria-label="설명 메모"><p class="n-what">제품 · 온라인 구매</p><p class="n-label">역할</p><p>구매처로 연결하는 영역</p><p class="n-label">구성</p><p>공식 온라인몰, 스마트스토어 버튼</p><p class="n-label">연결</p><p>공식 온라인몰 → 연결 미정<br>스마트스토어 → 연결 미정</p></aside><div class="wrap">
+  <span class="tag">04 온라인 구매</span>
+  <h2>온라인 구매</h2><p class="lead">온라인에서 바로 구매할 수 있어요.</p>
+  <div class="btns"><a href="#" class="btn primary pending">공식 온라인몰</a><a href="#" class="btn pending">스마트스토어</a></div>
+</div></section><div class="pg-bar" id="franchise--top"><div class="wrap"><b>프랜차이즈</b><span>왜 지축탈모클리닉인가 · 초기 파트너 혜택 · 본사 지원 · 개설 절차 · 개설 비용 · 가맹 FAQ · 가맹 문의</span></div></div><section id="franchise--why"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 왜 지축탈모클리닉인가</p><p class="n-label">역할</p><p>가맹 희망자에게 브랜드 차별점을 보여 주는 영역</p><p class="n-label">구성</p><p>강점 카드 4개</p></aside><div class="wrap">
+  <span class="tag">01 왜 지축탈모클리닉인가</span>
+  <h2>왜 지축탈모클리닉인가</h2><p class="lead">직영 클리닉에서 검증한 브랜드입니다.</p>
+  <div class="grid g4"><div class="card"><div class="box" style="height:120px">이미지</div><h3>의원 기반 클리닉</h3><p>의사가 있는 두피·탈모 클리닉에서 시작했어요.</p></div><div class="card"><div class="box" style="height:120px">이미지</div><h3>직영 1호점에서 검증</h3><p>직접 운영하며 다듬은 시스템을 전해요.</p></div><div class="card"><div class="box" style="height:120px">이미지</div><h3>365일 운영</h3><p>365일 단 하루도 쉬지 않는 운영 노하우예요.</p></div><div class="card"><div class="box" style="height:120px">이미지</div><h3>자체 개발 탈모 샴푸</h3><p>케어와 제품 판매를 함께 할 수 있어요.</p></div></div>
+</div></section><section id="franchise--early"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 초기 파트너 혜택</p><p class="n-label">역할</p><p>런칭 초기 혜택을 보여 주는 영역</p><p class="n-label">구성</p><p>혜택 카드 3개: 가맹비 지원 / 우선 상권 선택 / 본사 집중 지원</p><p class="n-label">연결</p><p>초기 파트너 문의하기 → 프랜차이즈 · 가맹 문의</p></aside><div class="wrap">
+  <span class="tag">02 초기 파트너 혜택</span>
+  <h2>초기 파트너 혜택</h2><p class="lead">런칭 초기에만 드리는 혜택이에요.</p>
+  <div class="grid g3"><div class="card"><p class="kw">초기 혜택 1</p><h3>[가맹비 지원]</h3><p>[내용]</p></div><div class="card"><p class="kw">초기 혜택 2</p><h3>[우선 상권 선택]</h3><p>[내용]</p></div><div class="card"><p class="kw">초기 혜택 3</p><h3>[본사 집중 지원]</h3><p>[내용]</p></div></div><p class="more"><a href="#franchise--inquiry" class="btn primary">초기 파트너 문의하기</a></p>
+</div></section><section id="franchise--support"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 본사 지원</p><p class="n-label">역할</p><p>본사가 무엇을 지원하는지 보여 주는 영역</p><p class="n-label">구성</p><p>지원 카드 4개</p></aside><div class="wrap">
+  <span class="tag">02 본사 지원</span>
+  <h2>본사 지원</h2><p class="lead">개설부터 운영까지 본사가 함께해요.</p>
+  <div class="grid g4"><div class="card"><div class="box" style="height:120px">지원</div><h3>[지원 1]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:120px">지원</div><h3>[지원 2]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:120px">지원</div><h3>[지원 3]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:120px">지원</div><h3>[지원 4]</h3><p>[설명]</p></div></div>
+</div></section><section id="franchise--process"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 개설 절차</p><p class="n-label">역할</p><p>문의부터 오픈까지 흐름</p><p class="n-label">구성</p><p>6단계: 가맹 문의 → 상담·미팅 → 상권 분석 → 가맹 계약 → 교육·인테리어 → 오픈</p></aside><div class="wrap">
+  <span class="tag">03 개설 절차</span>
+  <h2>개설 절차</h2><p class="lead"></p>
+  <div class="grid" style="grid-template-columns:repeat(6,1fr);gap:12px"><div class="card"><p class="kw">STEP 1</p>가맹 문의</div><div class="card"><p class="kw">STEP 2</p>상담·미팅</div><div class="card"><p class="kw">STEP 3</p>상권 분석</div><div class="card"><p class="kw">STEP 4</p>가맹 계약</div><div class="card"><p class="kw">STEP 5</p>교육·인테리어</div><div class="card"><p class="kw">STEP 6</p>오픈</div></div>
+</div></section><section id="franchise--cost"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 개설 비용</p><p class="n-label">역할</p><p>개설 비용 안내</p><p class="n-label">구성</p><p>비용 표: 가맹비, 교육비, 인테리어, 장비, 초도 제품, 합계</p><p class="n-label">연결</p><p>직영 1호점 보기 → 성공사례 · 가맹점 성공사례</p></aside><div class="wrap">
+  <span class="tag">04 개설 비용</span>
+  <h2>개설 비용</h2><p class="lead">개설에 드는 비용을 정리했어요.</p>
+  <div class="card"><table style="width:100%;border-collapse:collapse"><tr><td style="border-bottom:1px solid #ddd;padding:12px">가맹비</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr><tr><td style="border-bottom:1px solid #ddd;padding:12px">교육비</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr><tr><td style="border-bottom:1px solid #ddd;padding:12px">인테리어</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr><tr><td style="border-bottom:1px solid #ddd;padding:12px">장비</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr><tr><td style="border-bottom:1px solid #ddd;padding:12px">초도 제품</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr><tr><td style="border-bottom:1px solid #ddd;padding:12px">합계</td><td style="border-bottom:1px solid #ddd;padding:12px;text-align:right">[금액]</td></tr></table></div><p class="more"><a href="#reviews--franchisee" class="btn">직영 1호점 보기</a></p>
+</div></section><section id="franchise--faq"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 가맹 FAQ</p><p class="n-label">역할</p><p>가맹 희망자의 자주 묻는 질문</p><p class="n-label">구성</p><p>질문 4개(누르면 답변이 펼쳐짐)</p></aside><div class="wrap">
+  <span class="tag">05 가맹 FAQ</span>
+  <h2>가맹 FAQ</h2><p class="lead"></p>
+  <details><summary>경험이 없어도 개설할 수 있나요?</summary><p>[답변]</p></details><details><summary>병원·의원과도 제휴할 수 있나요?</summary><p>[답변]</p></details><details><summary>개설까지 얼마나 걸리나요?</summary><p>[답변]</p></details><details><summary>제품은 어떻게 공급받나요?</summary><p>[답변]</p></details>
+</div></section><section id="franchise--inquiry"><aside class="note" aria-label="설명 메모"><p class="n-what">프랜차이즈 · 가맹 문의</p><p class="n-label">역할</p><p>가맹 문의를 받는 영역</p><p class="n-label">구성</p><p>문의 폼: 이름, 연락처, 희망 지역, 문의 유형, 창업 예산, 문의 내용, 개인정보 동의</p></aside><div class="wrap grid g2">
+  <div><span class="tag">06 가맹 문의</span><h2>가맹 개설 문의</h2><p class="lead">남겨 주시면 담당자가 연락드려요.</p><p>본사 대표번호 [000-0000-0000]<br>상담 시간 [평일 00:00~00:00]</p></div>
+  <!-- 뼈대: 실제로 전송되지 않음. 전송 방식은 추후 결정 -->
     <form onsubmit="return false" aria-label="가맹 개설 문의">
-      <div class="row"><label for="f-name">이름 *</label><input id="f-name" type="text"></div>
-      <div class="row"><label for="f-tel">연락처 *</label><input id="f-tel" type="tel"></div>
-      <div class="row"><label for="f-area">희망 지역 *</label>
-        <select id="f-area"><option>지역 선택</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충청</option><option>전라</option><option>경상</option><option>제주</option></select></div>
-      <div class="row"><label for="f-type">문의 유형</label>
-        <select id="f-type"><option>신규 개설</option><option>업종 전환</option><option>병원·의원 제휴</option><option>기타</option></select></div>
-      <div class="row"><label for="f-budget">창업 예산</label>
-        <select id="f-budget"><option>선택</option><option>[구간 1]</option><option>[구간 2]</option><option>[구간 3]</option></select></div>
-      <div class="row" style="align-items:start"><label for="f-msg">문의 내용</label><textarea id="f-msg"></textarea></div>
+      <div class="row"><label for="franchise--f-name">이름 *</label><input id="franchise--f-name" type="text"></div>
+      <div class="row"><label for="franchise--f-tel">연락처 *</label><input id="franchise--f-tel" type="tel"></div>
+      <div class="row"><label for="franchise--f-area">희망 지역 *</label>
+        <select id="franchise--f-area"><option>지역 선택</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충청</option><option>전라</option><option>경상</option><option>제주</option></select></div>
+      <div class="row"><label for="franchise--f-type">문의 유형</label>
+        <select id="franchise--f-type"><option>신규 개설</option><option>업종 전환</option><option>병원·의원 제휴</option><option>기타</option></select></div>
+      <div class="row"><label for="franchise--f-budget">창업 예산</label>
+        <select id="franchise--f-budget"><option>선택</option><option>[구간 1]</option><option>[구간 2]</option><option>[구간 3]</option></select></div>
+      <div class="row" style="align-items:start"><label for="franchise--f-msg">문의 내용</label><textarea id="franchise--f-msg"></textarea></div>
       <label class="agree"><input type="checkbox"> 개인정보 수집 및 이용에 동의합니다 (필수) <a href="10_약관정책.html#privacy">전체 보기</a></label>
       <button type="submit" class="btn primary" style="width:100%; justify-content:center">문의 보내기</button>
     </form>
-  </div>
-</section>
-
-
+</div></section><div class="pg-bar" id="reviews--top"><div class="wrap"><b>성공사례</b><span>고객 후기 · 가맹점 성공사례 · 제품 후기</span></div></div><section id="reviews--customer"><aside class="note" aria-label="설명 메모"><p class="n-what">성공사례 · 고객 후기</p><p class="n-label">역할</p><p>케어를 받은 고객 이야기</p><p class="n-label">구성</p><p>후기 카드 6개</p><p class="n-label">연결</p><p>받은 프로그램 보기 → 케어 프로그램</p></aside><div class="wrap">
+  <span class="tag">01 고객 후기</span>
+  <h2>고객 후기</h2><p class="lead">케어를 받은 고객의 이야기예요.</p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 1]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 2]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 3]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 4]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 5]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div><div class="card"><div class="box" style="height:160px">고객 후기</div><h3>[고객 후기 6]</h3><p>[설명]</p><a href="#program--top" class="btn">받은 프로그램 보기</a></div></div>
+</div></section><section id="reviews--franchisee"><aside class="note" aria-label="설명 메모"><p class="n-what">성공사례 · 가맹점 성공사례</p><p class="n-label">역할</p><p>가맹점이 생기기 전까지 직영 1호점으로 신뢰를 주는 영역</p><p class="n-label">구성</p><p>1호점 내부 사진, 원장 인사말, 운영 방식, 위치·운영 시간</p><p class="n-label">연결</p><p>내부 둘러보기 → 브랜드 · 내부 전경<br>위치 보기 → 지점 찾기</p></aside><div class="wrap">
+  <span class="tag">02 가맹점 성공사례</span>
+  <h2>가맹점 성공사례</h2><p class="lead">지금은 직영 1호점이 운영 중이에요.</p>
+  <div class="grid g2"><div class="box" style="height:300px">1호점 내부 사진</div><div><h3>원장 인사말</h3><p>[원장 이름 · 인사말 3~4줄]</p><h3>운영 방식</h3><p>[진료와 두피 케어를 어떻게 함께 하는지]</p><h3>위치·운영 시간</h3><p>[주소] · 365일 운영</p><div class="btns"><a href="#brand--interior" class="btn">내부 둘러보기</a><a href="#locations--top" class="btn">위치 보기</a></div></div></div>
+</div></section><section id="reviews--product"><aside class="note" aria-label="설명 메모"><p class="n-what">성공사례 · 제품 후기</p><p class="n-label">역할</p><p>제품을 써 본 고객 이야기</p><p class="n-label">구성</p><p>후기 카드 3개</p><p class="n-label">연결</p><p>제품 보기 → 제품 상세 페이지</p></aside><div class="wrap">
+  <span class="tag">03 제품 후기</span>
+  <h2>제품 후기</h2><p class="lead"></p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:160px">제품 후기</div><h3>[제품 후기 1]</h3><p>[설명]</p><a href="05_제품상세.html" class="btn">제품 보기</a></div><div class="card"><div class="box" style="height:160px">제품 후기</div><h3>[제품 후기 2]</h3><p>[설명]</p><a href="05_제품상세.html" class="btn">제품 보기</a></div><div class="card"><div class="box" style="height:160px">제품 후기</div><h3>[제품 후기 3]</h3><p>[설명]</p><a href="05_제품상세.html" class="btn">제품 보기</a></div></div>
+</div></section><div class="pg-bar" id="community--top"><div class="wrap"><b>커뮤니티</b><span>공지사항 · 브랜드 뉴스 · 이벤트·혜택 · 영상 · FAQ</span></div></div><section id="community--notice"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · 공지사항</p><p class="n-label">역할</p><p>공지사항 목록</p><p class="n-label">구성</p><p>최근 공지 5개</p></aside><div class="wrap">
+  <span class="tag">01 공지사항</span>
+  <h2>공지사항</h2><p class="lead"></p>
+  <div class="card"><p style="border-bottom:1px solid #ddd;padding:8px 0;margin:0">[제목 1] <span style="float:right">[YYYY.MM.DD]</span></p><p style="border-bottom:1px solid #ddd;padding:8px 0;margin:0">[제목 2] <span style="float:right">[YYYY.MM.DD]</span></p><p style="border-bottom:1px solid #ddd;padding:8px 0;margin:0">[제목 3] <span style="float:right">[YYYY.MM.DD]</span></p><p style="border-bottom:1px solid #ddd;padding:8px 0;margin:0">[제목 4] <span style="float:right">[YYYY.MM.DD]</span></p><p style="border-bottom:1px solid #ddd;padding:8px 0;margin:0">[제목 5] <span style="float:right">[YYYY.MM.DD]</span></p></div>
+</div></section><section id="community--news"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · 브랜드 뉴스</p><p class="n-label">역할</p><p>브랜드 소식</p><p class="n-label">구성</p><p>뉴스 카드 3개</p></aside><div class="wrap">
+  <span class="tag">02 브랜드 뉴스</span>
+  <h2>브랜드 뉴스</h2><p class="lead"></p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:160px">뉴스</div><h3>[뉴스 1]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:160px">뉴스</div><h3>[뉴스 2]</h3><p>[설명]</p></div><div class="card"><div class="box" style="height:160px">뉴스</div><h3>[뉴스 3]</h3><p>[설명]</p></div></div>
+</div></section><section id="community--events"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · 이벤트·혜택</p><p class="n-label">역할</p><p>진행 중인 이벤트·혜택</p><p class="n-label">구성</p><p>이벤트 카드 3개</p><p class="n-label">연결</p><p>쿠폰 받기 → 연결 미정</p></aside><div class="wrap">
+  <span class="tag">03 이벤트·혜택</span>
+  <h2>이벤트·혜택</h2><p class="lead">진행 중인 이벤트와 혜택이에요.</p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:140px">이벤트</div><h3>[이벤트 1]</h3><p>[설명]</p><a href="#" class="btn pending">쿠폰 받기</a></div><div class="card"><div class="box" style="height:140px">이벤트</div><h3>[이벤트 2]</h3><p>[설명]</p><a href="#" class="btn pending">쿠폰 받기</a></div><div class="card"><div class="box" style="height:140px">이벤트</div><h3>[이벤트 3]</h3><p>[설명]</p><a href="#" class="btn pending">쿠폰 받기</a></div></div>
+</div></section><section id="community--video"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · 영상</p><p class="n-label">역할</p><p>브랜드 채널</p><p class="n-label">구성</p><p>유튜브 영상 1개, 인스타그램 게시물 6개</p><p class="n-label">연결</p><p>유튜브 구독 → 연결 미정<br>인스타그램 팔로우 → 연결 미정</p></aside><div class="wrap">
+  <span class="tag">04 영상</span>
+  <h2>영상</h2><p class="lead">영상과 피드로 두피 관리 이야기를 만나 보세요.</p>
+  <div class="grid g2"><div><div class="box" style="height:260px">유튜브 영상</div><p class="more"><a href="#" class="btn pending">유튜브 구독</a></p></div><div><div class="grid g3" style="gap:8px"><div class="box" style="height:126px">게시물</div><div class="box" style="height:126px">게시물</div><div class="box" style="height:126px">게시물</div><div class="box" style="height:126px">게시물</div><div class="box" style="height:126px">게시물</div><div class="box" style="height:126px">게시물</div></div><p class="more"><a href="#" class="btn pending">인스타그램 팔로우</a></p></div></div>
+</div></section><section id="community--faq"><aside class="note" aria-label="설명 메모"><p class="n-what">커뮤니티 · FAQ</p><p class="n-label">역할</p><p>고객의 자주 묻는 질문</p><p class="n-label">구성</p><p>질문 4개</p><p class="n-label">연결</p><p>가맹 FAQ 보기 → 프랜차이즈 · 가맹 FAQ</p></aside><div class="wrap">
+  <span class="tag">05 FAQ</span>
+  <h2>FAQ</h2><p class="lead"></p>
+  <details><summary>케어는 얼마나 걸리나요?</summary><p>[답변]</p></details><details><summary>제품은 어디서 사나요?</summary><p>[답변]</p></details><details><summary>예약은 어떻게 하나요?</summary><p>[답변]</p></details><details><summary>가맹 문의는 어디로 하나요?</summary><p>[답변]</p></details><p class="more"><a href="#franchise--faq" class="btn">가맹 FAQ 보기</a></p>
+</div></section><div class="pg-bar" id="locations--top"><div class="wrap"><b>지점 찾기</b><span>지역별 지점 · 지점 목록</span></div></div><section id="locations--search"><aside class="note" aria-label="설명 메모"><p class="n-what">지점 찾기 · 지역별 지점</p><p class="n-label">역할</p><p>지역으로 지점을 찾는 영역</p><p class="n-label">구성</p><p>지역 버튼 9개, 지도</p></aside><div class="wrap">
+  <span class="tag">01 지역 선택</span>
+  <h2>지역별 지점</h2><p class="lead"></p>
+  <div class="chips"><a href="#locations--list">전체</a><a href="#locations--list">서울</a><a href="#locations--list">경기</a><a href="#locations--list">인천</a><a href="#locations--list">강원</a><a href="#locations--list">충청</a><a href="#locations--list">전라</a><a href="#locations--list">경상</a><a href="#locations--list">제주</a></div><div class="box" style="height:360px;margin-top:24px">지도 자리</div>
+</div></section><section id="locations--list"><aside class="note" aria-label="설명 메모"><p class="n-what">지점 찾기 · 지점 목록</p><p class="n-label">역할</p><p>지점 목록</p><p class="n-label">구성</p><p>지점 카드 6개(주소, 전화, 길찾기)</p><p class="n-label">연결</p><p>전화 → 연결 미정<br>길찾기 → 연결 미정</p></aside><div class="wrap">
+  <span class="tag">02 지점 목록</span>
+  <h2>지점 목록</h2><p class="lead">지역별 지점 목록이에요.</p>
+  <div class="grid g3"><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 1]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 2]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 3]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 4]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 5]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div><div class="card"><div class="box" style="height:120px">지점</div><h3>[지점 6]</h3><p>[설명]</p><p>[주소] · [전화]</p><div class="btns"><a href="#" class="btn pending">전화</a><a href="#" class="btn pending">길찾기</a></div></div></div>
+</div></section>
 </main>
 <footer>
   <div class="wrap">
     <div class="box logo" style="margin-bottom:16px">로고</div>
     <div class="links">
-      <a href="02_브랜드.html#story">회사 소개</a>
+      <a href="#brand--story">회사 소개</a>
       <a href="10_약관정책.html#terms">이용약관</a>
       <a href="10_약관정책.html#privacy"><b>개인정보처리방침</b></a>
-      <a href="09_지점찾기.html">지점 찾기</a>
+      <a href="#locations--top">지점 찾기</a>
       <a href="#" class="pending">고객의 소리</a>
       <a href="#" class="pending">제휴·광고 문의</a>
-      <a href="06_프랜차이즈.html#inquiry">가맹 문의</a>
+      <a href="#franchise--inquiry">가맹 문의</a>
     </div>
     <p>[상호] | 대표 [이름] | 사업자등록번호 [000-00-00000] | 통신판매업 신고번호 [제0000-지역-0000호]<br>
     주소 [주소] | 전화 [000-0000-0000] | 개인정보보호 책임자 [이름]</p>
@@ -416,20 +340,18 @@
   </div>
 </footer>
 <div class="quick" aria-label="빠른 메뉴">
-  <a href="06_프랜차이즈.html#inquiry" class="primary">가맹 문의</a>
-  <a href="04_제품.html">샴푸 구매</a>
-  <a href="08_커뮤니티.html#events">쿠폰</a>
-  <a href="03_케어프로그램.html#diagnosis">1분 두피진단</a>
+  <a href="#franchise--inquiry" class="primary">가맹 문의</a>
+  <a href="#products--top">샴푸 구매</a>
+  <a href="#community--events">쿠폰</a>
+  <a href="#program--diagnosis">1분 두피진단</a>
   <a href="#" class="pending">카카오 상담</a>
   <a href="#top">맨 위로</a>
 </div>
 <button class="note-toggle" onclick="document.body.classList.toggle('notes');this.textContent=document.body.classList.contains('notes')?'설명 메모 숨기기':'설명 메모 보기'">설명 메모 숨기기</button>
 <script>
-/* 메인: 스크롤 위치에 맞춰 위쪽 메뉴 표시 */
-(function(){var map={about:'brand.html',awards:'brand.html',concerns:'program.html',programs:'program.html',products:'products.html',benefits:'products.html',franchise:'franchise.html',reviews:'reviews.html',channel:'community.html',locs:'locations.html',inquiry:'franchise.html'};
-var secs=[].slice.call(document.querySelectorAll('main section[id]'));var links=[].slice.call(document.querySelectorAll('nav > ul a'));
-function upd(){var y=document.querySelector('header').offsetHeight+40,cur=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s.id;});
-var h=map[cur];links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===h);});}
+(function(){var bars=[].slice.call(document.querySelectorAll('.pg-bar'));var links=[].slice.call(document.querySelectorAll('nav > ul a'));
+function upd(){var y=document.querySelector('header').offsetHeight+40,cur=null;bars.forEach(function(d){if(d.getBoundingClientRect().top<=y)cur='#'+d.id;});
+links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===cur);});}
 addEventListener('scroll',upd,{passive:true});upd();})();
 </script>
 </body>
