@@ -121,6 +121,7 @@
   #hero .promo .card { background: #fff; }
   #hero .promo h3 { margin: 4px 0; }
   #hero .promo p { margin: 0; }
+  #hero .slide::after { content: "대표 이미지 자리"; position: absolute; right: 25%; top: 50%; color: #888; }
   #hero .slides { padding: 32px 24px 40px; }
   #hero .slides-title { font-weight: 700; margin: 0 0 12px; }
   #hero .slides .card.on { border: 2px solid #333; }
@@ -166,30 +167,26 @@
 
 
 <!-- 1. 히어로 슬라이드 -->
-<section id="index--hero"><aside class="note" aria-label="설명 메모"><p class="n-what">메인 배너 (프로모션 배너)</p><p class="n-label">역할</p><p>사이트에 들어오면 가장 먼저 보이는 할인·프로모션 영역</p><p class="n-label">구성</p><p>슬라이드 3장<br>① 지축 탈모클리닉 이달의 할인(첫 방문 두피 진단, 탈모 케어)<br>② 탈모 샴푸 런칭 할인<br>③ 브랜드 소개<br>배너 아래에 3장 구성을 함께 표시<br>메인 섹션은 위쪽 메뉴와 같은 순서로 배치, 스크롤하면 해당 메뉴에 밑줄 표시</p><p class="n-label">연결</p><p>① 할인 받기 → 커뮤니티 페이지 · 이벤트·혜택<br>① 클리닉 위치 보기 → 지점 찾기 페이지<br>② 샴푸 구매하기 → 제품 상세 · 구매 정보<br>② 제품 보기 → 제품 페이지<br>③ 브랜드 이야기 → 브랜드 페이지 · 브랜드 스토리</p></aside>
+<section id="index--hero"><aside class="note" aria-label="설명 메모"><p class="n-what">메인 배너 (히어로 · 프로모션 배너)</p><p class="n-label">역할</p><p>사이트에 들어오면 가장 먼저 보이는 영역. 1장은 브랜드, 2·3장은 할인 프로모션</p><p class="n-label">구성</p><p>슬라이드 3장<br>① 히어로: 의원에서 시작한 두피·탈모 케어 (브랜드 메시지)<br>② 탈모 샴푸 제품 할인<br>③ 지축 탈모클리닉 첫 방문 두피 진단 할인<br>배너 아래에 3장 구성을 함께 표시<br>메인 섹션은 위쪽 메뉴와 같은 순서로 배치, 스크롤하면 해당 메뉴에 밑줄 표시</p><p class="n-label">연결</p><p>① 브랜드 이야기 → 브랜드 페이지 · 브랜드 스토리<br>① 케어 프로그램 보기 → 케어 프로그램 페이지<br>② 샴푸 구매하기 → 제품 상세 · 구매 정보<br>② 제품 보기 → 제품 페이지<br>③ 할인 받기 → 커뮤니티 페이지 · 이벤트·혜택<br>③ 클리닉 위치 보기 → 지점 찾기 페이지</p></aside>
   <div class="slide box">
     <div class="copy">
-      <span class="tag">01 메인 배너 · 슬라이드 1 / 3</span>
-      <p class="eyebrow">[0]월 이달의 할인</p>
-      <h1>지축 탈모클리닉<br>이달의 할인</h1>
-      <p class="lead">기간 [YYYY.MM.DD ~ MM.DD] · 대상 [첫 방문 · 재방문 고객]</p>
+      <span class="tag">01 메인 배너 · 슬라이드 1 / 3 (히어로)</span>
+      <p class="eyebrow">두피·탈모 케어 브랜드 [브랜드명]</p>
+      <h1>의원에서 시작한<br>두피·탈모 케어</h1>
+      <p class="lead">[브랜드 한 줄 소개]</p>
       <div class="btns">
-        <a href="#community--events" class="btn primary">할인 받기</a>
-        <a href="#locations--top" class="btn">클리닉 위치 보기</a>
+        <a href="#brand--story" class="btn primary">브랜드 이야기</a>
+        <a href="#program--top" class="btn">케어 프로그램 보기</a>
       </div>
-    </div>
-    <div class="promo">
-      <div class="card"><p class="kw">할인 1</p><h3>[첫 방문 두피 진단]</h3><p class="price"><s>[정가]원</s> <b>[할인가]원</b></p></div>
-      <div class="card"><p class="kw">할인 2</p><h3>[탈모 케어]</h3><p class="price"><s>[정가]원</s> <b>[할인가]원</b></p></div>
     </div>
     <div class="pager" aria-hidden="true"><span>&lt;</span> 01 / 03 <span>&gt;</span></div>
   </div>
   <div class="wrap slides">
     <p class="slides-title">메인 배너 슬라이드 구성 (3장)</p>
     <div class="grid g3">
-      <div class="card on"><p class="kw">슬라이드 1 · 지금 보이는 화면</p><h3>지축 탈모클리닉 이달의 할인</h3><p>첫 방문 두피 진단 · 탈모 케어 할인가</p><div class="btns"><a href="#community--events" class="btn primary">할인 받기</a><a href="#locations--top" class="btn">클리닉 위치 보기</a></div></div>
-      <div class="card"><p class="kw">슬라이드 2</p><h3>탈모 샴푸 런칭 할인</h3><p>[대표 탈모 샴푸] <s>[정가]원</s> → <b>[할인가]원</b></p><div class="btns"><a href="#product-detail--buy" class="btn primary">샴푸 구매하기</a><a href="#products--top" class="btn">제품 보기</a></div></div>
-      <div class="card"><p class="kw">슬라이드 3</p><h3>의원에서 시작한 두피·탈모 케어</h3><p>브랜드 소개 문구 한 줄</p><div class="btns"><a href="#brand--story" class="btn primary">브랜드 이야기</a></div></div>
+      <div class="card on"><p class="kw">슬라이드 1 · 히어로 (지금 보이는 화면)</p><h3>의원에서 시작한 두피·탈모 케어</h3><p>대표 이미지 · 브랜드 메시지</p><div class="btns"><a href="#brand--story" class="btn primary">브랜드 이야기</a><a href="#program--top" class="btn">케어 프로그램 보기</a></div></div>
+      <div class="card"><p class="kw">슬라이드 2 · 탈모 샴푸 할인</p><h3>[대표 탈모 샴푸] 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">제품 이미지</div><div class="btns"><a href="#product-detail--buy" class="btn primary">샴푸 구매하기</a><a href="#products--top" class="btn">제품 보기</a></div></div>
+      <div class="card"><p class="kw">슬라이드 3 · 클리닉 할인</p><h3>지축 탈모클리닉 첫 방문 두피 진단 할인</h3><p><s>[정가]원</s> → <b>[할인가]원</b> · 기간 [YYYY.MM.DD ~ MM.DD]</p><div class="box" style="height:90px;margin-bottom:12px">클리닉 이미지</div><div class="btns"><a href="#community--events" class="btn primary">할인 받기</a><a href="#locations--top" class="btn">클리닉 위치 보기</a></div></div>
     </div>
   </div>
 </section>
