@@ -117,6 +117,10 @@
   .note .n-label { font-weight: 700; margin: 10px 0 2px; }
   body.notes .quick { right: 346px; }
   body { word-break: keep-all; }
+  #hero .promo { position: absolute; right: 200px; top: 50%; transform: translateY(-50%); width: 400px; display: grid; gap: 12px; text-align: left; color: #222; }
+  #hero .promo .card { background: #fff; }
+  #hero .promo h3 { margin: 4px 0; }
+  #hero .promo p { margin: 0; }
   nav a.active { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
   section { scroll-margin-top: 320px; }
   body.notes .mega .cols { font-size: 11.5px; }
@@ -141,19 +145,24 @@
 
 
 <!-- 1. 히어로 슬라이드 -->
-<section id="hero"><aside class="note" aria-label="설명 메모"><p class="n-what">첫 화면</p><p class="n-label">역할</p><p>사이트의 두 가지 목적(가맹 유치 · 샴푸 판매)을 가장 먼저 보여 주는 영역</p><p class="n-label">구성</p><p>슬라이드 3장(초기 파트너 모집 / 샴푸 / 혜택), 대표 문구, 버튼 2개<br>메인 섹션은 위쪽 메뉴와 같은 순서로 배치, 스크롤하면 해당 메뉴에 밑줄 표시</p><p class="n-label">연결</p><p>가맹 문의하기 → 메인 하단 가맹 문의<br>탈모 샴푸 보기 → 제품 페이지<br>위쪽 메뉴 → 각 페이지<br>오른쪽 아래 빠른 메뉴 → 가맹 문의 · 샴푸 구매 · 쿠폰 · 두피진단</p></aside>
+<section id="hero"><aside class="note" aria-label="설명 메모"><p class="n-what">메인 배너 · 이달의 혜택</p><p class="n-label">역할</p><p>사이트에 들어오면 가장 먼저 보이는 프로모션 영역</p><p class="n-label">구성</p><p>슬라이드 3장(① 이달의 혜택 ② 초기 파트너 모집 ③ 탈모 샴푸)<br>1번 슬라이드: 혜택 제목, 기간·대상, 혜택 카드 3개(정가·혜택가)<br>메인 섹션은 위쪽 메뉴와 같은 순서로 배치, 스크롤하면 해당 메뉴에 밑줄 표시</p><p class="n-label">연결</p><p>혜택 받기 → 커뮤니티 페이지 · 이벤트·혜택<br>클리닉 위치 보기 → 지점 찾기 페이지<br>위쪽 메뉴 → 각 페이지<br>오른쪽 아래 빠른 메뉴 → 가맹 문의 · 샴푸 구매 · 쿠폰 · 두피진단</p></aside>
   <div class="slide box">
     <div class="copy">
-      <span class="tag">01 01 히어로</span><span class="ref">참고: WT메소드 이벤트 슬라이드</span>
-      <p class="eyebrow">의원에서 시작한 두피·탈모 케어 브랜드</p>
-      <h1>두피·탈모 클리닉이 만든 브랜드,<br>함께할 초기 파트너를 찾습니다</h1>
-      <p class="lead">직영 클리닉에서 다듬은 케어 시스템과 자체 제품으로 개설부터 운영까지 본사가 함께해요.</p>
+      <span class="tag">01 메인 배너 · 이달의 혜택</span>
+      <p class="eyebrow">[0]월 이달의 혜택</p>
+      <h1>지축 탈모클리닉<br>이달의 혜택</h1>
+      <p class="lead">기간 [YYYY.MM.DD ~ MM.DD] · 대상 [첫 방문 · 재방문 고객]</p>
       <div class="btns">
-        <a href="#inquiry" class="btn primary">가맹 문의하기</a>
-        <a href="04_제품.html" class="btn">탈모 샴푸 보기</a>
+        <a href="08_커뮤니티.html#events" class="btn primary">혜택 받기</a>
+        <a href="09_지점찾기.html" class="btn">클리닉 위치 보기</a>
       </div>
     </div>
-    <div class="pager" aria-hidden="true"><span>&lt;</span> 01 / 03 <span>&gt;</span> · 슬라이드 2: 샴푸 신제품 · 슬라이드 3: 이달의 혜택</div>
+    <div class="promo">
+      <div class="card"><p class="kw">혜택 1</p><h3>[첫 방문 두피 진단]</h3><p class="price"><s>[정가]원</s> <b>[혜택가]원</b></p></div>
+      <div class="card"><p class="kw">혜택 2</p><h3>[탈모 케어 할인]</h3><p class="price"><s>[정가]원</s> <b>[혜택가]원</b></p></div>
+      <div class="card"><p class="kw">혜택 3</p><h3>[탈모 샴푸 구매 혜택]</h3><p class="price"><s>[정가]원</s> <b>[혜택가]원</b></p></div>
+    </div>
+    <div class="pager" aria-hidden="true"><span>&lt;</span> 01 / 03 <span>&gt;</span> · 슬라이드 2: 초기 파트너 모집 · 슬라이드 3: 탈모 샴푸</div>
   </div>
 </section>
 
