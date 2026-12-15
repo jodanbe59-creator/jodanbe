@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[브랜드명] 두피·탈모 케어 — 메인 뼈대</title>
+<style>
+  /* 2단계 뼈대: 색·글꼴·이미지·움직임 없음. 회색 상자와 문구만. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; color: #222; background: #fff; line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .tag { display: inline-block; font-size: 12px; color: #666; border: 1px dashed #999; padding: 2px 8px; margin-bottom: 12px; }
+  .ref { font-size: 12px; color: #999; margin-left: 6px; }
+  .box { background: #e5e5e5; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; color: #888; font-size: 13px; text-align: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid #333; text-decoration: none; background: #fff; font-size: 15px; }
+  .btn.primary { background: #333; color: #fff; }
+  section { padding: 72px 0; border-bottom: 1px solid #ddd; }
+  h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  h3 { font-size: 18px; margin: 12px 0 4px; }
+  .lead { color: #555; margin: 0 0 32px; }
+  .grid { display: grid; gap: 24px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid #ccc; padding: 16px; }
+  .card p { margin: 0 0 12px; color: #555; font-size: 14px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .more { margin-top: 24px; }
+
+  /* 헤더 + 전체 메뉴 */
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ccc; z-index: 10; }
+  header .bar { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .logo { width: 128px; height: 34px; flex: none; }
+  nav > ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-size: 15px; }
+  header .actions { margin-left: auto; display: flex; gap: 8px; }
+  .mega { border-top: 1px dashed #ccc; padding: 16px 0 20px; background: #fafafa; }
+  .mega .cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; font-size: 13px; }
+  .mega strong { display: block; margin-bottom: 6px; }
+  .mega ul { list-style: none; margin: 0; padding: 0; color: #555; }
+  .mega li { padding: 2px 0; }
+
+  /* 히어로 슬라이드 */
+  #hero { padding: 0; }
+  .slide { position: relative; height: 600px; }
+  .slide .copy { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); max-width: 560px; text-align: left; color: #222; }
+  .slide .copy .eyebrow { font-size: 13px; color: #666; }
+  .pager { position: absolute; left: 48px; bottom: 32px; display: flex; gap: 12px; align-items: center; font-size: 14px; color: #555; }
+  .pager span { border: 1px solid #999; padding: 4px 10px; }
+
+  /* 증상 해시태그 */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { border: 1px solid #999; padding: 8px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* 신뢰 숫자 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .stat { border-top: 2px solid #333; padding-top: 12px; }
+  .stat b { display: block; font-size: 32px; }
+
+  /* 프로그램 탭 */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tabs span { border: 1px solid #999; padding: 8px 14px; font-size: 14px; }
+  .tabs span.on { background: #333; color: #fff; border-color: #333; }
+  .kw { font-size: 12px; color: #666; }
+
+  /* 가격 표기 자리 */
+  .price { font-size: 14px; }
+  .price s { color: #999; margin-right: 6px; }
+
+  /* 문의 폼 */
+  form .row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; margin-bottom: 12px; }
+  input, select, textarea { width: 100%; min-height: 44px; border: 1px solid #999; padding: 8px 12px; font: inherit; }
+  textarea { min-height: 120px; }
+  .agree { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+  .agree input { width: auto; min-height: 0; }
+
+  /* 푸터 */
+  footer { padding: 48px 0 120px; font-size: 14px; color: #555; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+
+  /* 빠른 메뉴 */
+  .quick { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 20; }
+  .quick a { background: #fff; border: 1px solid #333; padding: 10px 12px; text-decoration: none; font-size: 13px; text-align: center; min-width: 92px; }
+  .quick a.primary { background: #333; color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#hero" class="box logo" aria-label="홈으로">로고</a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="#about">브랜드</a></li>
+        <li><a href="#programs">케어 프로그램</a></li>
+        <li><a href="#products">제품</a></li>
+        <li><a href="#franchise">프랜차이즈</a></li>
+        <li><a href="#reviews">성공사례</a></li>
+        <li><a href="#channel">커뮤니티</a></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <a href="#products" class="btn">샴푸 구매</a>
+      <a href="#inquiry" class="btn primary">가맹 문의</a>
+    </div>
+  </div>
+  <!-- 전체 메뉴(마우스를 올리면 펼쳐지는 자리). 뼈대에서는 펼친 상태로 보여 줌 -->
+  <div class="mega" aria-label="전체 메뉴 미리보기">
+    <div class="wrap cols">
+      <div><strong>브랜드</strong><ul><li>브랜드 스토리</li><li>두피 연구</li><li>특허·인증</li><li>수상</li><li>내부 전경</li></ul></div>
+      <div><strong>케어 프로그램</strong><ul><li>두피 진단</li><li>두피 스케일링</li><li>민감성 두피</li><li>지성·지루성 두피</li><li>탈모 케어</li><li>새치·흰머리</li></ul></div>
+      <div><strong>제품</strong><ul><li>탈모 샴푸</li><li>두피 앰플·토닉</li><li>증상별 추천</li><li>온라인 구매</li></ul></div>
+      <div><strong>프랜차이즈</strong><ul><li>왜 [브랜드명]인가</li><li>본사 지원</li><li>개설 절차</li><li>개설 비용</li><li>가맹 문의</li></ul></div>
+      <div><strong>성공사례</strong><ul><li>고객 후기</li><li>가맹점 성공사례</li><li>제품 후기</li></ul></div>
+      <div><strong>커뮤니티</strong><ul><li>공지사항</li><li>브랜드 뉴스</li><li>영상</li><li>FAQ</li><li>지점 찾기</li></ul></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. 히어로 슬라이드 -->
+<section id="hero">
+  <div class="slide box">
+    <div class="copy">
+      <span class="tag">01 히어로 슬라이드</span><span class="ref">참고: WT메소드 이벤트 슬라이드</span>
+      <p class="eyebrow">Since [연도] · 두피·탈모 케어 전문 브랜드</p>
+      <h1>두피 케어 전문 브랜드와<br>함께 성장할 파트너를 찾습니다</h1>
+      <p class="lead">검증된 케어 시스템과 자체 제품으로 개설부터 운영까지 본사가 함께해요.</p>
+      <div class="btns">
+        <a href="#inquiry" class="btn primary">가맹 문의하기</a>
+        <a href="#products" class="btn">탈모 샴푸 보기</a>
+      </div>
+    </div>
+    <div class="pager" aria-hidden="true"><span>&lt;</span> 01 / 03 <span>&gt;</span> · 슬라이드 2: 샴푸 신제품 · 슬라이드 3: 이달의 혜택</div>
+  </div>
+</section>
+
+<!-- 2. 증상으로 찾기 -->
+<section id="concerns">
+  <div class="wrap">
+    <span class="tag">02 증상으로 찾기</span><span class="ref">참고: 웰킨 해시태그</span>
+    <h2>지금 내 두피에 필요한 것</h2>
+    <p class="lead">고민을 고르면 맞는 제품과 케어로 안내해요.</p>
+    <div class="chips">
+      <a href="#products">#비듬</a>
+      <a href="#products">#빠지는머리</a>
+      <a href="#products">#가늘어진모발</a>
+      <a href="#products">#지성두피</a>
+      <a href="#products">#건성두피</a>
+      <a href="#products">#두피가려움</a>
+      <a href="#programs">#진정케어</a>
+      <a href="#programs">#새치</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 브랜드 강점 + 신뢰 숫자 -->
+<section id="about">
+  <div class="wrap">
+    <span class="tag">03 브랜드 강점</span><span class="ref">참고: WT메소드 3가지 강점 + 웰킨 고객 수</span>
+    <h2>[브랜드명]을 만나면 두피 고민의 답이 보여요</h2>
+    <p class="lead">강점 3가지와 숫자는 실제 내용으로 바꿔 주세요.</p>
+    <div class="grid g3">
+      <div class="card"><div class="box" style="height:180px">이미지</div><h3>01. [강점 1] 두피 케어 노하우</h3><p>오랜 기간 두피와 탈모 케어에 집중해 왔어요.</p></div>
+      <div class="card"><div class="box" style="height:180px">이미지</div><h3>02. [강점 2] 1:1 맞춤 케어</h3><p>진단 결과에 맞춰 관리 방향을 정해요.</p></div>
+      <div class="card"><div class="box" style="height:180px">이미지</div><h3>03. [강점 3] 자체 개발 제품</h3><p>케어와 홈케어에 같은 제품 라인을 써요.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>[00]년</b>브랜드 운영</div>
+      <div class="stat"><b>[00]곳</b>운영 중인 지점</div>
+      <div class="stat"><b>[00]만 명</b>누적 고객</div>
+      <div class="stat"><b>[00]건</b>특허·인증</div>
+    </div>
+    <p class="more"><a href="#about" class="btn">브랜드 스토리 보기</a></p>
+  </div>
+</section>
+
+<!-- 4. 케어 프로그램 -->
+<section id="programs">
+  <div class="wrap">
+    <span class="tag">04 케어 프로그램</span><span class="ref">참고: WT메소드 프로그램 탭 + 웰킨 시즌 프로그램</span>
+    <h2>고민에 맞는 케어를 고르세요</h2>
+    <p class="lead">가맹점에서 제공하는 케어 프로그램이에요. 탭을 누르면 해당 설명으로 바뀌는 자리예요.</p>
+    <div class="tabs" aria-hidden="true">
+      <span class="on">두피 스케일링</span><span>민감성 두피</span><span>지성·지루성 두피</span><span>탈모 케어</span><span>새치·흰머리</span><span>모발 케어</span>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="kw">01 각질 · 피지 · 비듬</span><div class="box" style="height:160px">이미지</div><h3>두피 스케일링</h3><p>[프로그램 설명]</p></div>
+      <div class="card"><span class="kw">02 민감 · 유수분 불균형</span><div class="box" style="height:160px">이미지</div><h3>민감성 두피 케어</h3><p>[프로그램 설명]</p></div>
+      <div class="card"><span class="kw">03 비듬 · 염증</span><div class="box" style="height:160px">이미지</div><h3>지성·지루성 두피 케어</h3><p>[프로그램 설명]</p></div>
+      <div class="card"><span class="kw">04 모발 굵기 · 양 감소</span><div class="box" style="height:160px">이미지</div><h3>탈모 케어</h3><p>[프로그램 설명]</p></div>
+      <div class="card"><span class="kw">05 새치 · 흰머리</span><div class="box" style="height:160px">이미지</div><h3>새치·흰머리 케어</h3><p>[프로그램 설명]</p></div>
+      <div class="card"><span class="kw">06 손상 · 건조</span><div class="box" style="height:160px">이미지</div><h3>모발 케어</h3><p>[프로그램 설명]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 대표 제품: 탈모 샴푸 -->
+<section id="products">
+  <div class="wrap">
+    <span class="tag">05 대표 제품 ⭐</span><span class="ref">참고: 웰킨 코스메틱·몰 / WT메소드 케어제품</span>
+    <h2>집에서도 이어 가는 두피 케어</h2>
+    <p class="lead">제품명·가격·효능 표현은 실제 내용으로 바꿔 주세요. 기능성 화장품 표현 기준을 지켜야 해요.</p>
+    <div class="grid g2" style="margin-bottom:24px">
+      <div class="box" style="height:360px">대표 샴푸 이미지</div>
+      <div>
+        <span class="kw">BEST · 탈모 증상 완화 기능성</span>
+        <h3 style="font-size:24px">[대표 탈모 샴푸 이름]</h3>
+        <p>[핵심 성분과 특징 2~3줄]</p>
+        <p class="price"><s>[정가]원</s><b>[판매가]원</b></p>
+        <div class="btns">
+          <a href="#products" class="btn primary">구매하기</a>
+          <a href="#products" class="btn">제품 자세히 보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 2]</h3><p class="price">[가격]원</p><a href="#products" class="btn">구매하기</a></div>
+      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 3]</h3><p class="price">[가격]원</p><a href="#products" class="btn">구매하기</a></div>
+      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 4]</h3><p class="price">[가격]원</p><a href="#products" class="btn">구매하기</a></div>
+      <div class="card"><div class="box" style="height:160px">제품 이미지</div><h3>[제품 5]</h3><p class="price">[가격]원</p><a href="#products" class="btn">구매하기</a></div>
+    </div>
+    <p class="more"><a href="#products" class="btn">전체 제품 보기</a></p>
+  </div>
+</section>
+
+<!-- 6. 이달의 혜택 -->
+<section id="benefits">
+  <div class="wrap">
+    <span class="tag">06 이달의 혜택</span><span class="ref">참고: 웰킨 스페셜 쿠폰</span>
+    <h2>이달의 혜택</h2>
+    <p class="lead">혜택 내용·가격·기간은 실제 이벤트로 채워 주세요.</p>
+    <div class="grid g3">
+      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 1]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="#benefits" class="btn">쿠폰 받기</a></div>
+      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 2]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="#benefits" class="btn">쿠폰 받기</a></div>
+      <div class="card"><div class="box" style="height:140px">혜택 이미지</div><h3>[혜택 3]</h3><p>[설명 한 줄]</p><p class="price"><s>[정가]원</s><b>[혜택가]원</b></p><a href="#benefits" class="btn">쿠폰 받기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 프랜차이즈 -->
+<section id="franchise">
+  <div class="wrap">
+    <span class="tag">07 프랜차이즈 ⭐</span><span class="ref">참고: 웰킨 프랜차이즈 경쟁력 / WT메소드 창업안내</span>
+    <h2>[브랜드명] 프랜차이즈의 경쟁력</h2>
+    <p class="lead">체계적인 본사 시스템으로 개설부터 운영까지 함께해요. 지원 내용은 실제 조건으로 바꿔 주세요.</p>
+    <div class="grid g4">
+      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 1] 교육·아카데미</h3><p>[설명]</p></div>
+      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 2] 제품 공급</h3><p>[설명]</p></div>
+      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 3] 마케팅</h3><p>[설명]</p></div>
+      <div class="card"><div class="box" style="height:120px">아이콘</div><h3>[지원 4] 운영 관리</h3><p>[설명]</p></div>
+    </div>
+    <h3 style="margin-top:48px">개설 절차</h3>
+    <div class="grid g4" style="grid-template-columns:repeat(6,1fr); gap:12px">
+      <div class="card"><p class="kw">STEP 1</p>가맹 문의</div>
+      <div class="card"><p class="kw">STEP 2</p>상담·미팅</div>
+      <div class="card"><p class="kw">STEP 3</p>상권 분석</div>
+      <div class="card"><p class="kw">STEP 4</p>가맹 계약</div>
+      <div class="card"><p class="kw">STEP 5</p>교육·인테리어</div>
+      <div class="card"><p class="kw">STEP 6</p>오픈</div>
+    </div>
+    <div class="btns more">
+      <a href="#inquiry" class="btn primary">가맹 개설 문의</a>
+      <a href="#franchise" class="btn">개설 비용 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 수상·인증·특허 -->
+<section id="awards">
+  <div class="wrap">
+    <span class="tag">08 수상·인증·특허</span><span class="ref">참고: 웰킨 브랜드 대상·특허</span>
+    <h2>믿을 수 있는 이유</h2>
+    <p class="lead">실제 수상·인증·특허 내역만 넣어 주세요.</p>
+    <div class="grid g4">
+      <div class="box" style="height:160px">수상 이미지 / 이름</div>
+      <div class="box" style="height:160px">인증 이미지 / 이름</div>
+      <div class="box" style="height:160px">특허 이미지 / 이름</div>
+      <div class="box" style="height:160px">특허 이미지 / 이름</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. 성공사례·후기 -->
+<section id="reviews">
+  <div class="wrap">
+    <span class="tag">09 성공사례·후기</span><span class="ref">참고: 웰킨 Story &amp; Review</span>
+    <h2>[00]만 명이 경험한 변화</h2>
+    <p class="lead">실제 고객·가맹점의 동의를 받은 후기와 사진만 넣어 주세요.</p>
+    <div class="grid g3">
+      <div class="card"><div class="grid g2" style="gap:8px"><div class="box" style="height:120px">관리 전</div><div class="box" style="height:120px">관리 후</div></div><h3>[고객 후기]</h3><p>[프로그램] · [기간]</p></div>
+      <div class="card"><div class="box" style="height:120px">매장 사진</div><h3>[가맹점 성공사례]</h3><p>[지역] · [운영 기간]</p></div>
+      <div class="card"><div class="box" style="height:120px">제품 사진</div><h3>[제품 후기]</h3><p>[제품명] · [사용 기간]</p></div>
+    </div>
+    <p class="more"><a href="#reviews" class="btn">성공사례 더 보기</a></p>
+  </div>
+</section>
+
+<!-- 10. 채널 -->
+<section id="channel">
+  <div class="wrap">
+    <span class="tag">10 채널</span><span class="ref">참고: WT메소드 유튜브·인스타그램</span>
+    <h2>[브랜드명]의 두피 이야기</h2>
+    <p class="lead">유튜브 영상과 인스타그램 게시물을 보여 주는 자리예요.</p>
+    <div class="grid g2">
+      <div><div class="box" style="height:280px">유튜브 영상</div><p class="more"><a href="#channel" class="btn">유튜브 구독</a></p></div>
+      <div>
+        <div class="grid g3" style="gap:8px">
+          <div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div>
+          <div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div><div class="box" style="height:136px">게시물</div>
+        </div>
+        <p class="more"><a href="#channel" class="btn">인스타그램 팔로우</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. 가맹 개설 문의 -->
+<section id="inquiry">
+  <div class="wrap grid g2">
+    <div>
+      <span class="tag">11 가맹 개설 문의 ⭐</span><span class="ref">참고: WT메소드 예약 문의 폼 구조</span>
+      <h2>가맹 개설 문의</h2>
+      <p class="lead">남겨 주시면 담당자가 연락드려요.</p>
+      <p>본사 대표번호 [000-0000-0000]<br>상담 시간 [평일 00:00~00:00]</p>
+      <div class="box" style="height:200px">본사 / 매장 사진</div>
+    </div>
+    <!-- 뼈대: 실제로 전송되지 않음. 전송 방식은 추후 결정 -->
+    <form onsubmit="return false" aria-label="가맹 개설 문의">
+      <div class="row"><label for="f-name">이름 *</label><input id="f-name" type="text"></div>
+      <div class="row"><label for="f-tel">연락처 *</label><input id="f-tel" type="tel"></div>
+      <div class="row"><label for="f-area">희망 지역 *</label>
+        <select id="f-area"><option>지역 선택</option><option>서울</option><option>경기</option><option>인천</option><option>강원</option><option>충청</option><option>전라</option><option>경상</option><option>제주</option></select></div>
+      <div class="row"><label for="f-type">문의 유형</label>
+        <select id="f-type"><option>신규 개설</option><option>업종 전환</option><option>병원·의원 제휴</option><option>기타</option></select></div>
+      <div class="row"><label for="f-budget">창업 예산</label>
+        <select id="f-budget"><option>선택</option><option>[구간 1]</option><option>[구간 2]</option><option>[구간 3]</option></select></div>
+      <div class="row" style="align-items:start"><label for="f-msg">문의 내용</label><textarea id="f-msg"></textarea></div>
+      <label class="agree"><input type="checkbox"> 개인정보 수집 및 이용에 동의합니다 (필수) <a href="#">전체 보기</a></label>
+      <button type="submit" class="btn primary" style="width:100%; justify-content:center">문의 보내기</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="box logo" style="margin-bottom:16px">로고</div>
+    <div class="links">
+      <a href="#">회사 소개</a>
+      <a href="#">이용약관</a>
+      <a href="#"><b>개인정보처리방침</b></a>
+      <a href="#">고객의 소리</a>
+      <a href="#">제휴·광고 문의</a>
+      <a href="#inquiry">가맹 문의</a>
+    </div>
+    <p>[상호] | 대표 [이름] | 사업자등록번호 [000-00-00000] | 통신판매업 신고번호 [제0000-지역-0000호]<br>
+    주소 [주소] | 전화 [000-0000-0000] | 개인정보보호 책임자 [이름]</p>
+    <p>© [연도] [브랜드명]. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="quick" aria-label="빠른 메뉴">
+  <a href="#inquiry" class="primary">가맹 문의</a>
+  <a href="#products">샴푸 구매</a>
+  <a href="#benefits">쿠폰</a>
+  <a href="#concerns">1분 두피진단</a>
+  <a href="#">카카오 상담</a>
+  <a href="#hero">맨 위로</a>
+</div>
+
+</body>
+</html>
