@@ -73,6 +73,30 @@ nav .goal-item>a{color:var(--goal);font-weight:800}
 .c-brand>b{background:#7a7d7a}.c-prog>b{background:var(--prog)}.c-sup>b{background:var(--sup)}.c-goal>b{background:var(--goal)}.c-con>b{background:var(--con)}.c-cs>b{background:#555}
 .c-goal{outline:3px solid var(--goal);outline-offset:2px}
 
+
+/* 4분할 랜딩 */
+.quad{display:flex;height:calc(100vh - 96px);min-height:520px;max-height:860px;border-bottom:0;padding:0}
+.q{position:relative;flex:1;overflow:hidden;transition:flex .5s ease;color:#fff;border-right:1px solid rgba(255,255,255,.25)}
+.q:last-child{border-right:0}
+.q:hover,.q:focus-visible{flex:1.7}
+.qbg{position:absolute;inset:0;border-radius:0;align-items:start;padding-top:28%}
+.q::after{content:"";position:absolute;inset:0;opacity:.82;transition:opacity .4s}
+.q:hover::after{opacity:.68}
+.q-prog::after{background:linear-gradient(to top,var(--prog) 35%,rgba(107,79,138,.35))}
+.q-sup::after{background:linear-gradient(to top,var(--sup) 35%,rgba(176,117,60,.35))}
+.q-goal::after{background:linear-gradient(to top,var(--goal) 35%,rgba(47,107,90,.35))}
+.q-con::after{background:linear-gradient(to top,var(--con) 35%,rgba(61,90,128,.35))}
+.qtxt{position:absolute;left:0;right:0;bottom:0;padding:36px 32px;z-index:1}
+.qtxt small{font-weight:800;font-size:13px;opacity:.85}
+.qtxt h2{color:#fff;margin:6px 0 4px;font-size:clamp(24px,2.6vw,36px)}
+.qtxt p{opacity:.9}
+.qtxt .go{display:inline-block;margin-top:18px;font-weight:800;border-bottom:2px solid #fff;padding-bottom:2px}
+.q-goal .qtxt h2::after{content:"★";margin-left:8px;font-size:.6em;vertical-align:middle}
+.quad-bar{background:#1d1f1e;color:#fff;padding:16px 0}
+@media(max-width:900px){.quad{flex-wrap:wrap;height:auto;max-height:none;min-height:0}.q{flex:1 1 50%;height:46vh;min-height:280px;border-bottom:1px solid rgba(255,255,255,.25)}.q:hover{flex:1 1 50%}.qtxt{padding:22px 18px}}
+@media(max-width:420px){.q{height:38vh;min-height:230px}.qtxt p{font-size:13px}.qtxt .go{margin-top:10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.q,.q::after{transition:none}}
+
 .zone{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-bottom:16px}
 .zone::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
 .z-prog{color:var(--prog)}.z-sup{color:var(--sup)}.z-goal{color:var(--goal)}.z-con{color:var(--con)}.z-com{color:var(--sub)}
@@ -141,7 +165,7 @@ footer b{color:#fff}
 </head>
 <body>
 
-<div class="wfbar">홈페이지 뼈대 v0.2 · 회색 박스 = 사진/영상 자리 · 노란 메모 = 기획 메모(최종본에서 삭제)</div>
+<div class="wfbar">홈페이지 뼈대 v0.3 · 회색 박스 = 사진/영상 자리 · 노란 메모 = 기획 메모(최종본에서 삭제)</div>
 
 <header>
   <div class="wrap">
@@ -164,44 +188,27 @@ footer b{color:#fff}
 
 <main id="top">
 
-<!-- 메뉴 구조도 -->
-<section class="sitemap">
-  <div class="wrap">
-    <div class="zone z-com">메뉴 구조도 (사이트맵)</div>
-    <h2>홈페이지 전체 구성</h2>
-    <p class="lead">메뉴 6개. 핵심 목표는 <b style="color:var(--goal)">가맹점 모집</b>이고, 나머지 메뉴는 모두 가맹 상담으로 이어지게 배치합니다.</p>
-    <div class="tree">
-      <div class="col c-brand"><b>브랜드</b><ul><li>브랜드 소개</li><li>대표·의료 자문진</li><li>연구·인증</li></ul></div>
-      <div class="col c-prog"><b>두피관리 프로그램</b><ul><li>프로그램 소개</li><li class="key">소모품</li><li class="key">상품</li><li class="key">매뉴얼</li></ul></div>
-      <div class="col c-sup"><b>제품 공급</b><ul><li class="key">소모품 납품</li><li class="key">샴푸 공급</li></ul></div>
-      <div class="col c-goal"><b>가맹점 모집 ★목표</b><ul><li>가맹 혜택</li><li>본사 지원</li><li>가맹 절차·비용</li><li>가맹점 사례</li></ul></div>
-      <div class="col c-con"><b>컨설팅</b><ul><li>개원 컨설팅</li><li>운영 컨설팅</li><li>마케팅 컨설팅</li></ul></div>
-      <div class="col c-cs"><b>고객센터</b><ul><li>FAQ</li><li>문의 (가맹·납품·컨설팅)</li></ul></div>
-    </div>
-    <div class="note"><b>기획 메모</b> 이 구조도는 검토용이라 실제 사이트에는 들어가지 않습니다. 아래부터가 실제 홈페이지 화면 순서입니다.</div>
-  </div>
+<!-- 랜딩: 4분할 -->
+<section class="quad" aria-label="메인 4분할">
+  <a class="q q-prog" href="#program">
+    <div class="ph qbg"><span>사진: 두피 진단·관리 장면</span></div>
+    <div class="qtxt"><small>01</small><h2>두피관리 프로그램</h2><p>소모품 · 상품 · 매뉴얼</p><span class="go">자세히 보기 →</span></div>
+  </a>
+  <a class="q q-sup" href="#supply">
+    <div class="ph qbg"><span>사진: 소모품·샴푸 제품</span></div>
+    <div class="qtxt"><small>02</small><h2>제품 공급</h2><p>소모품 납품 · 샴푸 공급</p><span class="go">자세히 보기 →</span></div>
+  </a>
+  <a class="q q-goal" href="#franchise">
+    <div class="ph qbg"><span>사진: 가맹점 관리실</span></div>
+    <div class="qtxt"><small>03 · 핵심 목표</small><h2>가맹점 모집</h2><p>혜택 · 지원 · 절차 · 사례</p><span class="go">가맹 안내 →</span></div>
+  </a>
+  <a class="q q-con" href="#consulting">
+    <div class="ph qbg"><span>사진: 상담·컨설팅 미팅</span></div>
+    <div class="qtxt"><small>04</small><h2>컨설팅</h2><p>개원 · 운영 · 마케팅</p><span class="go">자세히 보기 →</span></div>
+  </a>
 </section>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <p class="eyebrow">Scalp Care Franchise</p>
-        <h1>두피관리 프로그램부터<br>제품 공급, 가맹까지 한 번에</h1>
-        <p class="lead mt-s">[메인 카피 자리] 검증된 두피관리 프로그램과 소모품·샴푸 공급, 운영 컨설팅을 하나의 본사가 책임집니다.</p>
-        <div class="row mt-s" style="margin-top:24px"><a class="btn goal" href="#franchise">가맹점 모집 안내</a><a class="btn" href="#contact">상담 신청</a></div>
-      </div>
-      <div class="ph" style="aspect-ratio:4/3"><span>메인 비주얼<br>(관리실·시술 장면 영상)</span></div>
-    </div>
-    <div class="doors">
-      <a class="door d-goal" href="#franchise"><small>가맹점 모집</small><h3>내 병원·샵에 두피클리닉 열기</h3><p class="sm">가맹 혜택과 비용 안내</p><span class="go">자세히 →</span></a>
-      <a class="door d-prog" href="#program"><small>두피관리 프로그램</small><h3>소모품 · 상품 · 매뉴얼</h3><p class="sm">관리 프로그램 구성</p><span class="go">자세히 →</span></a>
-      <a class="door d-sup" href="#supply"><small>제품 공급</small><h3>소모품 납품 · 샴푸 공급</h3><p class="sm">비가맹 업체도 거래 가능</p><span class="go">자세히 →</span></a>
-      <a class="door d-con" href="#consulting"><small>컨설팅</small><h3>개원 · 운영 · 마케팅</h3><p class="sm">맞춤 컨설팅</p><span class="go">자세히 →</span></a>
-    </div>
-  </div>
-</section>
+<div class="quad-bar"><div class="wrap row" style="justify-content:space-between"><b>[메인 카피 한 줄] 두피관리 프로그램부터 제품 공급, 가맹까지 한 번에</b><a class="btn goal" href="#contact">가맹 상담 신청</a></div></div>
+<div class="wrap"><div class="note" style="margin:16px auto 0"><b>기획 메모</b> 첫 화면을 4분할로 나눴어요. PC에서는 마우스를 올린 칸이 넓어지고, 휴대폰에서는 2×2 칸으로 바뀝니다. 각 칸의 회색 박스는 사진이나 짧은 영상 자리입니다.</div></div>
 
 <!-- 브랜드 -->
 <section id="brand">
@@ -441,6 +448,24 @@ footer b{color:#fff}
       </div>
     </div>
     <div class="note"><b>기획 메모</b> 문의 유형별로 담당자에게 따로 알림이 가게 하면 좋아요(이메일 / 구글시트 / 카톡 알림 중 선택).</div>
+  </div>
+</section>
+
+<!-- 메뉴 구조도 (검토용) -->
+<section class="sitemap">
+  <div class="wrap">
+    <div class="zone z-com">메뉴 구조도 (사이트맵)</div>
+    <h2>홈페이지 전체 구성</h2>
+    <p class="lead">메뉴 6개. 핵심 목표는 <b style="color:var(--goal)">가맹점 모집</b>이고, 나머지 메뉴는 모두 가맹 상담으로 이어지게 배치합니다.</p>
+    <div class="tree">
+      <div class="col c-brand"><b>브랜드</b><ul><li>브랜드 소개</li><li>대표·의료 자문진</li><li>연구·인증</li></ul></div>
+      <div class="col c-prog"><b>두피관리 프로그램</b><ul><li>프로그램 소개</li><li class="key">소모품</li><li class="key">상품</li><li class="key">매뉴얼</li></ul></div>
+      <div class="col c-sup"><b>제품 공급</b><ul><li class="key">소모품 납품</li><li class="key">샴푸 공급</li></ul></div>
+      <div class="col c-goal"><b>가맹점 모집 ★목표</b><ul><li>가맹 혜택</li><li>본사 지원</li><li>가맹 절차·비용</li><li>가맹점 사례</li></ul></div>
+      <div class="col c-con"><b>컨설팅</b><ul><li>개원 컨설팅</li><li>운영 컨설팅</li><li>마케팅 컨설팅</li></ul></div>
+      <div class="col c-cs"><b>고객센터</b><ul><li>FAQ</li><li>문의 (가맹·납품·컨설팅)</li></ul></div>
+    </div>
+    <div class="note"><b>기획 메모</b> 이 구조도는 검토용이라 실제 사이트에는 들어가지 않습니다. 아래부터가 실제 홈페이지 화면 순서입니다.</div>
   </div>
 </section>
 
