@@ -97,20 +97,29 @@
   .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .anchors a { border: 1px solid #999; padding: 6px 14px; text-decoration: none; font-size: 14px; background: #fff; }
   .ref { display: none; }
+  /* 위 메뉴와 아래 전체 메뉴 열 맞춤 */
+  header .bar { display: grid; grid-template-columns: 120px 1fr 200px; gap: 24px; }
+  header .logo { width: 120px; }
+  header .actions .btn { padding: 10px 14px; font-size: 14px; white-space: nowrap; }
+  header .actions { margin-left: 0; justify-content: flex-end; }
+  nav > ul { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  nav > ul a { white-space: nowrap; }
+  .mega .cols { grid-template-columns: repeat(7, 1fr) !important; gap: 12px; padding-left: calc(24px + 120px + 24px); padding-right: calc(24px + 200px + 24px); }
+  .mega li, .mega strong { white-space: nowrap; }
 </style>
 </head>
 <body>
 <header id="top">
   <div class="wrap bar">
     <a href="index.html" class="box logo" aria-label="홈으로">로고</a>
-    <nav aria-label="주 메뉴"><ul><li><a href="brand.html" aria-current="page">브랜드</a></li><li><a href="program.html">케어 프로그램</a></li><li><a href="products.html">제품</a></li><li><a href="franchise.html">프랜차이즈</a></li><li><a href="reviews.html">성공사례</a></li><li><a href="community.html">커뮤니티</a></li></ul></nav>
+    <nav aria-label="주 메뉴"><ul><li><a href="brand.html" aria-current="page">브랜드</a></li><li><a href="program.html">케어 프로그램</a></li><li><a href="products.html">제품</a></li><li><a href="franchise.html">프랜차이즈</a></li><li><a href="reviews.html">성공사례</a></li><li><a href="community.html">커뮤니티</a></li><li><a href="locations.html">지점 찾기</a></li></ul></nav>
     <div class="actions">
       <a href="products.html" class="btn">샴푸 구매</a>
       <a href="franchise.html#inquiry" class="btn primary">가맹 문의</a>
     </div>
   </div>
   <div class="mega" aria-label="전체 메뉴(뼈대에서는 펼친 상태)">
-    <div class="wrap cols" style="grid-template-columns:repeat(7,1fr)"><div><strong><a href="brand.html">브랜드</a></strong><ul><li><a href="brand.html#story">브랜드 스토리</a></li><li><a href="brand.html#research">두피 연구</a></li><li><a href="brand.html#patents">특허·인증</a></li><li><a href="brand.html#awards">수상</a></li><li><a href="brand.html#interior">내부 전경</a></li></ul></div><div><strong><a href="program.html">케어 프로그램</a></strong><ul><li><a href="program.html#diagnosis">두피 진단</a></li><li><a href="program.html#scaling">두피 스케일링</a></li><li><a href="program.html#sensitive">민감성 두피</a></li><li><a href="program.html#oily">지성·지루성 두피</a></li><li><a href="program.html#hairloss">탈모 케어</a></li><li><a href="program.html#grey">새치·흰머리</a></li><li><a href="program.html#hair">모발 케어</a></li></ul></div><div><strong><a href="products.html">제품</a></strong><ul><li><a href="products.html#shampoo">탈모 샴푸</a></li><li><a href="products.html#ampoule">두피 앰플·토닉</a></li><li><a href="products.html#by-concern">증상별 추천</a></li><li><a href="products.html#buy-online">온라인 구매</a></li></ul></div><div><strong><a href="franchise.html">프랜차이즈</a></strong><ul><li><a href="franchise.html#why">왜 [브랜드명]인가</a></li><li><a href="franchise.html#support">본사 지원</a></li><li><a href="franchise.html#process">개설 절차</a></li><li><a href="franchise.html#cost">개설 비용</a></li><li><a href="franchise.html#faq">가맹 FAQ</a></li><li><a href="franchise.html#inquiry">가맹 문의</a></li></ul></div><div><strong><a href="reviews.html">성공사례</a></strong><ul><li><a href="reviews.html#customer">고객 후기</a></li><li><a href="reviews.html#franchisee">가맹점 성공사례</a></li><li><a href="reviews.html#product">제품 후기</a></li></ul></div><div><strong><a href="community.html">커뮤니티</a></strong><ul><li><a href="community.html#notice">공지사항</a></li><li><a href="community.html#news">브랜드 뉴스</a></li><li><a href="community.html#events">이벤트·혜택</a></li><li><a href="community.html#video">영상</a></li><li><a href="community.html#faq">FAQ</a></li></ul></div><div><strong><a href="locations.html">지점 찾기</a></strong><ul><li><a href="locations.html#search">지역별 지점</a></li><li><a href="locations.html#list">지점 목록</a></li></ul></div></div>
+    <div class="wrap cols"><div><strong><a href="brand.html">브랜드</a></strong><ul><li><a href="brand.html#story">브랜드 스토리</a></li><li><a href="brand.html#research">두피 연구</a></li><li><a href="brand.html#patents">특허·인증</a></li><li><a href="brand.html#awards">수상</a></li><li><a href="brand.html#interior">내부 전경</a></li></ul></div><div><strong><a href="program.html">케어 프로그램</a></strong><ul><li><a href="program.html#diagnosis">두피 진단</a></li><li><a href="program.html#scaling">두피 스케일링</a></li><li><a href="program.html#sensitive">민감성 두피</a></li><li><a href="program.html#oily">지성·지루성 두피</a></li><li><a href="program.html#hairloss">탈모 케어</a></li><li><a href="program.html#grey">새치·흰머리</a></li><li><a href="program.html#hair">모발 케어</a></li></ul></div><div><strong><a href="products.html">제품</a></strong><ul><li><a href="products.html#shampoo">탈모 샴푸</a></li><li><a href="products.html#ampoule">두피 앰플·토닉</a></li><li><a href="products.html#by-concern">증상별 추천</a></li><li><a href="products.html#buy-online">온라인 구매</a></li></ul></div><div><strong><a href="franchise.html">프랜차이즈</a></strong><ul><li><a href="franchise.html#why">왜 [브랜드명]인가</a></li><li><a href="franchise.html#support">본사 지원</a></li><li><a href="franchise.html#process">개설 절차</a></li><li><a href="franchise.html#cost">개설 비용</a></li><li><a href="franchise.html#faq">가맹 FAQ</a></li><li><a href="franchise.html#inquiry">가맹 문의</a></li></ul></div><div><strong><a href="reviews.html">성공사례</a></strong><ul><li><a href="reviews.html#customer">고객 후기</a></li><li><a href="reviews.html#franchisee">가맹점 성공사례</a></li><li><a href="reviews.html#product">제품 후기</a></li></ul></div><div><strong><a href="community.html">커뮤니티</a></strong><ul><li><a href="community.html#notice">공지사항</a></li><li><a href="community.html#news">브랜드 뉴스</a></li><li><a href="community.html#events">이벤트·혜택</a></li><li><a href="community.html#video">영상</a></li><li><a href="community.html#faq">FAQ</a></li></ul></div><div><strong><a href="locations.html">지점 찾기</a></strong><ul><li><a href="locations.html#search">지역별 지점</a></li><li><a href="locations.html#list">지점 목록</a></li></ul></div></div>
   </div>
 </header>
 <main>
