@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관·정책 | [브랜드명] — 뼈대</title>
+<style>
+  /* 2단계 뼈대: 색·글꼴·이미지·움직임 없음. 회색 상자와 문구만. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; color: #222; background: #fff; line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .tag { display: inline-block; font-size: 12px; color: #666; border: 1px dashed #999; padding: 2px 8px; margin-bottom: 12px; }
+  .ref { font-size: 12px; color: #999; margin-left: 6px; }
+  .box { background: #e5e5e5; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; color: #888; font-size: 13px; text-align: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid #333; text-decoration: none; background: #fff; font-size: 15px; }
+  .btn.primary { background: #333; color: #fff; }
+  section { padding: 72px 0; border-bottom: 1px solid #ddd; }
+  h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  h3 { font-size: 18px; margin: 12px 0 4px; }
+  .lead { color: #555; margin: 0 0 32px; }
+  .grid { display: grid; gap: 24px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid #ccc; padding: 16px; }
+  .card p { margin: 0 0 12px; color: #555; font-size: 14px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .more { margin-top: 24px; }
+
+  /* 헤더 + 전체 메뉴 */
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ccc; z-index: 10; }
+  header .bar { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .logo { width: 128px; height: 34px; flex: none; }
+  nav > ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-size: 15px; }
+  header .actions { margin-left: auto; display: flex; gap: 8px; }
+  .mega { border-top: 1px dashed #ccc; padding: 16px 0 20px; background: #fafafa; }
+  .mega .cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; font-size: 13px; }
+  .mega strong { display: block; margin-bottom: 6px; }
+  .mega ul { list-style: none; margin: 0; padding: 0; color: #555; }
+  .mega li { padding: 2px 0; }
+
+  /* 히어로 슬라이드 */
+  #hero { padding: 0; }
+  .slide { position: relative; height: 600px; }
+  .slide .copy { position: absolute; left: 48px; top: 50%; transform: translateY(-50%); max-width: 560px; text-align: left; color: #222; }
+  .slide .copy .eyebrow { font-size: 13px; color: #666; }
+  .pager { position: absolute; left: 48px; bottom: 32px; display: flex; gap: 12px; align-items: center; font-size: 14px; color: #555; }
+  .pager span { border: 1px solid #999; padding: 4px 10px; }
+
+  /* 증상 해시태그 */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { border: 1px solid #999; padding: 8px 16px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* 신뢰 숫자 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+  .stat { border-top: 2px solid #333; padding-top: 12px; }
+  .stat b { display: block; font-size: 32px; }
+
+  /* 프로그램 탭 */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tabs span { border: 1px solid #999; padding: 8px 14px; font-size: 14px; }
+  .tabs span.on { background: #333; color: #fff; border-color: #333; }
+  .kw { font-size: 12px; color: #666; }
+
+  /* 가격 표기 자리 */
+  .price { font-size: 14px; }
+  .price s { color: #999; margin-right: 6px; }
+
+  /* 문의 폼 */
+  form .row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; margin-bottom: 12px; }
+  input, select, textarea { width: 100%; min-height: 44px; border: 1px solid #999; padding: 8px 12px; font: inherit; }
+  textarea { min-height: 120px; }
+  .agree { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+  .agree input { width: auto; min-height: 0; }
+
+  /* 푸터 */
+  footer { padding: 48px 0 120px; font-size: 14px; color: #555; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+
+  /* 빠른 메뉴 */
+  .quick { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; z-index: 20; }
+  .quick a { background: #fff; border: 1px solid #333; padding: 10px 12px; text-decoration: none; font-size: 13px; text-align: center; min-width: 92px; }
+  .quick a.primary { background: #333; color: #fff; }
+
+  /* 연결 확인용 */
+  .pending { border-style: dashed !important; color: #888 !important; background: #fff !important; }
+  .pending::after { content: " · 연결 미정"; font-size: 12px; }
+  nav a[aria-current] { font-weight: 700; text-decoration: underline; }
+  .mega a { text-decoration: none; }
+  .mega a:hover { text-decoration: underline; }
+  .crumb { font-size: 13px; color: #666; margin: 0 0 8px; }
+  .page-head { padding: 56px 0; background: #f2f2f2; border-bottom: 1px solid #ddd; }
+  .page-head h1 { font-size: 36px; margin: 0 0 8px; }
+  .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .anchors a { border: 1px solid #999; padding: 6px 14px; text-decoration: none; font-size: 14px; background: #fff; }
+  .ref { display: none; }
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap bar">
+    <a href="index.html" class="box logo" aria-label="홈으로">로고</a>
+    <nav aria-label="주 메뉴"><ul><li><a href="brand.html">브랜드</a></li><li><a href="program.html">케어 프로그램</a></li><li><a href="products.html">제품</a></li><li><a href="franchise.html">프랜차이즈</a></li><li><a href="reviews.html">성공사례</a></li><li><a href="community.html">커뮤니티</a></li></ul></nav>
+    <div class="actions">
+      <a href="products.html" class="btn">샴푸 구매</a>
+      <a href="franchise.html#inquiry" class="btn primary">가맹 문의</a>
+    </div>
+  </div>
+  <div class="mega" aria-label="전체 메뉴(뼈대에서는 펼친 상태)">
+    <div class="wrap cols" style="grid-template-columns:repeat(7,1fr)"><div><strong><a href="brand.html">브랜드</a></strong><ul><li><a href="brand.html#story">브랜드 스토리</a></li><li><a href="brand.html#research">두피 연구</a></li><li><a href="brand.html#patents">특허·인증</a></li><li><a href="brand.html#awards">수상</a></li><li><a href="brand.html#interior">내부 전경</a></li></ul></div><div><strong><a href="program.html">케어 프로그램</a></strong><ul><li><a href="program.html#diagnosis">두피 진단</a></li><li><a href="program.html#scaling">두피 스케일링</a></li><li><a href="program.html#sensitive">민감성 두피</a></li><li><a href="program.html#oily">지성·지루성 두피</a></li><li><a href="program.html#hairloss">탈모 케어</a></li><li><a href="program.html#grey">새치·흰머리</a></li><li><a href="program.html#hair">모발 케어</a></li></ul></div><div><strong><a href="products.html">제품</a></strong><ul><li><a href="products.html#shampoo">탈모 샴푸</a></li><li><a href="products.html#ampoule">두피 앰플·토닉</a></li><li><a href="products.html#by-concern">증상별 추천</a></li><li><a href="products.html#buy-online">온라인 구매</a></li></ul></div><div><strong><a href="franchise.html">프랜차이즈</a></strong><ul><li><a href="franchise.html#why">왜 [브랜드명]인가</a></li><li><a href="franchise.html#support">본사 지원</a></li><li><a href="franchise.html#process">개설 절차</a></li><li><a href="franchise.html#cost">개설 비용</a></li><li><a href="franchise.html#faq">가맹 FAQ</a></li><li><a href="franchise.html#inquiry">가맹 문의</a></li></ul></div><div><strong><a href="reviews.html">성공사례</a></strong><ul><li><a href="reviews.html#customer">고객 후기</a></li><li><a href="reviews.html#franchisee">가맹점 성공사례</a></li><li><a href="reviews.html#product">제품 후기</a></li></ul></div><div><strong><a href="community.html">커뮤니티</a></strong><ul><li><a href="community.html#notice">공지사항</a></li><li><a href="community.html#news">브랜드 뉴스</a></li><li><a href="community.html#events">이벤트·혜택</a></li><li><a href="community.html#video">영상</a></li><li><a href="community.html#faq">FAQ</a></li></ul></div><div><strong><a href="locations.html">지점 찾기</a></strong><ul><li><a href="locations.html#search">지역별 지점</a></li><li><a href="locations.html#list">지점 목록</a></li></ul></div></div>
+  </div>
+</header>
+<main>
+<div class="page-head"><div class="wrap">
+  <p class="crumb"><a href="index.html">홈</a> &gt; 약관·정책</p>
+  <h1>약관·정책</h1><p class="lead" style="margin:0"></p>
+  <div class="anchors"><a href="#terms">이용약관</a><a href="#privacy">개인정보처리방침</a></div>
+</div></div><section id="terms"><div class="wrap">
+  <span class="tag">01 이용약관</span>
+  <h2>이용약관</h2><p class="lead">실제 약관 문서를 넣어 주세요.</p>
+  <div class="box" style="height:240px">약관 본문</div>
+</div></section><section id="privacy"><div class="wrap">
+  <span class="tag">02 개인정보처리방침</span>
+  <h2>개인정보처리방침</h2><p class="lead">실제 방침 문서를 넣어 주세요.</p>
+  <div class="box" style="height:240px">개인정보처리방침 본문</div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="box logo" style="margin-bottom:16px">로고</div>
+    <div class="links">
+      <a href="brand.html#story">회사 소개</a>
+      <a href="policy.html#terms">이용약관</a>
+      <a href="policy.html#privacy"><b>개인정보처리방침</b></a>
+      <a href="locations.html">지점 찾기</a>
+      <a href="#" class="pending">고객의 소리</a>
+      <a href="#" class="pending">제휴·광고 문의</a>
+      <a href="franchise.html#inquiry">가맹 문의</a>
+    </div>
+    <p>[상호] | 대표 [이름] | 사업자등록번호 [000-00-00000] | 통신판매업 신고번호 [제0000-지역-0000호]<br>
+    주소 [주소] | 전화 [000-0000-0000] | 개인정보보호 책임자 [이름]</p>
+    <p>© [연도] [브랜드명]. All rights reserved.</p>
+  </div>
+</footer>
+<div class="quick" aria-label="빠른 메뉴">
+  <a href="franchise.html#inquiry" class="primary">가맹 문의</a>
+  <a href="products.html">샴푸 구매</a>
+  <a href="community.html#events">쿠폰</a>
+  <a href="program.html#diagnosis">1분 두피진단</a>
+  <a href="#" class="pending">카카오 상담</a>
+  <a href="#top">맨 위로</a>
+</div>
+</body>
+</html>
