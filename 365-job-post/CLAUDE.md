@@ -1,12 +1,12 @@
 # 365 서울대한정형외과(개원예정) 채용공고 이미지
 
-850×3500px 채용공고 이미지. 현재 최신본은 시안13이다. 시안9는 시안8(`reference/sian8.png`)을 이어받아 HTML로 다시 만든 것이고, 시안10은 시안9에 주소·개원 시기·문의전화를 넣은 것이고, 시안11은 메인비주얼 맨 위 병원명 글자를 크게 키운 흰색 로고로 바꾸고 워터마크를 없앤 것이고, 시안12는 병원 소개 섹션을 메인비주얼에 합쳐 흰 배경으로 바꾼 것이고, 시안13은 메인비주얼을 레퍼런스 카드(`reference/hero_ref_card.png`) 구성으로 바꾼 것이다.
+850×3500px 채용공고 이미지. 현재 최신본은 시안14이다. 시안9는 시안8(`reference/sian8.png`)을 이어받아 HTML로 다시 만든 것이고, 시안10은 시안9에 주소·개원 시기·문의전화를 넣은 것이고, 시안11은 메인비주얼 맨 위 병원명 글자를 크게 키운 흰색 로고로 바꾸고 워터마크를 없앤 것이고, 시안12는 병원 소개 섹션을 메인비주얼에 합쳐 흰 배경으로 바꾼 것이고, 시안13은 메인비주얼을 레퍼런스 카드(`reference/hero_ref_card.png`) 구성으로 바꾼 것이고, 시안14는 전형절차 칸에 프로스티드 글래스 아이콘을 넣은 것이다(전형절차 324→364px, 푸터 300→260px).
 
 ## 작업 방법
 - 문구와 디자인은 모두 `build.py`에 있다. 수정 후 `python build.py`를 실행하면 `output/`에 PNG·PDF·AI가 각각 2종(섹션명표시, 섹션명없음)씩 나온다. PNG는 화면용 RGB, PDF·AI는 인쇄용 CMYK이고 글자가 모두 외곽선(패스)이다.
 - 최초 1회 준비: `pip install playwright`, `playwright install chromium` (Claude 클라우드 환경에는 Chromium이 이미 있으므로 `pip install playwright==1.63.0`만 한다), 고스트스크립트 설치(`apt-get install ghostscript`, CMYK 변환·외곽선용)
 - `preview.html`은 자동 생성 파일이므로 직접 수정하지 않는다.
-- 새 시안을 만들 때는 `build.py` 안의 파일명 `시안13`을 다음 번호로 올린다.
+- 새 시안을 만들 때는 `build.py` 안의 파일명 `시안14`를 다음 번호로 올린다.
 - 섹션 높이의 합은 반드시 3500이어야 한다. 수정 후 이미지를 열어 잘림과 겹침을 확인한다.
 
 ## 디자인 규칙
@@ -40,7 +40,7 @@
   - `stethoscope_a.png`, `stethoscope_b.png`: 청진기, 2048×2048 (레퍼런스 `reference/frosted_glass_ref.png`, `reference/glass_card_ref.png`)
   - `building_a.png`, `building_b.png`: 유리블록 외관 건물, 16:9 2720×1530 (레퍼런스 `reference/building_ref_glassblock.png`). `building_a_sign.png`는 A의 빈 간판 자리에 벡터 심볼과 '365 서울대한정형외과'를 얹은 것이다.
   - 실제 병원 건물이 아니므로 공고에 쓰면 '이미지는 실제와 다를 수 있습니다' 같은 문구를 넣는 것이 좋다.
-- `assets/icons/`는 전형절차 아이콘(01_서류심사, 02_면접, 03_최종합격)이다. `tools/make_icons.py`로 SVG를 그려 투명 배경 PNG(1200×1200)로 저장한다. 프로스티드 글래스 느낌을 낸 것이며 아직 시안에 넣지 않았다. 사람인 등 다른 사이트의 아이콘을 베끼지 않고 흔한 기호(문서+돋보기, 말풍선, 메달+체크)로 만들었다.
+- `assets/icons/`는 전형절차 아이콘(01_서류심사, 02_면접, 03_최종합격)이다. `tools/make_icons.py`로 SVG를 그려 투명 배경 PNG(1200×1200)로 저장한다. 프로스티드 글래스 느낌을 낸 것이며 시안14부터 전형절차 칸에 84px로 들어간다. 사람인 등 다른 사이트의 아이콘을 베끼지 않고 흔한 기호(문서+돋보기, 말풍선, 메달+체크)로 만들었다.
 - `assets/gen/building_c.png`는 모퉁이 각도·나무·차량을 넣어 다시 만든 건물이다(위층 창이 여전히 많아 보여 다시 만들 예정). 각도 레퍼런스는 `reference/building_angle_ref.png`.
 - `assets/bg.png`, `logo1.png`, `logo2.png`는 시안8에서 추출한 것이다. 지금은 셋 다 이미지에 직접 쓰지 않는다(logo2.png는 벡터 로고를 만든 원본).
 - `assets/logo_white.svg`는 흰색 벡터 로고이고, 메인비주얼 원과 푸터에서는 `build.py`가 색을 남색으로 바꿔 쓴다. 이 파일은 `tools/make_logo_svg.py`로 만들었다. 심볼은 `sym.txt`를 바로 세워 맞췄고, 365·한글 병원명은 `logo2.png`를 potrace로 딴 것이며, 영문 한 줄(365 SEOUL DAEHAN ORTHOPEDIC CLINIC)은 Noto Sans KR로 다시 쓴 것이라 원본 로고와 글꼴이 조금 다르다. 원본 로고(ai/svg)를 받으면 교체한다.
