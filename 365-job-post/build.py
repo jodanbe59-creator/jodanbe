@@ -26,7 +26,7 @@ body+=sec('③','모집부문 (Position)',644,tb([('근무처','365 서울대한
 body+=sec('④','근무조건 (Conditions)',546,tb([('고용형태','정규직 (수습기간 3개월)',80),('연봉','<em>3,800 ~ 4,300만원</em> (협의)',80),('근무시간',ul('주 5일 09:00 ~ 18:00','토요일 09:00 ~ 13:00'),108),('담당업무',ul('수술 보조(세팅) 및 드레싱, 스프린트','수술 일정이 없는 시간대 외래 처치실 업무 지원'),108)]),t='근무조건')
 body+=sec('⑤','복리후생 (Benefits)',434,tb([('보험 · 연금','4대보험, 퇴직연금제도 운영',78),('휴가','연차, 경조휴가<small>※ 연(월)차는 근로기준법에 의거하여 운영</small>',108),('지원','의료비 지원(본인, 가족), 명절선물',78)]),t='복리후생')
 body+=sec('⑥','전형절차 (Process)',324,'<div class=st>'+''.join(f'<div><small>STEP {i}</small>{x}</div>' for i,x in enumerate(['서류심사','면접','최종합격'],1))+'</div><p class=nt>※ 전형 일정은 병원 사정에 따라 변경될 수 있습니다.</p>',t='전형절차')
-body+=sec('⑦','지원방법 · 문의 (Apply · Contact)',412,tb([('접수기간',ph('채용 시 마감'),80),('접수방법',ph('이력서 · 자기소개서 제출 방법 입력'),80),('문의',ph('000-0000-0000'),80)]),t='지원방법')
+body+=sec('⑦','지원방법 · 문의 (Apply · Contact)',412,tb([('접수기간',ph('채용 시 마감'),80),('접수방법',ph('이력서 · 자기소개서 제출 방법 입력'),80),('문의','02-6081-6944',80)]),t='지원방법')
 body+=sec('⑧','푸터 (Footer)',300,'<p>함께 성장할 선생님을 기다립니다</p><img src=assets/logo2.png>','foot')
 css='''*{margin:0;padding:0;box-sizing:border-box}body{width:850px;font:400 17px/28px KR;color:#222;background:#fff;word-break:keep-all}
 section{position:relative;padding:62px 50px 0;overflow:hidden}
