@@ -72,5 +72,7 @@ for name,c in L.items():
     e=c['en'];parts.append(f'<path fill="{GRAY}" transform="translate({-cx0} {-cy0})" d="{english(*e)}"/>')
     color=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n'+'\n'.join(parts)+'\n</svg>\n'
     white=color.replace(f'fill="{NAVY}"','fill="#ffffff"').replace(f'fill="{GRAY}"','fill="#ffffff" fill-opacity=".7"')
+    allwhite=re.sub(r'fill="#(?:19325f|b4292d|326cb0|b0b0b0)"','fill="#ffffff"',color)  # 전부 흰색(빨강·파랑 포함)
+    (out/f'365_logo_{name}_allwhite.svg').write_text(allwhite)
     (out/f'365_logo_{name}_color.svg').write_text(color);(out/f'365_logo_{name}_white.svg').write_text(white)
     print(name,W,H)
