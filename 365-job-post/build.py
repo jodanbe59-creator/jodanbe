@@ -19,7 +19,7 @@ hero=f'''<svg viewBox="0 0 850 520" width=850 height=520><defs>
 <feOffset in=SourceAlpha dx=-3 dy=-3.5 result=o3 /><feGaussianBlur in=o3 stdDeviation=2.5 result=b3 /><feComposite in=SourceAlpha in2=b3 operator=out result=dk /><feFlood flood-color=#0b1c40 flood-opacity=.4 /><feComposite in2=dk operator=in result=dark />
 <feMerge><feMergeNode in=shadow /><feMergeNode in=dark /><feMergeNode in=light /></feMerge></filter></defs>
 <path d="{sym}" fill=url(#f) /><path d="{sym}" fill=#fff filter=url(#e) /></svg>
-<p class=h0>365 서울대한정형외과 <span>개원예정</span></p><h1>수술실 PA (간호조무사)<br>정규직 모집</h1><p class=h3>~ 채용 시 마감</p>'''
+<div class=h0><img src=assets/logo_white.png alt="365 서울대한정형외과"><span>개원예정</span></div><h1>수술실 PA (간호조무사)<br>정규직 모집</h1><p class=h3>~ 채용 시 마감</p>'''
 body=sec('①','메인 비주얼 (Hero)',520,hero,'hero')
 body+=sec('②','병원 소개 (Intro)',320,'<img src=assets/logo1.png><p>365 서울대한정형외과에서 환자 중심의 진료를 함께 만들어 갈<br>역량 있는 수술실 PA 선생님을 모집합니다.</p>','intro')
 body+=sec('③','모집부문 (Position)',644,tb([('근무처','365 서울대한정형외과 (3월 중 개원 예정)<small>문산읍 문산리 10-61<br>※ '+ph('가까운 역 입력')+'</small>',132),('모집직종','수술실 PA (간호조무사) <em>00명</em><small>※ 정규직 채용, 수습기간 3개월</small>',108),('지원자격',ul('간호조무사 자격 소지자','관련 경력 1년 이상','대학(2, 3년제) 졸업'),132),('우대사항',ul('병원 인근 거주자','로컬(의원급) 근무 경험자'),106)]),t='모집부문')
@@ -39,7 +39,7 @@ th{width:170px;background:#f5f7f9;font-weight:700;font-size:16px}td{padding-left
 small{display:block;font-size:14px;line-height:24px;color:#777;margin-top:4px}em{font-style:normal;font-weight:700;color:#1e3a73}i{font-style:normal;color:#9aa1ab}
 ul{list-style:none}li{padding-left:14px;position:relative}li:before{content:"·";position:absolute;left:3px}
 .hero{background:linear-gradient(105deg,rgba(30,58,115,.5),rgba(30,58,115,.12) 60%,rgba(74,139,208,.12)),url(assets/bg.png);color:#fff;padding:0 50px}.hero svg{position:absolute;left:0;top:0}
-.hero p,.hero h1{position:relative}.h0{font-weight:300;font-size:30px;line-height:44px;padding-top:90px}.h0 span{font-size:16px;font-weight:500;line-height:28px;border:1px solid #ffffffb0;border-radius:3px;padding:0 10px;display:inline-block;vertical-align:4px;margin-left:8px}
+.hero p,.hero h1,.hero div{position:relative}.h0{display:flex;align-items:center;gap:6px;padding-top:56px}.h0 img{mix-blend-mode:normal;margin:0 0 0 -10px}.h0 span{font-size:16px;font-weight:500;line-height:28px;border:1px solid #ffffffb0;border-radius:3px;padding:0 10px;margin-top:6px}
 h1{font-weight:700;font-size:52px;line-height:66px;margin-top:24px;letter-spacing:-1px}.h3{font-size:22px;margin-top:32px}
 .intro,.foot{text-align:center}.intro{padding-top:70px}.intro p{margin-top:18px;color:#444;font-size:16.5px;line-height:29px}img{mix-blend-mode:multiply;display:block;margin:0 auto}
 .foot{background:linear-gradient(#f3f6fa,#e4ebf5);padding-top:74px}.foot p{font-size:22px;font-weight:500;color:#1e3a73;margin-bottom:22px}
@@ -50,9 +50,9 @@ with sync_playwright() as p:
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)')
         print(pg.evaluate('''[document.documentElement.scrollHeight,...[...document.querySelectorAll('section')].map(s=>[s.offsetHeight,Math.round(s.getBoundingClientRect().bottom-s.lastElementChild.getBoundingClientRect().bottom)])]'''))
-        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안10_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
+        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안11_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
         # 일러스트용: 벡터 PDF를 만들어 .ai로도 저장(1px=1pt, 아트보드 850×3500)
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts_tt}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)');pg.emulate_media(media='screen')
         pdf=pg.pdf(width=f'{850/72}in',height=f'{3500/72}in',scale=4/3,print_background=True,margin=dict(top='0',right='0',bottom='0',left='0'))
-        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안10_{n}';out.with_suffix('.pdf').write_bytes(pdf);out.with_suffix('.ai').write_bytes(pdf)
+        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안11_{n}';out.with_suffix('.pdf').write_bytes(pdf);out.with_suffix('.ai').write_bytes(pdf)
