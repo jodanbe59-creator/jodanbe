@@ -20,48 +20,93 @@ import re as _re
 logo_aw=_re.sub(r' width="\d+" height="\d+"','',(HERE/'output/svg/365_logo_horizontal_allwhite.svg').read_text())  # 전부 흰색 가로형 로고
 hero=f'''<div class=hl>{logo_aw}</div><div class=ht><i class=c1></i><h1>정형외과<br>신규 간호사 채용</h1><i class=c2></i></div>
 <p class=hi>3월 중 개원 예정 · 문의 02-6081-6944</p>'''
-body=sec('①','메인 비주얼 · 병원 소개 (Hero · Intro)',840,hero,'hero')
-body+=sec('②','모집부문 (Position)',644,tb([('근무처','365 서울대한정형외과 (3월 중 개원 예정)<small>문산읍 문산리 10-61<br>※ '+ph('가까운 역 입력')+'</small>',132),('모집직종','수술실 PA (간호조무사) <em>00명</em><small>※ 정규직 채용, 수습기간 3개월</small>',108),('지원자격',ul('간호조무사 자격 소지자','관련 경력 1년 이상','대학(2, 3년제) 졸업'),132),('우대사항',ul('병원 인근 거주자','로컬(의원급) 근무 경험자'),106)]),t='모집부문')
-body+=sec('③','근무조건 (Conditions)',546,tb([('고용형태','정규직 (수습기간 3개월)',80),('연봉','<em>3,800 ~ 4,300만원</em> (협의)',80),('근무시간',ul('주 5일 09:00 ~ 18:00','토요일 09:00 ~ 13:00'),108),('담당업무',ul('수술 보조(세팅) 및 드레싱, 스프린트','수술 일정이 없는 시간대 외래 처치실 업무 지원'),108)]),t='근무조건')
-body+=sec('④','복리후생 (Benefits)',434,tb([('보험 · 연금','4대보험, 퇴직연금제도 운영',78),('휴가','연차, 경조휴가<small>※ 연(월)차는 근로기준법에 의거하여 운영</small>',108),('지원','의료비 지원(본인, 가족), 명절선물',78)]),t='복리후생')
-ic=lambda n:(HERE/f'assets/icons2d/{n}.svg').read_text()  # 2D 선 아이콘(남색 선 + 연한 원)
-chev='<svg class=cv viewBox="0 0 20 32"><path d="M5 4L15 16L5 28" fill="none" stroke="#9aa1ab" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-body+=sec('⑤','전형절차 (Process)',324,'<div class=st>'+chev.join(f'<div>{ic(f"0{i}_{x}")}<b>{x}</b></div>' for i,x in enumerate(['서류심사','면접','최종합격'],1))+'</div><p class=nt>※ 전형 일정은 병원 사정에 따라 변경될 수 있습니다.</p>',t='전형절차')
-body+=sec('⑥','지원방법 · 문의 (Apply · Contact)',412,tb([('접수기간',ph('채용 시 마감'),80),('접수방법',ph('이력서 · 자기소개서 제출 방법 입력'),80),('문의','02-6081-6944',80)]),t='지원방법')
-body+=sec('⑦','푸터 (Footer)',300,'<p>함께 성장할 선생님을 기다립니다</p>'+logo_n,'foot')
-css='''*{margin:0;padding:0;box-sizing:border-box}body{width:850px;font:400 17px/28px KR;color:#222;background:#fff;word-break:keep-all}
-section{position:relative;padding:62px 50px 0;overflow:hidden}
+body=sec('①','메인 비주얼 (Hero)',840,hero,'hero')
+# ── 시안21: 메인비주얼(시안20)과 어울리게 어두운 배경 + 주황 포인트 + 주황 선 아이콘(assets/icons_dark, tools/make_icons_dark.py)
+ik=lambda n:(HERE/f'assets/icons_dark/{n}.svg').read_text()
+logo_c=_re.sub(r' width="\d+" height="\d+"','',(HERE/'output/svg/365_logo_horizontal_color.svg').read_text())  # 공식 로고(컬러)
+def hd(en,ko):return f'<h2><s></s>{ko}<span class=ey>{en}</span></h2>'
+def card(icon,t,d,cls='cd'):return f'<div class="{cls}"><span class=ic>{ik(icon)}</span><div><b>{t}</b><p>{d}</p></div></div>'
+chk=lambda *a:'<ul class=ck>'+''.join(f'<li>{x}</li>' for x in a)+'</ul>'
+# ② 병원 소개
+intro=f'''<div class=lg>{logo_c}</div>{hd('ABOUT US','병원 소개')}
+<h3>3월, 문산에서 새롭게 문을 엽니다</h3>
+<p class=ld>365 서울대한정형외과는 문산읍 문산리에 3월 중 개원을 앞둔 정형외과입니다.<br>
+개원을 준비하는 지금, 수술실의 기준과 흐름을 처음부터 함께 만들어 갈 선생님을 찾습니다.<br>
+서로의 경험을 존중하며 손발을 맞춰 가는 팀, 오래 함께 일하고 싶은 병원을 만들어 가겠습니다.</p>
+<div class=g3>{card('calendar','개원 예정','3월 중 개원')}{card('pin','병원 위치','문산읍 문산리 10-61')}{card('phone','채용 문의','02-6081-6944')}</div>'''
+body+=sec('②','병원 소개 (Intro)',520,intro,'intro')
+# ③ 모집부문
+pos=f'''{hd('POSITION','모집부문')}
+<div class=pc><div class=pt><b>수술실 PA <small>(간호조무사)</small></b><span class=tg>정규직</span><span class=tg>수습 3개월</span><span class=nm>모집인원 <i>00명</i></span></div>
+<p class=ld>정형외과 수술실에서 수술 준비부터 수술 후 처치까지, 수술 과정 전반을 함께할 선생님을 모십니다.</p>
+<div class=g2><div><h4>지원자격</h4>{chk('간호조무사 자격 소지자','관련 경력 1년 이상','대학(2, 3년제) 졸업')}</div><div><h4>우대사항</h4>{chk('병원 인근 거주자','로컬(의원급) 근무 경험자')}<p class=nt>※ 가까운 역 : <i>가까운 역 입력</i></p></div></div></div>'''
+body+=sec('③','모집부문 (Position)',400,pos)
+# ④ 담당업무
+duty=f'''{hd('ROLE','담당업무')}<p class=ld>수술 일정에 맞춰 수술실 업무를 중심으로, 일정이 없는 시간에는 외래 처치실 업무를 함께합니다.</p>
+<div class=g4>{card('tray','수술 보조 · 세팅','수술 전 기구와 물품을 준비하고 수술 중 필요한 보조를 맡습니다.','cd v')}{card('bandage','드레싱','수술 부위와 상처를 소독하고 드레싱을 담당합니다.','cd v')}{card('splint','스프린트','골절·수술 부위 고정을 위한 스프린트(부목) 처치를 돕습니다.','cd v')}{card('stetho','외래 처치실 지원','수술 일정이 없는 시간에는 외래 처치실 업무를 지원합니다.','cd v')}</div>'''
+body+=sec('④','담당업무 (Role)',370,duty)
+# ⑤ 근무조건
+cond=f'''{hd('CONDITIONS','근무조건')}
+<div class=g3>{card('contract','고용형태','정규직<br>(수습기간 3개월)')}{card('won','연봉','<em>3,800 ~ 4,300만원</em><br>(협의)')}{card('clock','근무시간','주 5일 09:00 ~ 18:00<br>토요일 09:00 ~ 13:00')}</div>
+<p class=nt>※ 토요일 근무 방식 : <i>격주 여부 등 입력</i> · 연봉은 경력에 따라 협의합니다.</p>'''
+body+=sec('⑤','근무조건 (Conditions)',270,cond)
+# ⑥ 복리후생
+ben=f'''{hd('BENEFITS','복리후생')}<div class=g3>{card('shield','4대보험','국민연금 · 건강 · 고용 · 산재보험 가입')}{card('coins','퇴직연금','퇴직연금제도 운영')}{card('umbrella','연차','근로기준법에 의거하여 운영')}{card('mail','경조휴가','경조사 시 휴가 지원')}{card('heart','의료비 지원','본인 및 가족 의료비 지원')}{card('gift','명절선물','명절 선물 지급')}</div>'''
+body+=sec('⑥','복리후생 (Benefits)',340,ben)
+# ⑦ 전형절차
+arr='<svg class=ar viewBox="0 0 20 32"><path d="M5 4L15 16L5 28" fill="none" stroke="#7a6654" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+proc=f'''{hd('PROCESS','전형절차')}<div class=st>'''+arr.join(f'<div><span class=ic>{ik(i)}</span><small>STEP {n}</small><b>{t}</b><p>{d}</p></div>' for n,(i,t,d) in enumerate([('doc','서류심사','제출 서류를 검토합니다'),('talk','면접','면접을 진행합니다'),('medal','최종합격','합격 후 입사 일정을 안내합니다')],1))+'''</div><p class=nt>※ 전형 일정은 병원 사정에 따라 변경될 수 있습니다.</p>'''
+body+=sec('⑦','전형절차 (Process)',330,proc)
+# ⑧ 지원방법
+app=f'''{hd('HOW TO APPLY','지원방법')}<div class=ap><div><span>접수기간</span><i>채용 시 마감</i></div><div><span>접수방법</span><i>이력서 · 자기소개서 제출 방법 입력</i></div><div><span>문의</span><b>02-6081-6944</b></div></div>'''
+body+=sec('⑧','지원방법 · 문의 (Apply · Contact)',300,app)
+body+=sec('⑨','푸터 (Footer)',130,'<p>함께 성장할 선생님을 기다립니다</p>'+logo_aw,'foot')
+css='''*{margin:0;padding:0;box-sizing:border-box}body{width:850px;font:400 17px/28px KR;color:#efe8e1;background:#15110e;word-break:keep-all}
+section{position:relative;padding:46px 50px 0;overflow:hidden;background:#15110e}
 .lab{position:absolute;left:8px;top:8px;z-index:5;background:#f59e0b;color:#fff;font-size:15px;line-height:29px;padding:0 10px;border-radius:4px}
 .L section:after{content:"";position:absolute;inset:0;border:2px dashed #f59e0b;z-index:4}.N .lab{display:none}
-h2{font-size:26px;line-height:36px;font-weight:500;display:flex;align-items:center;gap:13px;margin-bottom:18px;color:#1a1a1a}
+.ey{font-size:13px;line-height:18px;letter-spacing:3px;font-weight:700;color:#e9a24f;margin:6px 0 0 4px}
+h2{font-size:30px;line-height:40px;font-weight:700;display:flex;align-items:center;gap:13px;margin-bottom:14px;color:#fff}
 h2 s{width:10px;height:24px;display:flex;flex-direction:column;justify-content:space-between}h2 s:before,h2 s:after{content:"";height:10px;background:#c62a32}h2 s:after{background:#4a8bd0}
-table{width:750px;border-collapse:collapse;border-top:2px solid #333}tr{border-bottom:1px solid #dfe2e6}
-th{width:170px;background:#f5f7f9;font-weight:700;font-size:16px}td{padding-left:22px}
-small{display:block;font-size:14px;line-height:24px;color:#777;margin-top:4px}em{font-style:normal;font-weight:700;color:#1e3a73}i{font-style:normal;color:#9aa1ab}
-ul{list-style:none}li{padding-left:14px;position:relative}li:before{content:"·";position:absolute;left:3px}
-
-
+h3{font-size:24px;line-height:34px;font-weight:700;color:#fff;margin-bottom:12px}h4{font-size:17px;color:#e9a24f;margin-bottom:8px}
+.ld{font-size:16.5px;line-height:29px;color:#cbbfb3;margin-bottom:20px}
+i{font-style:normal;color:#8a7d71}em{font-style:normal;font-weight:700;color:#e9a24f;font-size:18px;white-space:nowrap}
+.nt{font-size:14px;line-height:22px;color:#9a8d80;margin-top:12px}
+.ic{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#2a2019;flex:none}.ic svg{width:40px;height:40px}
+.g2,.g3,.g4{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr;gap:30px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cd{background:#211a14;border:1px solid #3a2d22;border-radius:14px;padding:16px 14px;display:flex;align-items:center;gap:13px;text-align:left}.cd .ic{width:52px;height:52px}.cd .ic svg{width:32px;height:32px}
+.cd b{display:block;font-size:17px;line-height:25px;color:#fff}.cd p{font-size:14.5px;line-height:22px;color:#cbbfb3;margin-top:2px}
+.cd.v{display:block;padding:18px 14px;text-align:center}.cd.v .ic{margin:0 auto 10px;width:58px;height:58px}.cd.v .ic svg{width:36px;height:36px}.cd.v p{font-size:14px;line-height:22px;margin-top:4px}
+.intro{background:linear-gradient(180deg,#d5963e 0,#8a5a26 60px,#3a2817 130px,#15110e 230px);padding-top:40px}
+.lg{background:#fff;border-radius:18px;padding:22px 0;margin-bottom:30px}.lg svg{display:block;width:300px;height:86px;margin:0 auto}
+.pc{background:#211a14;border:1px solid #3a2d22;border-radius:16px;padding:22px 30px}
+.pt{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pt b{font-size:26px;line-height:36px;color:#fff;margin-right:6px}.pt b small{font-size:18px;color:#cbbfb3}
+.tg{font-size:14px;line-height:28px;padding:0 12px;border-radius:14px;border:1px solid #e9a24f;color:#e9a24f}.nm{margin-left:auto;font-size:16px;color:#cbbfb3}.nm i{font-weight:700;color:#8a7d71}
+.pc .ld{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #3a2d22}
+.ck{list-style:none}.ck li{position:relative;padding-left:24px;font-size:16px;line-height:28px;color:#efe8e1}.ck li:before{content:"";position:absolute;left:2px;top:9px;width:11px;height:6px;border:solid #e9a24f;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.st{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 10px 0}.st>div{width:200px;text-align:center}.st .ic{margin:0 auto 8px;width:66px;height:66px}.st .ic svg{width:40px;height:40px}
+.st small{display:block;font-size:12px;letter-spacing:2px;color:#e9a24f;font-weight:700}.st b{display:block;font-size:19px;color:#fff;margin-top:2px}.st p{font-size:14px;line-height:22px;color:#cbbfb3;margin-top:2px}.st .ar{width:16px;height:26px;margin-top:26px}
+.ap{border-top:2px solid #e9a24f}.ap div{display:flex;align-items:center;height:56px;border-bottom:1px solid #3a2d22;font-size:17px}.ap span{width:160px;font-weight:700;color:#fff;padding-left:12px}.ap b{font-size:24px;color:#e9a24f}
+.foot{text-align:center;background:#0d0a08;padding-top:26px}.foot p{font-size:19px;line-height:26px;font-weight:500;color:#e9a24f;margin-bottom:12px}.foot svg{display:block;width:200px;height:57px;margin:0 auto}
 .hero{background:#060403 url(assets/hero_surgeon_bg.png) 0 0/850px 840px no-repeat;color:#fff}
 .hl{position:absolute;left:50px;top:52px}.hl svg{display:block;width:250px;height:72px}
 .ht{position:absolute;left:50px;top:566px;padding:26px 40px 26px 30px}
 .hero h1{font-size:62px;line-height:78px;font-weight:700;letter-spacing:-1.2px}
 .ht i{position:absolute;width:44px;height:44px;border:0 solid #fff}.c1{left:0;top:0;border-width:3px 0 0 3px!important}.c2{right:0;bottom:0;border-width:0 3px 3px 0!important}
 .hi{position:absolute;left:80px;bottom:40px;font-size:20px;line-height:28px;font-weight:500;color:#fff}
-.intro,.foot{text-align:center}.intro{padding-top:70px}.intro p{margin-top:18px;color:#444;font-size:16.5px;line-height:29px}img{mix-blend-mode:multiply;display:block;margin:0 auto}
-.foot{background:linear-gradient(#f3f6fa,#e4ebf5);padding-top:74px}.foot svg{display:block;width:312px;height:96px;margin:0 auto}.foot p{font-size:22px;font-weight:500;color:#1e3a73;margin-bottom:22px}
-.st{display:flex;align-items:center;justify-content:center;gap:56px;padding:2px 0 0}.st div{width:150px;text-align:center}.st svg{display:block;width:92px;height:92px;margin:0 auto}.st b{display:block;margin-top:10px;font-size:19px;color:#1e3a73}.st .cv{width:16px;height:26px;margin-top:-30px}.nt{font-size:14px;color:#777;margin-top:12px}'''
+'''
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport=dict(width=850,height=3500))
     for c,n in(('L','섹션명표시'),('N','섹션명없음')):
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)')
         print(pg.evaluate('''[document.documentElement.scrollHeight,...[...document.querySelectorAll('section')].map(s=>[s.offsetHeight,Math.round(s.getBoundingClientRect().bottom-s.lastElementChild.getBoundingClientRect().bottom)])]'''))
-        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안20_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
+        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안21_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
         # 일러스트용: 벡터 PDF를 만들어 .ai로도 저장(1px=1pt, 아트보드 850×3500)
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts_tt}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)');pg.emulate_media(media='screen')
         pdf=pg.pdf(width=f'{850/72}in',height=f'{3500/72}in',scale=4/3,print_background=True,margin=dict(top='0',right='0',bottom='0',left='0'))
         # 인쇄용으로 고스트스크립트에서 글자를 외곽선(패스)으로 바꾸고 색을 CMYK로 변환
-        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안20_{n}';tmp=out.with_suffix('.rgb.pdf');tmp.write_bytes(pdf)
+        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안21_{n}';tmp=out.with_suffix('.rgb.pdf');tmp.write_bytes(pdf)
         subprocess.run(['gs','-q','-dSAFER','-dBATCH','-dNOPAUSE','-sDEVICE=pdfwrite','-dCompatibilityLevel=1.6','-dNoOutputFonts','-sColorConversionStrategy=CMYK','-sProcessColorModel=DeviceCMYK','-dAutoRotatePages=/None','-dDownsampleColorImages=false','-dAutoFilterColorImages=false','-dColorImageFilter=/FlateEncode','-o',str(out.with_suffix('.pdf')),str(tmp)],check=True)
         tmp.unlink();shutil.copyfile(out.with_suffix('.pdf'),out.with_suffix('.ai'))
