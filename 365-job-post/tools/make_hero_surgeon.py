@@ -37,6 +37,7 @@ for i in range(50):
     k=1-i/50;b[:,x2+i]=b[:,x2+i]*(1-k)+base*k
 sh=np.clip(1-(np.arange(W2)-900)/500,0,1)[None,:,None]*.55  # 제목이 지나가는 왼쪽 부분을 더 어둡게
 b=b*(1-sh)
+Image.fromarray(np.clip(b,0,255).astype('uint8')).save(HERE/'assets/hero_surgeon_bg_520_noglow.png')  # 파란 빛 없는 흑백판(사용자 요청)
 b=b/255;t=np.clip((np.arange(H2)/H2-.30)/.70,0,1)[:,None,None]**1.5
 b=1-(1-b)*(1-np.array([62,122,204])/255*t)
 Image.fromarray((b*255).astype('uint8')).save(HERE/'assets/hero_surgeon_bg_520.png');print('520 ok')
