@@ -16,8 +16,8 @@ fill(546,613,1118,1186)    # 오른쪽 아래 꺾쇠
 rng=np.random.default_rng(1);a[852:1052,55:682]+=rng.normal(0,1.6,a[852:1052,55:682].shape)
 Image.fromarray(np.clip(a,0,255).astype('uint8')).save(HERE/'assets/hero_facade.png')
 print('ok')
-# 메인비주얼 배경(850×840의 2배): 루버 윗부분~가운데를 잘라 키우고, 아래쪽을 사진의 주황색으로 자연스럽게 짙게
-im=Image.open(HERE/'assets/hero_facade.png').crop((0,230,736,957)).resize((1700,1680),Image.LANCZOS)
+# 메인비주얼 배경(850×840의 2배): 하늘을 넓게 남기고 루버 윗부분~가운데를 잘라 키우고, 아래쪽을 사진의 주황색으로 자연스럽게 짙게
+im=Image.open(HERE/'assets/hero_facade.png').crop((0,50,736,777)).resize((1700,1680),Image.LANCZOS)
 b=np.array(im).astype(float);H=b.shape[0]
 t=np.clip((np.arange(H)/H-.5)/.5,0,1)[:,None,None]**1.3*.6
 b=b*(1-t)+np.array([214,150,62])*t
