@@ -40,6 +40,8 @@
   - `stethoscope_a.png`, `stethoscope_b.png`: 청진기, 2048×2048 (레퍼런스 `reference/frosted_glass_ref.png`, `reference/glass_card_ref.png`)
   - `building_a.png`, `building_b.png`: 유리블록 외관 건물, 16:9 2720×1530 (레퍼런스 `reference/building_ref_glassblock.png`). `building_a_sign.png`는 A의 빈 간판 자리에 벡터 심볼과 '365 서울대한정형외과'를 얹은 것이다.
   - 실제 병원 건물이 아니므로 공고에 쓰면 '이미지는 실제와 다를 수 있습니다' 같은 문구를 넣는 것이 좋다.
+- `assets/icons/`는 전형절차 아이콘(01_서류심사, 02_면접, 03_최종합격)이다. `tools/make_icons.py`로 SVG를 그려 투명 배경 PNG(1200×1200)로 저장한다. 프로스티드 글래스 느낌을 낸 것이며 아직 시안에 넣지 않았다. 사람인 등 다른 사이트의 아이콘을 베끼지 않고 흔한 기호(문서+돋보기, 말풍선, 메달+체크)로 만들었다.
+- `assets/gen/building_c.png`는 모퉁이 각도·나무·차량을 넣어 다시 만든 건물이다(위층 창이 여전히 많아 보여 다시 만들 예정). 각도 레퍼런스는 `reference/building_angle_ref.png`.
 - `assets/bg.png`, `logo1.png`, `logo2.png`는 시안8에서 추출한 것이다. 지금은 셋 다 이미지에 직접 쓰지 않는다(logo2.png는 벡터 로고를 만든 원본).
 - `assets/logo_white.svg`는 흰색 벡터 로고이고, 메인비주얼 원과 푸터에서는 `build.py`가 색을 남색으로 바꿔 쓴다. 이 파일은 `tools/make_logo_svg.py`로 만들었다. 심볼은 `sym.txt`를 바로 세워 맞췄고, 365·한글 병원명은 `logo2.png`를 potrace로 딴 것이며, 영문 한 줄(365 SEOUL DAEHAN ORTHOPEDIC CLINIC)은 Noto Sans KR로 다시 쓴 것이라 원본 로고와 글꼴이 조금 다르다. 원본 로고(ai/svg)를 받으면 교체한다.
 - `assets/sym.txt`는 로고 심볼의 SVG path다(비스듬히 돌린 상태). 시안9까지는 워터마크로 썼고, 지금은 `logo_white.svg`를 만들 때 쓴다.
