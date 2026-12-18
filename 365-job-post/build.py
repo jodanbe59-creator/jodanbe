@@ -16,7 +16,7 @@ logo_w=(HERE/'assets/logo_white.svg').read_text()  # 흰색 벡터 로고(tools/
 logo_n=logo_w.replace('fill="#fff"','fill="#1e3a73"').replace('fill-opacity=".75"','fill-opacity=".55"')  # 같은 로고의 남색 버전
 # 메인비주얼: 배경 사진 + 남색 세로 그라데이션, 가운데 흰 원 로고, 그 아래 글(레퍼런스 대한조선 카드의 글자 비율)
 bgf=next((f for f in('hero_bg.jpg','hero_bg.png') if (HERE/'assets'/f).exists()),'hero_bg_placeholder.png')  # 배경 사진을 받으면 assets/hero_bg.jpg로 넣는다
-hero=f'''<p class=dl>~ 채용 시 마감</p><div class=ci>{logo_n}</div><p class=nm>365 서울대한정형외과</p><h1>수술실 PA (간호조무사) 정규직 모집</h1>
+hero=f'''<p class=dl>~ 채용 시 마감</p><div class=ci>{logo_n}</div><h1>수술실 PA 간호조무사<br>정규직 모집</h1>
 <p class=fx>3월 중 개원 예정<br>문산읍 문산리 10-61<br>문의 02-6081-6944</p><span class=chip>연봉 3,800 ~ 4,300만원 (협의)</span>'''
 body=sec('①','메인 비주얼 · 병원 소개 (Hero · Intro)',840,hero,'hero')
 body+=sec('②','모집부문 (Position)',644,tb([('근무처','365 서울대한정형외과 (3월 중 개원 예정)<small>문산읍 문산리 10-61<br>※ '+ph('가까운 역 입력')+'</small>',132),('모집직종','수술실 PA (간호조무사) <em>00명</em><small>※ 정규직 채용, 수습기간 3개월</small>',108),('지원자격',ul('간호조무사 자격 소지자','관련 경력 1년 이상','대학(2, 3년제) 졸업'),132),('우대사항',ul('병원 인근 거주자','로컬(의원급) 근무 경험자'),106)]),t='모집부문')
@@ -41,7 +41,7 @@ ul{list-style:none}li{padding-left:14px;position:relative}li:before{content:"·"
 .dl{position:absolute;top:40px;right:50px;font-size:31px;line-height:40px;font-weight:700}
 .ci{width:220px;height:220px;border-radius:50%;background:#fff;margin:0 auto;display:flex;align-items:center;justify-content:center}.ci svg{width:184px;height:57px;margin-left:-3px}
 .nm{margin-top:40px;font-size:42px;line-height:56px;font-weight:700}
-.hero h1{margin-top:14px;font-size:42px;line-height:56px;font-weight:700;letter-spacing:-.5px}
+.hero h1{margin-top:40px;font-size:42px;line-height:56px;font-weight:700;letter-spacing:-.5px}
 .fx{margin-top:78px;font-size:33px;line-height:47px;font-weight:700}
 .chip{position:absolute;left:44px;bottom:36px;font-size:25px;line-height:56px;font-weight:700;padding:0 26px;border-radius:28px;background:rgba(10,20,50,.55)}
 .intro,.foot{text-align:center}.intro{padding-top:70px}.intro p{margin-top:18px;color:#444;font-size:16.5px;line-height:29px}img{mix-blend-mode:multiply;display:block;margin:0 auto}
