@@ -20,6 +20,7 @@ fill=re.search(r'fill="[^"]*"',extra).group(0);op=re.search(r'fill-opacity="[^"]
 path=f'<path {fill}{" "+op.group(0) if op else ""} d="{pen.getCommands()}"/>'
 white=svg.replace(m.group(0),path)
 navy=white.replace('fill="#fff"','fill="#1e3a73"').replace('fill-opacity=".75"','fill-opacity=".55"')
-(out/'365_logo_navy.svg').write_text(navy);(out/'365_logo_white.svg').write_text(white)
+pass  # 예전 근사 로고는 내보내지 않음
+# 로고는 tools/make_logo_official.py(공식 로고)로 만든다. 아래는 아이콘만 복사
 for f in sorted((HERE/'assets/icons2d').glob('*.svg')):shutil.copy(f,out/f'icon_{f.name}')
 print(*sorted(p.name for p in out.iterdir()),sep='\n')
