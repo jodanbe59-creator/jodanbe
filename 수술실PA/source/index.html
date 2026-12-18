@@ -15,14 +15,17 @@ html,body{width:860px;background:#fff;overflow:hidden}
 body{font-family:P,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-0.02em;position:relative}
 
 /* ── HERO ── */
-.hero{position:relative;overflow:hidden;height:600px;background:linear-gradient(90deg,#123368 0%,#1d4a92 55%,#3567b0 100%);color:#fff}
-.hero .photo{position:absolute;right:-120px;top:0;height:100%;mix-blend-mode:screen;opacity:.95}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,51,104,.96) 0%,rgba(18,51,104,.82) 36%,rgba(18,51,104,.2) 64%,rgba(18,51,104,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(10,28,60,.35) 100%)}
-.hero .logo{position:absolute;left:80px;top:56px;width:160px}
-.hero .copy{position:absolute;left:80px;top:205px}
-.hero .org{font-size:26px;font-weight:600;opacity:.92}
-.hero h1{margin-top:22px;font-size:70px;line-height:1.22;font-weight:700;letter-spacing:-0.035em;color:#fff}
-.hero .date{margin-top:30px;font-size:26px;font-weight:500;opacity:.92}
+:root{--sky:#86afe5}
+.hero{position:relative;overflow:hidden;height:640px;background:var(--sky);color:#fff;text-align:center}
+.hero .photo{position:absolute;left:0;top:0;width:100%}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(134,175,229,0) 0%,rgba(134,175,229,0) 38%,rgba(134,175,229,.75) 54%,var(--sky) 66%)}
+.hero .logo{position:absolute;left:40px;top:34px;width:150px;filter:drop-shadow(0 2px 8px rgba(30,60,110,.35))}
+.hero .copy{position:absolute;left:0;right:0;top:330px}
+.hero .sub{font-size:30px;font-weight:600;letter-spacing:-0.02em}
+.hero h1{margin-top:8px;font-size:104px;line-height:1.1;font-weight:700;letter-spacing:-0.04em;color:#fff}
+.hero .foot{position:absolute;left:40px;right:40px;bottom:0;height:86px;border-top:1px solid rgba(255,255,255,.45);display:flex;justify-content:space-between;align-items:center;font-size:22px}
+.hero .foot b{font-weight:700}
+.hero .foot .bar{display:inline-block;width:1px;height:20px;background:rgba(255,255,255,.7);margin:0 16px;vertical-align:-3px}
 .keys{margin:-1px 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#f4f6f9;border-bottom:1px solid var(--line)}
 .keys div{padding:34px 0;text-align:center}
 .keys div+div{border-left:1px solid var(--line)}
@@ -62,13 +65,16 @@ footer img{width:200px}
 <body>
 
 <header class="hero">
-  <img class="photo" src="hero.jpg" alt="">
+  <img class="photo" src="nurses.jpg" alt="">
   <div class="ov"></div>
   <img class="logo" src="logo_white.png" alt="365 서울대한정형외과">
   <div class="copy">
-    <p class="org">365 서울대한정형외과</p>
-    <h1>수술실 PA간호사<br>정규직 모집</h1>
-    <p class="date">3월 중 개원 예정 · 채용 시 마감</p>
+    <p class="sub">365 서울대한정형외과 정규직 모집</p>
+    <h1>수술실 PA간호사</h1>
+  </div>
+  <div class="foot">
+    <span><b>정규직 모집</b><span class="bar"></span>365 서울대한정형외과</span>
+    <span>3월 중 개원 예정</span>
   </div>
 </header>
 <div class="keys">
