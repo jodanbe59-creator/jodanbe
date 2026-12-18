@@ -48,6 +48,7 @@
 - `assets/gen/building_c.png`는 모퉁이 각도·나무·차량을 넣어 다시 만든 건물이다(위층 창이 여전히 많아 보여 다시 만들 예정). 각도 레퍼런스는 `reference/building_angle_ref.png`.
 - `assets/bg.png`, `logo1.png`, `logo2.png`는 시안8에서 추출한 것이다. 지금은 셋 다 이미지에 직접 쓰지 않는다(logo2.png는 벡터 로고를 만든 원본).
 - `assets/logo_white.svg`는 흰색 벡터 로고이고, 메인비주얼 원과 푸터에서는 `build.py`가 색을 남색으로 바꿔 쓴다. 이 파일은 `tools/make_logo_svg.py`로 만들었다. 심볼은 `sym.txt`를 바로 세워 맞췄고, 365·한글 병원명은 `logo2.png`를 potrace로 딴 것이며, 영문 한 줄(365 SEOUL DAEHAN ORTHOPEDIC CLINIC)은 Noto Sans KR로 다시 쓴 것이라 원본 로고와 글꼴이 조금 다르다. 원본 로고(ai/svg)를 받으면 교체한다.
+- `output/svg/`는 로고(남색·흰색)와 전형절차 아이콘 3개를 따로 내보낸 SVG다. `python tools/export_svg.py`로 만든다(로고 영문 줄은 윤곽선으로 바꿈).
 - `assets/sym.txt`는 로고 심볼의 SVG path다(비스듬히 돌린 상태). 시안9까지는 워터마크로 썼고, 지금은 `logo_white.svg`를 만들 때 쓴다.
 - `.ai` 파일은 PDF 호환 형식이다(내용은 같은 PDF). 고스트스크립트로 글자를 외곽선으로 바꾸고 CMYK로 변환했으므로 글자 수정은 `build.py`에서 한다. 비트맵은 메인비주얼 배경 사진뿐이며, 압축·축소 없이 들어간다.
 - `assets/NotoSansKR-*-TT.woff2`는 같은 글꼴을 TrueType 윤곽선으로 바꾼 것으로 PDF·AI용이다. 원본(CFF)을 그대로 쓰면 PDF에 Type 3 글꼴로 들어가 외곽선 변환이 깔끔하지 않다.
