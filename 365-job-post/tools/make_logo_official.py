@@ -8,7 +8,7 @@
 import re,os,subprocess,tempfile
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -39,10 +39,11 @@ def english(x0,x1,top,bot):
         gs[n].draw(TransformPen(pen,(s,0,0,-s,x,bot+1)));x+=hm[n][0]*s+sp
     return pen.getCommands()
 def trace(mask,alphamax):
-    big=Image.fromarray((mask*255).astype('uint8')).resize((mask.shape[1]*S,mask.shape[0]*S),Image.LANCZOS)
+    big=Image.fromarray((mask*255).astype('uint8')).resize((mask.shape[1]*S,mask.shape[0]*S),Image.BICUBIC)
+    big=big.filter(ImageFilter.GaussianBlur(S*.9))  # 원본이 작고 흐려서 생기는 울퉁불퉁한 테두리를 펴 줌
     big=big.point(lambda v:0 if v>=128 else 255).convert('1')
     td=tempfile.mkdtemp();pbm=os.path.join(td,'m.pbm');big.save(pbm)
-    svg=subprocess.run(['potrace','-s','-a',str(alphamax),'-t','4','-o','-',pbm],capture_output=True,text=True,check=True).stdout
+    svg=subprocess.run(['potrace','-s','-a',str(alphamax),'-O','1.5','-t','300','-o','-',pbm],capture_output=True,text=True,check=True).stdout
     g=re.search(r'<g transform="([^"]+)"[^>]*>(.*?)</g>',svg,re.S)
     return g.group(1),' '.join(re.findall(r'd="([^"]+)"',g.group(2)))
 out=HERE/'output/svg';out.mkdir(parents=True,exist_ok=True)
@@ -52,8 +53,15 @@ for name,c in L.items():
     a=np.clip((255-sub.min(2))/(255-25),0,1)
     un=255-(255-sub)/np.maximum(a,1e-3)[...,None]
     isred=(un[...,0]>un[...,2]+60);isblue=(un[...,2]>un[...,0]+90)&(un[...,1]>80)
+    # 파랑 '+'는 깔끔한 도형으로 새로 그림(흐린 경계가 남색 점으로 읽히는 문제 해결)
+    bm=isblue&(a>.5);ys,xs=np.where(bm);px0,px1,py0,py1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+    th=np.median(bm[py0:py1,px0:px1].sum(0)[bm[py0:py1,px0:px1].sum(0)<(py1-py0)*.6])  # 팔 두께
+    near=np.array(Image.fromarray((((isblue|isred)&(a>.5))*255).astype('uint8')).filter(ImageFilter.MaxFilter(7)))>0  # 색 경계 3px
     parts=[]
-    for col,m in((NAVY,~isred&~isblue),(RED,isred),(BLUE,isblue)):
+    cxp,cyp=(px0+px1)/2+tx0-cx0,(py0+py1)/2+ty0-cy0;hw,hh=(px1-px0)/2,(py1-py0)/2;t=th/2;r=t*.35
+    for (w,h) in((hw,t),(t,hh)):
+        parts.append(f'<rect fill="{BLUE}" x="{cxp-w:.2f}" y="{cyp-h:.2f}" width="{2*w:.2f}" height="{2*h:.2f}" rx="{r:.2f}"/>')
+    for col,m in((NAVY,~isred&~isblue&~near),(RED,isred)):
         mk=np.where(m,a,0)
         if mk.max()<.5:continue
         tf,d=trace(mk,1)
