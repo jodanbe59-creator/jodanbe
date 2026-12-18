@@ -1,14 +1,14 @@
-"""시안21 아이콘: 어두운 배경용 주황 선 아이콘(SVG, 64×64) → assets/icons_dark/
+"""시안21~ 아이콘: 주황 선 아이콘(시안22부터 흰 배경용 #dd8a32)(SVG, 64×64) → assets/icons_dark/
 흔한 기호로 직접 그린 것이다(다른 사이트 아이콘을 베끼지 않음)."""
 from pathlib import Path
 HERE=Path(__file__).resolve().parent.parent;out=HERE/'assets/icons_dark';out.mkdir(exist_ok=True)
-O='#e9a24f'
+O='#dd8a32'  # 흰 배경에서 잘 보이게 조금 진한 주황
 I={
 'calendar':'<rect x="11" y="15" width="42" height="38" rx="5"/><path d="M11 26h42M22 9v11M42 9v11M24 40l5 5 11-11"/>',
 'pin':'<path d="M32 55S15 39 15 27a17 17 0 0 1 34 0c0 12-17 28-17 28z"/><circle cx="32" cy="27" r="6"/>',
 'phone':'<path d="M23 11h-7a5 5 0 0 0-5 5c0 20 17 37 37 37a5 5 0 0 0 5-5v-7l-10-4-5 5c-7-3-12-8-15-15l5-5z"/>',
 'tray':'<path d="M7 41h50l-5 11H12zM17 35l16-22M29 35l16-22M38 35h12"/><circle cx="33" cy="13" r="2"/>',
-'bandage':'<g transform="rotate(-38 32 32)"><rect x="6" y="23" width="52" height="18" rx="9"/><rect x="24" y="23" width="16" height="18"/></g><circle cx="30" cy="31" r="1.2" fill="#e9a24f"/><circle cx="34" cy="34" r="1.2" fill="#e9a24f"/>',
+'bandage':'<g transform="rotate(-38 32 32)"><rect x="6" y="23" width="52" height="18" rx="9"/><rect x="24" y="23" width="16" height="18"/></g><circle cx="30" cy="31" r="1.2" fill="#dd8a32"/><circle cx="34" cy="34" r="1.2" fill="#dd8a32"/>',
 'splint':'<path d="M6 27h40a6 6 0 0 1 0 12H6"/><rect x="14" y="21" width="30" height="24" rx="3"/><path d="M22 19v28M36 19v28"/>',
 'stetho':'<path d="M17 9v15a10 10 0 0 0 20 0V9M27 34v7a10 10 0 0 0 20 0v-5"/><circle cx="47" cy="31" r="5"/><path d="M14 9h6M34 9h6"/>',
 'clock':'<circle cx="32" cy="32" r="21"/><path d="M32 19v13l9 7"/>',
