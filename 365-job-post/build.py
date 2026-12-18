@@ -14,7 +14,7 @@ def sec(n,l,h,body,cls='',t=None):
     return f'<section class="{cls}" style="height:{h}px"><b class=lab>{n} {l}</b>'+(f'<h2><s></s>{t}</h2>' if t else '')+body+'</section>'
 logo_w=(HERE/'assets/logo_white.svg').read_text()  # 흰색 벡터 로고(tools/make_logo_svg.py로 만듦)
 logo_n=logo_w.replace('fill="#fff"','fill="#1e3a73"').replace('fill-opacity=".75"','fill-opacity=".55"')  # 같은 로고의 남색 버전
-# 메인비주얼(시안19): 흑백 수술실 사진(레퍼런스 hero_surgeon_ref.png)을 주황빛 듀오톤으로 바꾼 배경 + 흰색 로고(왼쪽 위) + 왼쪽 아래 큰 제목·꺾쇠
+# 메인비주얼(시안20): 흑백 수술실 사진(레퍼런스 hero_surgeon_ref.png) + 아래에서 올라오는 주황 그라데이션 빛 + 흰색 로고(왼쪽 위) + 왼쪽 아래 큰 제목·꺾쇠
 # 배경 assets/hero_surgeon_bg.png는 tools/make_hero_surgeon.py로 만든다. 시안18 배경(루버 건물)은 tools/make_hero_facade.py
 import re as _re
 logo_aw=_re.sub(r' width="\d+" height="\d+"','',(HERE/'output/svg/365_logo_horizontal_allwhite.svg').read_text())  # 전부 흰색 가로형 로고
@@ -46,7 +46,7 @@ ul{list-style:none}li{padding-left:14px;position:relative}li:before{content:"·"
 .ht{position:absolute;left:50px;top:566px;padding:26px 40px 26px 30px}
 .hero h1{font-size:62px;line-height:78px;font-weight:700;letter-spacing:-1.2px}
 .ht i{position:absolute;width:44px;height:44px;border:0 solid #fff}.c1{left:0;top:0;border-width:3px 0 0 3px!important}.c2{right:0;bottom:0;border-width:0 3px 3px 0!important}
-.hi{position:absolute;left:80px;bottom:40px;font-size:20px;line-height:28px;font-weight:500;color:#f3d2a8}
+.hi{position:absolute;left:80px;bottom:40px;font-size:20px;line-height:28px;font-weight:500;color:#fff}
 .intro,.foot{text-align:center}.intro{padding-top:70px}.intro p{margin-top:18px;color:#444;font-size:16.5px;line-height:29px}img{mix-blend-mode:multiply;display:block;margin:0 auto}
 .foot{background:linear-gradient(#f3f6fa,#e4ebf5);padding-top:74px}.foot svg{display:block;width:312px;height:96px;margin:0 auto}.foot p{font-size:22px;font-weight:500;color:#1e3a73;margin-bottom:22px}
 .st{display:flex;align-items:center;justify-content:center;gap:56px;padding:2px 0 0}.st div{width:150px;text-align:center}.st svg{display:block;width:92px;height:92px;margin:0 auto}.st b{display:block;margin-top:10px;font-size:19px;color:#1e3a73}.st .cv{width:16px;height:26px;margin-top:-30px}.nt{font-size:14px;color:#777;margin-top:12px}'''
@@ -56,12 +56,12 @@ with sync_playwright() as p:
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)')
         print(pg.evaluate('''[document.documentElement.scrollHeight,...[...document.querySelectorAll('section')].map(s=>[s.offsetHeight,Math.round(s.getBoundingClientRect().bottom-s.lastElementChild.getBoundingClientRect().bottom)])]'''))
-        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안19_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
+        pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안20_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
         # 일러스트용: 벡터 PDF를 만들어 .ai로도 저장(1px=1pt, 아트보드 850×3500)
         (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts_tt}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
         pg.evaluate('document.fonts.ready.then(()=>1)');pg.emulate_media(media='screen')
         pdf=pg.pdf(width=f'{850/72}in',height=f'{3500/72}in',scale=4/3,print_background=True,margin=dict(top='0',right='0',bottom='0',left='0'))
         # 인쇄용으로 고스트스크립트에서 글자를 외곽선(패스)으로 바꾸고 색을 CMYK로 변환
-        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안19_{n}';tmp=out.with_suffix('.rgb.pdf');tmp.write_bytes(pdf)
+        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안20_{n}';tmp=out.with_suffix('.rgb.pdf');tmp.write_bytes(pdf)
         subprocess.run(['gs','-q','-dSAFER','-dBATCH','-dNOPAUSE','-sDEVICE=pdfwrite','-dCompatibilityLevel=1.6','-dNoOutputFonts','-sColorConversionStrategy=CMYK','-sProcessColorModel=DeviceCMYK','-dAutoRotatePages=/None','-dDownsampleColorImages=false','-dAutoFilterColorImages=false','-dColorImageFilter=/FlateEncode','-o',str(out.with_suffix('.pdf')),str(tmp)],check=True)
         tmp.unlink();shutil.copyfile(out.with_suffix('.pdf'),out.with_suffix('.ai'))
