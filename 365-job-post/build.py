@@ -2,7 +2,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent
-sym=(HERE/'assets/sym.txt').read_text()
 ff=lambda x='':''.join(f'@font-face{{font-family:KR;font-weight:{w};src:url(assets/NotoSansKR-{n}{x}.woff2)}}' for w,n in((300,'Light'),(400,'Regular'),(500,'Medium'),(700,'Bold')))
 fonts=ff()  # PNG용
 fonts_tt=ff('-TT')  # AI·PDF용: 같은 글꼴을 TrueType 윤곽선으로 바꾼 것(일러스트에서 글자가 편집 가능한 형식으로 들어감)
@@ -11,15 +10,7 @@ ul=lambda *a:'<ul>'+''.join(f'<li>{x}</li>' for x in a)+'</ul>'
 def tb(rows):return '<table>'+''.join(f'<tr style="height:{h}px"><th>{a}</th><td>{b}</td></tr>' for a,b,h in rows)+'</table>'
 def sec(n,l,h,body,cls='',t=None):
     return f'<section class="{cls}" style="height:{h}px"><b class=lab>{n} {l}</b>'+(f'<h2><s></s>{t}</h2>' if t else '')+body+'</section>'
-hero=f'''<svg viewBox="0 0 850 520" width=850 height=520><defs>
-<linearGradient id=f x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#fff stop-opacity=.30 /><stop offset=1 stop-color=#fff stop-opacity=.13 /></linearGradient>
-<filter id=e x=-10% y=-10% width=120% height=120% color-interpolation-filters=sRGB>
-<feOffset in=SourceAlpha dx=5 dy=6 result=o1 /><feGaussianBlur in=o1 stdDeviation=6 result=b1 /><feComposite in=b1 in2=SourceAlpha operator=out result=sh /><feFlood flood-color=#0b1c40 flood-opacity=.55 /><feComposite in2=sh operator=in result=shadow />
-<feOffset in=SourceAlpha dx=2.5 dy=3 result=o2 /><feGaussianBlur in=o2 stdDeviation=1.6 result=b2 /><feComposite in=SourceAlpha in2=b2 operator=out result=hl /><feFlood flood-color=#fff flood-opacity=.6 /><feComposite in2=hl operator=in result=light />
-<feOffset in=SourceAlpha dx=-3 dy=-3.5 result=o3 /><feGaussianBlur in=o3 stdDeviation=2.5 result=b3 /><feComposite in=SourceAlpha in2=b3 operator=out result=dk /><feFlood flood-color=#0b1c40 flood-opacity=.4 /><feComposite in2=dk operator=in result=dark />
-<feMerge><feMergeNode in=shadow /><feMergeNode in=dark /><feMergeNode in=light /></feMerge></filter></defs>
-<path d="{sym}" fill=url(#f) /><path d="{sym}" fill=#fff filter=url(#e) /></svg>
-<div class=h0><img src=assets/logo_white.png alt="365 서울대한정형외과"><span>개원예정</span></div><h1>수술실 PA (간호조무사)<br>정규직 모집</h1><p class=h3>~ 채용 시 마감</p>'''
+hero=f'''<div class=h0><img src=assets/logo_white.png alt="365 서울대한정형외과"><span>개원예정</span></div><h1>수술실 PA (간호조무사)<br>정규직 모집</h1><p class=h3>~ 채용 시 마감</p>'''
 body=sec('①','메인 비주얼 (Hero)',520,hero,'hero')
 body+=sec('②','병원 소개 (Intro)',320,'<img src=assets/logo1.png><p>365 서울대한정형외과에서 환자 중심의 진료를 함께 만들어 갈<br>역량 있는 수술실 PA 선생님을 모집합니다.</p>','intro')
 body+=sec('③','모집부문 (Position)',644,tb([('근무처','365 서울대한정형외과 (3월 중 개원 예정)<small>문산읍 문산리 10-61<br>※ '+ph('가까운 역 입력')+'</small>',132),('모집직종','수술실 PA (간호조무사) <em>00명</em><small>※ 정규직 채용, 수습기간 3개월</small>',108),('지원자격',ul('간호조무사 자격 소지자','관련 경력 1년 이상','대학(2, 3년제) 졸업'),132),('우대사항',ul('병원 인근 거주자','로컬(의원급) 근무 경험자'),106)]),t='모집부문')
@@ -38,7 +29,7 @@ table{width:750px;border-collapse:collapse;border-top:2px solid #333}tr{border-b
 th{width:170px;background:#f5f7f9;font-weight:700;font-size:16px}td{padding-left:22px}
 small{display:block;font-size:14px;line-height:24px;color:#777;margin-top:4px}em{font-style:normal;font-weight:700;color:#1e3a73}i{font-style:normal;color:#9aa1ab}
 ul{list-style:none}li{padding-left:14px;position:relative}li:before{content:"·";position:absolute;left:3px}
-.hero{background:linear-gradient(105deg,rgba(30,58,115,.5),rgba(30,58,115,.12) 60%,rgba(74,139,208,.12)),url(assets/bg.png);color:#fff;padding:0 50px}.hero svg{position:absolute;left:0;top:0}
+.hero{background:linear-gradient(105deg,rgba(30,58,115,.5),rgba(30,58,115,.12) 60%,rgba(74,139,208,.12)),url(assets/bg_clean.png);color:#fff;padding:0 50px}
 .hero p,.hero h1,.hero div{position:relative}.h0{display:flex;align-items:center;gap:6px;padding-top:56px}.h0 img{mix-blend-mode:normal;margin:0 0 0 -10px}.h0 span{font-size:16px;font-weight:500;line-height:28px;border:1px solid #ffffffb0;border-radius:3px;padding:0 10px;margin-top:6px}
 h1{font-weight:700;font-size:52px;line-height:66px;margin-top:24px;letter-spacing:-1px}.h3{font-size:22px;margin-top:32px}
 .intro,.foot{text-align:center}.intro{padding-top:70px}.intro p{margin-top:18px;color:#444;font-size:16.5px;line-height:29px}img{mix-blend-mode:multiply;display:block;margin:0 auto}
