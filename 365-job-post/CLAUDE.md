@@ -36,6 +36,10 @@
 
 ## 소재
 - 메인비주얼 배경 사진은 `assets/hero_bg.jpg`(또는 .png)로 넣으면 자동으로 쓴다. 없으면 임시 배경 `assets/hero_bg_placeholder.png`(bg.png의 워터마크 없는 부분을 키운 것)를 쓴다. 사용자가 곧 배경 사진을 보내기로 했다.
+- `assets/gen/`은 AI(Higgsfield, nano_banana_3)로 만든 프로스티드 글래스 3D 이미지다. 아직 시안에 넣지 않았다.
+  - `stethoscope_a.png`, `stethoscope_b.png`: 청진기, 2048×2048 (레퍼런스 `reference/frosted_glass_ref.png`, `reference/glass_card_ref.png`)
+  - `building_a.png`, `building_b.png`: 유리블록 외관 건물, 16:9 2720×1530 (레퍼런스 `reference/building_ref_glassblock.png`). `building_a_sign.png`는 A의 빈 간판 자리에 벡터 심볼과 '365 서울대한정형외과'를 얹은 것이다.
+  - 실제 병원 건물이 아니므로 공고에 쓰면 '이미지는 실제와 다를 수 있습니다' 같은 문구를 넣는 것이 좋다.
 - `assets/bg.png`, `logo1.png`, `logo2.png`는 시안8에서 추출한 것이다. 지금은 셋 다 이미지에 직접 쓰지 않는다(logo2.png는 벡터 로고를 만든 원본).
 - `assets/logo_white.svg`는 흰색 벡터 로고이고, 메인비주얼 원과 푸터에서는 `build.py`가 색을 남색으로 바꿔 쓴다. 이 파일은 `tools/make_logo_svg.py`로 만들었다. 심볼은 `sym.txt`를 바로 세워 맞췄고, 365·한글 병원명은 `logo2.png`를 potrace로 딴 것이며, 영문 한 줄(365 SEOUL DAEHAN ORTHOPEDIC CLINIC)은 Noto Sans KR로 다시 쓴 것이라 원본 로고와 글꼴이 조금 다르다. 원본 로고(ai/svg)를 받으면 교체한다.
 - `assets/sym.txt`는 로고 심볼의 SVG path다(비스듬히 돌린 상태). 시안9까지는 워터마크로 썼고, 지금은 `logo_white.svg`를 만들 때 쓴다.
