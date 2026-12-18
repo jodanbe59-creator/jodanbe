@@ -15,23 +15,19 @@ html,body{width:860px;background:#fff;overflow:hidden}
 body{font-family:P,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-0.02em;position:relative}
 
 /* ── HERO ── */
-.hero{position:relative;overflow:hidden;padding:72px 80px 80px;background:linear-gradient(180deg,#fff 0%,#f6f8fb 100%)}
-.hero .wmk{position:absolute;width:640px;right:-170px;top:150px}
-.hero>*{position:relative}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{width:190px;display:block}
-.top span{font-size:15px;font-weight:600;letter-spacing:.18em;color:#9aa3b2}
-.badge{display:inline-flex;gap:10px;align-items:center;margin-top:120px;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;font-size:20px;font-weight:700}
-.badge i{width:8px;height:8px;border-radius:50%;background:#ff5a63}
-h1{margin-top:26px;font-size:92px;line-height:1.12;font-weight:800;letter-spacing:-0.045em;color:var(--navy)}
-h1 em{font-style:normal;color:var(--blue)}
-.lead{margin-top:30px;font-size:26px;line-height:1.6;color:var(--sub);font-weight:500}
-.lead b{color:var(--ink);font-weight:700}
-.keys{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(27,50,99,.06)}
-.keys div{padding:28px 0;text-align:center}
+.hero{position:relative;overflow:hidden;height:600px;background:linear-gradient(90deg,#123368 0%,#1d4a92 55%,#3567b0 100%);color:#fff}
+.hero .photo{position:absolute;right:-120px;top:0;height:100%;mix-blend-mode:screen;opacity:.95}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,51,104,.96) 0%,rgba(18,51,104,.82) 36%,rgba(18,51,104,.2) 64%,rgba(18,51,104,0) 100%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(10,28,60,.35) 100%)}
+.hero .logo{position:absolute;left:80px;top:56px;width:160px}
+.hero .copy{position:absolute;left:80px;top:205px}
+.hero .org{font-size:26px;font-weight:600;opacity:.92}
+.hero h1{margin-top:22px;font-size:70px;line-height:1.22;font-weight:700;letter-spacing:-0.035em;color:#fff}
+.hero .date{margin-top:30px;font-size:26px;font-weight:500;opacity:.92}
+.keys{margin:-1px 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:#f4f6f9;border-bottom:1px solid var(--line)}
+.keys div{padding:34px 0;text-align:center}
 .keys div+div{border-left:1px solid var(--line)}
-.keys small{display:block;font-size:17px;font-weight:600;color:#8a93a3}
-.keys b{display:block;margin-top:8px;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.keys small{display:block;font-size:18px;font-weight:600;color:#8a93a3}
+.keys b{display:block;margin-top:8px;font-size:29px;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
 
 /* ── BODY ── */
 main{position:relative;padding:0 80px 90px;overflow:hidden}
@@ -66,20 +62,20 @@ footer img{width:200px}
 <body>
 
 <header class="hero">
-  <img class="wmk" src="mark_tint.png" alt="">
-  <div class="top">
-    <img class="logo" src="logo_full.png" alt="365 서울대한정형외과">
-    <span>RECRUIT</span>
-  </div>
-  <div class="badge"><i></i>3월 중 개원 예정</div>
-  <h1><em>수술실 PA간호사</em><br>정규직 모집</h1>
-  <p class="lead">환자 중심의 진료를 함께 만들어 갈<br>역량 있는 <b>수술실 PA간호사</b> 선생님을 모집합니다.</p>
-  <div class="keys">
-    <div><small>연봉</small><b>3,800~4,300</b></div>
-    <div><small>근무형태</small><b>정규직 · 주 5일</b></div>
-    <div><small>위치</small><b>문산역 도보 11분</b></div>
+  <img class="photo" src="hero.jpg" alt="">
+  <div class="ov"></div>
+  <img class="logo" src="logo_white.png" alt="365 서울대한정형외과">
+  <div class="copy">
+    <p class="org">365 서울대한정형외과</p>
+    <h1>수술실 PA간호사<br>정규직 모집</h1>
+    <p class="date">3월 중 개원 예정 · 채용 시 마감</p>
   </div>
 </header>
+<div class="keys">
+  <div><small>연봉</small><b>3,800~4,300</b></div>
+  <div><small>근무형태</small><b>정규직 · 주 5일</b></div>
+  <div><small>위치</small><b>문산역 도보 11분</b></div>
+</div>
 
 <main>
   <img class="wm" src="mark_tint.png" alt="">
