@@ -1,9 +1,11 @@
-# 실행: python build.py  → output/ 폴더에 PNG 2종 생성
+# 실행: python build.py  → output/ 폴더에 PNG·PDF·AI 각 2종 생성
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE=Path(__file__).resolve().parent
 sym=(HERE/'assets/sym.txt').read_text()
-fonts=''.join(f'@font-face{{font-family:KR;font-weight:{w};src:url(assets/NotoSansKR-{n}.woff2)}}' for w,n in((300,'Light'),(400,'Regular'),(500,'Medium'),(700,'Bold')))
+ff=lambda x='':''.join(f'@font-face{{font-family:KR;font-weight:{w};src:url(assets/NotoSansKR-{n}{x}.woff2)}}' for w,n in((300,'Light'),(400,'Regular'),(500,'Medium'),(700,'Bold')))
+fonts=ff()  # PNG용
+fonts_tt=ff('-TT')  # AI·PDF용: 같은 글꼴을 TrueType 윤곽선으로 바꾼 것(일러스트에서 글자가 편집 가능한 형식으로 들어감)
 ph=lambda s:f'<i>{s}</i>'
 ul=lambda *a:'<ul>'+''.join(f'<li>{x}</li>' for x in a)+'</ul>'
 def tb(rows):return '<table>'+''.join(f'<tr style="height:{h}px"><th>{a}</th><td>{b}</td></tr>' for a,b,h in rows)+'</table>'
@@ -49,3 +51,8 @@ with sync_playwright() as p:
         pg.evaluate('document.fonts.ready.then(()=>1)')
         print(pg.evaluate('''[document.documentElement.scrollHeight,...[...document.querySelectorAll('section')].map(s=>[s.offsetHeight,Math.round(s.getBoundingClientRect().bottom-s.lastElementChild.getBoundingClientRect().bottom)])]'''))
         pg.screenshot(path=HERE/'output'/f'365서울대한정형외과_채용공고_시안9_{n}.png',clip=dict(x=0,y=0,width=850,height=3500))
+        # 일러스트용: 벡터 PDF를 만들어 .ai로도 저장(1px=1pt, 아트보드 850×3500)
+        (HERE/'preview.html').write_text(f'<!DOCTYPE html><meta charset=utf-8><style>{fonts_tt}{css}</style><body class={c}>{body}',encoding='utf-8');pg.goto((HERE/'preview.html').as_uri())
+        pg.evaluate('document.fonts.ready.then(()=>1)');pg.emulate_media(media='screen')
+        pdf=pg.pdf(width=f'{850/72}in',height=f'{3500/72}in',scale=4/3,print_background=True,margin=dict(top='0',right='0',bottom='0',left='0'))
+        out=HERE/'output'/f'365서울대한정형외과_채용공고_시안9_{n}';out.with_suffix('.pdf').write_bytes(pdf);out.with_suffix('.ai').write_bytes(pdf)

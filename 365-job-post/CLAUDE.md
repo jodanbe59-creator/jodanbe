@@ -3,8 +3,8 @@
 850×3500px 채용공고 이미지. 현재 최신본은 시안9이며, 시안8(`reference/sian8.png`)을 이어받아 HTML로 다시 만들었다.
 
 ## 작업 방법
-- 문구와 디자인은 모두 `build.py`에 있다. 수정 후 `python build.py`를 실행하면 `output/`에 PNG 2종(섹션명표시, 섹션명없음)이 나온다.
-- 최초 1회 준비: `pip install playwright`, `playwright install chromium`
+- 문구와 디자인은 모두 `build.py`에 있다. 수정 후 `python build.py`를 실행하면 `output/`에 PNG·PDF·AI가 각각 2종(섹션명표시, 섹션명없음)씩 나온다.
+- 최초 1회 준비: `pip install playwright`, `playwright install chromium` (Claude 클라우드 환경에는 Chromium이 이미 있으므로 `pip install playwright==1.63.0`만 한다)
 - `preview.html`은 자동 생성 파일이므로 직접 수정하지 않는다.
 - 새 시안을 만들 때는 `build.py` 안의 파일명 `시안9`를 다음 번호로 올린다.
 - 섹션 높이의 합은 반드시 3500이어야 한다. 수정 후 이미지를 열어 잘림과 겹침을 확인한다.
@@ -34,4 +34,6 @@
 ## 소재
 - `assets/bg.png`, `logo1.png`, `logo2.png`는 시안8에서 추출한 것이다. 원본 로고와 사진을 받으면 교체한다.
 - `assets/sym.txt`는 워터마크 심볼의 SVG path다.
+- `.ai` 파일은 PDF 호환 형식이다(내용은 같은 PDF). 글자는 편집 가능한 글꼴로 들어가지만, 배경 사진·로고 2개·엠보싱 워터마크는 비트맵 이미지다.
+- `assets/NotoSansKR-*-TT.woff2`는 같은 글꼴을 TrueType 윤곽선으로 바꾼 것으로 PDF·AI용이다. 원본(CFF)을 그대로 쓰면 PDF에 Type 3 글꼴로 들어가 일러스트에서 편집이 안 된다.
 - 글꼴은 Noto Sans KR(SIL Open Font License)이며 한글과 기본 기호만 담았다.
